@@ -1,0 +1,10 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"paths": {
+			"@playwright/test": ["../node_modules/@playwright/test/index.mjs"]
+		}
+	},
+	"include": ["../tests/acceptance", "./playwright.config.ts"]
+}

@@ -1,0 +1,43 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='900' viewBox='0 0 1280 900' role='img' aria-labelledby='tt dd'>
+<title id='tt'>Ten Minutes editor, wide layout at 1280 px (mockup)</title>
+<desc id='dd'>Editor with the Draft ID and a Saved status, section cards for My main concern today (required), What's happening and since when (focused) and What I've already tried, and a sticky side panel titled Your printed page with Page fit: Fits on one page, a helper line and the Create PDF button.</desc>
+<style>text{font-family:'Noto Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;fill:#1F2A2E}.b{font-weight:700}.m{fill:#55606A}.t{fill:#0E6B66}.w{fill:#FFFFFF}.g{fill:#1E6B3A}.f16{font-size:16px}.f18{font-size:18px}.f22{font-size:22px}.ic{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<defs><filter id='sh' x='-5%' y='-10%' width='110%' height='130%'><feDropShadow dx='0' dy='4' stdDeviation='8' flood-color='#1F2A2E' flood-opacity='0.06'/></filter></defs>
+<rect width='1280' height='900' fill='#F7F5F0'/>
+<path d='M0 64.5h1280' stroke='#E2DED6'/>
+<g class='ic' stroke='#0E6B66' transform='translate(120 20)'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></g>
+<text x='154' y='40' class='b f22'>Ten Minutes</text>
+<text x='120' y='107' class='f16 m'>Draft ID: 7f3a9c2e-1b4d-4e8a-9c61-2d5b8e0f4a17</text>
+<rect x='712' y='86' width='88' height='30' rx='15' fill='#E6F2EA'/>
+<g class='ic' stroke='#1E6B3A' transform='translate(721 93) scale(0.667)'><path d='M5 12.5l4.5 4.5L19 7.5'/></g>
+<text x='743' y='107' class='b f16 g'>Saved</text>
+<rect x='120.5' y='128.5' width='679' height='300' rx='16' fill='#FFFFFF' stroke='#E2DED6' filter='url(#sh)'/>
+<circle cx='158' cy='170' r='14' fill='#E3F1EF'/>
+<text x='158' y='176' text-anchor='middle' class='b f16 t'>1</text>
+<text x='184' y='177' class='b f18'>My main concern today (required)</text>
+<rect x='144.5' y='196.5' width='631' height='180' rx='10' fill='#FFFFFF' stroke='#7A8288'/>
+<text class='f18'><tspan x='161' y='230'>Example text for this mockup. Your own words go here,</tspan><tspan x='161' y='259'>exactly as you type them, with line breaks kept.</tspan></text>
+<text x='776' y='406' text-anchor='end' class='f16 m'>98 / 320 characters</text>
+<rect x='120.5' y='444.5' width='679' height='300' rx='16' fill='#FFFFFF' stroke='#E2DED6' filter='url(#sh)'/>
+<circle cx='158' cy='486' r='14' fill='#E3F1EF'/>
+<text x='158' y='492' text-anchor='middle' class='b f16 t'>2</text>
+<text x='184' y='493' class='b f18'>What's happening and since when</text>
+<rect x='140.5' y='508.5' width='639' height='187' rx='13.5' fill='none' stroke='#2B59C3' stroke-width='3'/>
+<rect x='145' y='513' width='630' height='178' rx='9' fill='#FFFFFF' stroke='#0E6B66' stroke-width='2'/>
+<text class='f18'><tspan x='161' y='546'>Example text. Line breaks you type</tspan><tspan x='161' y='575'>are kept on the page.</tspan></text>
+<path d='M363 557v23' stroke='#1F2A2E' stroke-width='1.5'/>
+<text x='776' y='722' text-anchor='end' class='f16 m'>56 / 320 characters</text>
+<rect x='120.5' y='760.5' width='679' height='300' rx='16' fill='#FFFFFF' stroke='#E2DED6' filter='url(#sh)'/>
+<circle cx='158' cy='802' r='14' fill='#E3F1EF'/>
+<text x='158' y='808' text-anchor='middle' class='b f16 t'>3</text>
+<text x='184' y='809' class='b f18'>What I've already tried</text>
+<rect x='144.5' y='828.5' width='631' height='180' rx='10' fill='#FFFFFF' stroke='#7A8288'/>
+<rect x='832.5' y='128.5' width='327' height='248' rx='16' fill='#FFFFFF' stroke='#E2DED6' filter='url(#sh)'/>
+<text x='856' y='168' class='b f22'>Your printed page</text>
+<text x='856' y='202' class='f16 m'>Page fit:</text>
+<g class='ic' stroke='#1E6B3A' transform='translate(856 210)'><path d='M5 12.5l4.5 4.5L19 7.5'/></g>
+<text x='888' y='229' class='b f18'>Fits on one page</text>
+<text class='f16 m'><tspan x='856' y='262'>Check your page in Review, then</tspan><tspan x='856' y='286'>create the PDF there.</tspan></text>
+<rect x='856' y='304' width='280' height='48' rx='10' fill='#0E6B66'/>
+<text x='996' y='334' text-anchor='middle' class='b f18 w'>Create PDF</text>
+</svg>

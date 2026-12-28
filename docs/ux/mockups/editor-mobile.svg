@@ -1,0 +1,34 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='390' height='844' viewBox='0 0 390 844' role='img' aria-labelledby='tt dd'>
+<title id='tt'>Ten Minutes editor, mobile layout at 390 px (mockup)</title>
+<desc id='dd'>Editor on a phone: the Draft ID, an Unsaved changes status chip, section cards for My main concern today (required) and What's happening and since when, and a bottom bar fixed to the viewport with Page fit: Fits on one page and the Create PDF button.</desc>
+<style>text{font-family:'Noto Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;fill:#1F2A2E}.b{font-weight:700}.m{fill:#55606A}.t{fill:#0E6B66}.w{fill:#FFFFFF}.f16{font-size:16px}.f18{font-size:18px}.f22{font-size:22px}.ic{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<defs><filter id='sh' x='-5%' y='-10%' width='110%' height='130%'><feDropShadow dx='0' dy='4' stdDeviation='8' flood-color='#1F2A2E' flood-opacity='0.06'/></filter><filter id='bar' x='0' y='-20%' width='100%' height='130%'><feDropShadow dx='0' dy='-2' stdDeviation='6' flood-color='#1F2A2E' flood-opacity='0.10'/></filter></defs>
+<rect width='390' height='844' fill='#F7F5F0'/>
+<path d='M0 64.5h390' stroke='#E2DED6'/>
+<g class='ic' stroke='#0E6B66' transform='translate(16 20)'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></g>
+<text x='50' y='40' class='b f22'>Ten Minutes</text>
+<text class='f16 m'><tspan x='16' y='94'>Draft ID:</tspan><tspan x='16' y='116'>7f3a9c2e-1b4d-4e8a-9c61-2d5b8e0f4a17</tspan></text>
+<rect x='16' y='132' width='184' height='30' rx='15' fill='#E3F1EF'/>
+<g class='ic' stroke='#1F2A2E' transform='translate(26 139) scale(0.667)'><circle cx='12' cy='12' r='9'/><path d='M12 11v6'/><path d='M12 7.5v.5'/></g>
+<text x='48' y='153' class='b f16'>Unsaved changes</text>
+<rect x='16.5' y='178.5' width='357' height='300' rx='16' fill='#FFFFFF' stroke='#E2DED6' filter='url(#sh)'/>
+<circle cx='46' cy='212' r='14' fill='#E3F1EF'/>
+<text x='46' y='218' text-anchor='middle' class='b f16 t'>1</text>
+<text class='b f18'><tspan x='70' y='219'>My main concern today</tspan><tspan x='70' y='243'>(required)</tspan></text>
+<rect x='32.5' y='258.5' width='325' height='176' rx='10' fill='#FFFFFF' stroke='#7A8288'/>
+<text class='f18'><tspan x='48' y='292'>Example text for this mockup.</tspan><tspan x='48' y='321'>Your own words go here,</tspan><tspan x='48' y='350'>exactly as you type them.</tspan></text>
+<text x='358' y='462' text-anchor='end' class='f16 m'>98 / 320 characters</text>
+<rect x='16.5' y='494.5' width='357' height='360' rx='16' fill='#FFFFFF' stroke='#E2DED6' filter='url(#sh)'/>
+<circle cx='46' cy='528' r='14' fill='#E3F1EF'/>
+<text x='46' y='534' text-anchor='middle' class='b f16 t'>2</text>
+<text class='b f18'><tspan x='70' y='535'>What's happening and since</tspan><tspan x='70' y='559'>when</tspan></text>
+<rect x='32.5' y='574.5' width='325' height='176' rx='10' fill='#FFFFFF' stroke='#7A8288'/>
+<text x='48' y='608' class='f18'>Example text.</text>
+<rect x='0' y='764' width='390' height='80' fill='#FFFFFF' filter='url(#bar)'/>
+<path d='M0 764.5h390' stroke='#E2DED6'/>
+<text x='16' y='792' class='f16 m'>Page fit:</text>
+<g class='ic' stroke='#1E6B3A' transform='translate(14 801) scale(0.833)'><path d='M5 12.5l4.5 4.5L19 7.5'/></g>
+<text x='40' y='819' class='b f16'>Fits on one page</text>
+<rect x='226' y='780' width='148' height='48' rx='10' fill='#0E6B66'/>
+<text x='300' y='810' text-anchor='middle' class='b f18 w'>Create PDF</text>
+</svg>

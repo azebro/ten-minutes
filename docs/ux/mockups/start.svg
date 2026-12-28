@@ -1,0 +1,39 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='890' viewBox='0 0 1280 890' role='img' aria-labelledby='tt dd'>
+<title id='tt'>Ten Minutes start page, wide layout (mockup)</title>
+<desc id='dd'>Header with the H1 Ten Minutes. Welcome card with the heading Get ready for your GP appointment, two intro lines and the New appointment button. A card to open a saved draft by Draft ID. Saved appointments with two rows, each with Open, Copy appointment and Delete.</desc>
+<style>text{font-family:'Noto Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;fill:#1F2A2E}.b{font-weight:700}.m{fill:#55606A}.t{fill:#0E6B66}.w{fill:#FFFFFF}.r{fill:#B3261E}.f16{font-size:16px}.f18{font-size:18px}.f22{font-size:22px}.f32{font-size:32px}.ic{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<defs><filter id='sh' x='-5%' y='-10%' width='110%' height='140%'><feDropShadow dx='0' dy='4' stdDeviation='8' flood-color='#1F2A2E' flood-opacity='0.06'/></filter></defs>
+<rect width='1280' height='890' fill='#F7F5F0'/>
+<path d='M0 64.5h1280' stroke='#E2DED6'/>
+<g class='ic' stroke='#0E6B66' transform='translate(300 20)'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></g>
+<text x='334' y='40' class='b f22'>Ten Minutes</text>
+<rect x='300' y='96' width='680' height='332' rx='16' fill='#E3F1EF'/>
+<text x='324' y='150' class='b f32'>Get ready for your</text>
+<text x='324' y='192' class='b f32'>GP appointment</text>
+<text class='f18'><tspan x='324' y='238'>Write down what you want to say before you go, so nothing</tspan><tspan x='324' y='267'>gets forgotten in a short appointment.</tspan></text>
+<text class='f18'><tspan x='324' y='303'>Ten Minutes turns your notes into one printed A4 page you</tspan><tspan x='324' y='332'>can hand to your doctor.</tspan></text>
+<rect x='324' y='356' width='206' height='48' rx='10' fill='#0E6B66'/>
+<text x='427' y='386' text-anchor='middle' class='b f18 w'>New appointment</text>
+<g fill='#FFFFFF' stroke='#0E6B66' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><circle cx='904' cy='164' r='44'/><path d='M904 140v24l16 11' fill='none'/></g>
+<rect x='300.5' y='452.5' width='679' height='164' rx='16' fill='#FFFFFF' stroke='#E2DED6' filter='url(#sh)'/>
+<text x='324' y='494' class='b f22'>Open a saved draft</text>
+<text x='324' y='532' class='b f18'>Draft ID</text>
+<rect x='324.5' y='544.5' width='440' height='48' rx='10' fill='#FFFFFF' stroke='#7A8288'/>
+<rect x='781' y='545' width='96' height='46' rx='10' fill='#FFFFFF' stroke='#0E6B66' stroke-width='2'/>
+<text x='829' y='574' text-anchor='middle' class='b f18 t'>Open</text>
+<text x='300' y='668' class='b f22'>Saved appointments</text>
+<rect x='300.5' y='688.5' width='679' height='72' rx='16' fill='#FFFFFF' stroke='#E2DED6' filter='url(#sh)'/>
+<g class='ic' stroke='#55606A' transform='translate(324 712)'><path d='M6 2.5h8l4 4v15H6z'/><path d='M14 2.5v4h4'/></g>
+<text x='358' y='731' class='b f18'>Created 8 Dec 2026</text>
+<rect x='573' y='702' width='88' height='44' rx='10' fill='#FFFFFF' stroke='#0E6B66' stroke-width='2'/>
+<text x='617' y='730' text-anchor='middle' class='b f18 t'>Open</text>
+<text x='768' y='730' text-anchor='middle' class='b f18 t'>Copy appointment</text>
+<text x='910' y='730' text-anchor='middle' class='b f18 r'>Delete</text>
+<rect x='300.5' y='772.5' width='679' height='72' rx='16' fill='#FFFFFF' stroke='#E2DED6' filter='url(#sh)'/>
+<g class='ic' stroke='#55606A' transform='translate(324 796)'><path d='M6 2.5h8l4 4v15H6z'/><path d='M14 2.5v4h4'/></g>
+<text x='358' y='815' class='b f18'>Created 1 Dec 2026</text>
+<rect x='573' y='786' width='88' height='44' rx='10' fill='#FFFFFF' stroke='#0E6B66' stroke-width='2'/>
+<text x='617' y='814' text-anchor='middle' class='b f18 t'>Open</text>
+<text x='768' y='814' text-anchor='middle' class='b f18 t'>Copy appointment</text>
+<text x='910' y='814' text-anchor='middle' class='b f18 r'>Delete</text>
+</svg>

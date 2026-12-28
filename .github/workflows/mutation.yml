@@ -1,0 +1,56 @@
+name: Mutation report
+
+on: workflow_dispatch
+
+jobs:
+  mutation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Set scratch paths
+        run: |
+          echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/ms-playwright" >> "$GITHUB_ENV"
+          echo "npm_config_cache=$RUNNER_TEMP/npm-cache" >> "$GITHUB_ENV"
+          echo "MUTATION_REPORT_DIR=$RUNNER_TEMP/mutation" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.22.3
+          package-manager-cache: false
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --registry=https://registry.npmjs.org/
+      - name: Run mutation tests
+        timeout-minutes: 10
+        continue-on-error: true
+        run: npx --no-install stryker run test-config/stryker.config.mjs
+      - name: Summarize mutation score
+        if: always()
+        run: |
+          mkdir -p "$MUTATION_REPORT_DIR"
+          report="$MUTATION_REPORT_DIR/mutation-report.json"
+          if [[ -s "$report" ]] &&
+            node --input-type=module - "$report" >> "$GITHUB_STEP_SUMMARY" <<'NODE'
+          import { readFileSync } from "node:fs";
+          const { files } = JSON.parse(readFileSync(process.argv[2], "utf8"));
+          const mutants = Object.values(files).flatMap(({ mutants }) => mutants);
+          const detected = mutants.filter(({ status }) => ["Killed", "Timeout"].includes(status)).length;
+          const missed = mutants.filter(({ status }) => ["Survived", "NoCoverage"].includes(status)).length;
+          const total = detected + missed;
+          console.log(total ? `Mutation score: ${(100 * detected / total).toFixed(2)}%` : "report unavailable");
+          NODE
+          then
+            :
+          else
+            printf '%s\n' '{"status":"report unavailable"}' > "$report"
+            echo "report unavailable" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: mutation-report
+          path: ${{ runner.temp }}/mutation/
+          if-no-files-found: error

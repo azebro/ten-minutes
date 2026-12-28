@@ -1,0 +1,40 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='1170' viewBox='0 0 1280 1170' role='img' aria-labelledby='tt dd'>
+<title id='tt'>Ten Minutes Review with the A4 paper preview (mockup)</title>
+<desc id='dd'>Review: the heading Review, a Saved status, a green banner Page fit: Fits on one page, a white A4 paper preview with the six sections in order, each with an Edit control, blank sections shown as Blank. Not included on the PDF., and the Back to editing and Create PDF buttons.</desc>
+<style>text{font-family:'Noto Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;fill:#1F2A2E}.b{font-weight:700}.m{fill:#55606A}.t{fill:#0E6B66}.w{fill:#FFFFFF}.g{fill:#1E6B3A}.f16{font-size:16px}.f18{font-size:18px}.f22{font-size:22px}.f28{font-size:28px}.ic{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<defs><filter id='pp' x='-10%' y='-5%' width='120%' height='115%'><feDropShadow dx='0' dy='12' stdDeviation='16' flood-color='#1F2A2E' flood-opacity='0.10'/></filter></defs>
+<rect width='1280' height='1170' fill='#F7F5F0'/>
+<path d='M0 64.5h1280' stroke='#E2DED6'/>
+<g class='ic' stroke='#0E6B66' transform='translate(300 20)'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></g>
+<text x='334' y='40' class='b f22'>Ten Minutes</text>
+<text x='300' y='124' class='b f28'>Review</text>
+<rect x='892' y='102' width='88' height='30' rx='15' fill='#E6F2EA'/>
+<g class='ic' stroke='#1E6B3A' transform='translate(901 109) scale(0.667)'><path d='M5 12.5l4.5 4.5L19 7.5'/></g>
+<text x='923' y='123' class='b f16 g'>Saved</text>
+<rect x='300' y='148' width='680' height='56' rx='10' fill='#E6F2EA'/>
+<g class='ic' stroke='#1E6B3A' transform='translate(318 166) scale(0.833)'><path d='M5 12.5l4.5 4.5L19 7.5'/></g>
+<text x='348' y='182' class='f18 g'>Page fit: <tspan class='b'>Fits on one page</tspan></text>
+<rect x='342.5' y='228.5' width='595' height='841' rx='6' fill='#FFFFFF' stroke='#E2DED6' filter='url(#pp)'/>
+<text x='384' y='292' class='b f18'>My main concern today</text>
+<text x='896' y='292' text-anchor='end' class='b f16 t'>Edit</text><path d='M864 296.5h32' stroke='#0E6B66' stroke-width='1.5'/>
+<text class='f16'><tspan x='384' y='318'>Example text for this mockup. Your own words go here,</tspan><tspan x='384' y='339'>exactly as you type them, with line breaks kept.</tspan></text>
+<text x='384' y='384' class='b f18'>What's happening and since when</text>
+<text x='896' y='384' text-anchor='end' class='b f16 t'>Edit</text><path d='M864 388.5h32' stroke='#0E6B66' stroke-width='1.5'/>
+<text class='f16'><tspan x='384' y='410'>Example text. A second line starts here,</tspan><tspan x='384' y='431'>because line breaks you type are kept.</tspan></text>
+<text x='384' y='476' class='b f18'>What I've already tried</text>
+<text x='896' y='476' text-anchor='end' class='b f16 t'>Edit</text><path d='M864 480.5h32' stroke='#0E6B66' stroke-width='1.5'/>
+<text x='384' y='502' class='f16 m'>Blank. Not included on the PDF.</text>
+<text x='384' y='547' class='b f18'>Current medications</text>
+<text x='896' y='547' text-anchor='end' class='b f16 t'>Edit</text><path d='M864 551.5h32' stroke='#0E6B66' stroke-width='1.5'/>
+<text class='f16'><tspan x='384' y='573'>Example item one</tspan><tspan x='384' y='594'>Example item two</tspan></text>
+<text x='384' y='639' class='b f18'>Questions I want to ask</text>
+<text x='896' y='639' text-anchor='end' class='b f16 t'>Edit</text><path d='M864 643.5h32' stroke='#0E6B66' stroke-width='1.5'/>
+<text class='f16'><tspan x='384' y='665'>Example question one?</tspan><tspan x='384' y='686'>Example question two?</tspan></text>
+<text x='384' y='731' class='b f18'>What I'd like to leave with</text>
+<text x='896' y='731' text-anchor='end' class='b f16 t'>Edit</text><path d='M864 735.5h32' stroke='#0E6B66' stroke-width='1.5'/>
+<text x='384' y='757' class='f16 m'>Blank. Not included on the PDF.</text>
+<rect x='301' y='1095' width='204' height='46' rx='10' fill='#FFFFFF' stroke='#0E6B66' stroke-width='2'/>
+<text x='403' y='1124' text-anchor='middle' class='b f18 t'>Back to editing</text>
+<rect x='828' y='1094' width='152' height='48' rx='10' fill='#0E6B66'/>
+<text x='904' y='1124' text-anchor='middle' class='b f18 w'>Create PDF</text>
+</svg>

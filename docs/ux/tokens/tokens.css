@@ -1,0 +1,110 @@
+/* Ten Minutes design tokens v1 (r2). Source: docs/ux/tokens/README.md.
+   Copy into src/client. Reference only these properties in component CSS. */
+
+/* Font: the bundled Noto Sans files, served same-origin. The CSP
+   (default-src 'self') already allows them. Do not change the CSP or add
+   network URLs. Confirm the file names in /fonts/noto-sans-2.008/ and adjust
+   only the file name if it differs. */
+@font-face {
+  font-family: "Noto Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/noto-sans-2.008/NotoSans-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/noto-sans-2.008/NotoSans-Bold.ttf") format("truetype");
+}
+
+:root {
+  /* Colour: base */
+  --color-bg-page: #F7F5F0;
+  --color-bg-surface: #FFFFFF;
+  --color-text: #1F2A2E;
+  --color-text-muted: #55606A;
+  --color-border-subtle: #E2DED6;
+  --color-border-field: #7A8288;
+  --color-skeleton: #ECE8E0;
+  --color-backdrop: rgba(31, 42, 46, 0.45);
+
+  /* Colour: accent and status */
+  --color-primary: #0E6B66;
+  --color-primary-hover: #0A5551;
+  --color-primary-tint: #E3F1EF;
+  --color-on-primary: #FFFFFF;
+  --color-focus: #2B59C3;
+  --color-success: #1E6B3A;
+  --color-success-bg: #E6F2EA;
+  --color-warning: #8A4B00;
+  --color-warning-bg: #FBF0DC;
+  --color-danger: #B3261E;
+  --color-danger-hover: #8C1D17;
+  --color-danger-bg: #FBEAE8;
+  --color-on-danger: #FFFFFF;
+
+  /* Typography */
+  --font-family-base: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --font-size-sm: 1rem;
+  --font-size-md: 1.125rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-3xl: 2rem;
+  --line-height-tight: 1.25;
+  --line-height-heading: 1.3;
+  --line-height-label: 1.4;
+  --line-height-body: 1.6;
+  --line-height-small: 1.5;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Shadow (decorative only) */
+  --shadow-card: 0 1px 2px rgba(31, 42, 46, 0.06), 0 4px 16px rgba(31, 42, 46, 0.06);
+  --shadow-paper: 0 2px 4px rgba(31, 42, 46, 0.08), 0 12px 32px rgba(31, 42, 46, 0.10);
+  --shadow-bar: 0 -2px 12px rgba(31, 42, 46, 0.10);
+  --shadow-dialog: 0 12px 40px rgba(31, 42, 46, 0.20);
+
+  /* Layout and size. All widths are maxima; columns are fluid. */
+  --layout-content-max: 680px;
+  --layout-panel-min: 280px;
+  --layout-panel-width: 328px;
+  --layout-editor-max: 1040px; /* max-width only, never a fixed width */
+  --layout-header-height: 64px;
+  --target-size-min: 44px;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --state-border-width: 4px;
+
+  /* Motion */
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}

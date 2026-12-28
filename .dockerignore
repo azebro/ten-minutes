@@ -1,0 +1,9 @@
+*
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!package.json
+!package-lock.json
+!src/
+!src/**
+!test-config/
+!test-config/**

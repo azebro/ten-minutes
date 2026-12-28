@@ -1,0 +1,16 @@
+# Changelog
+
+## Unreleased
+
+- Published as an independent MIT-licensed open-source project.
+- Replaced private Factory automation with GitHub-hosted checks and image builds.
+- Added standalone, loopback-only Docker Compose deployment with persistent storage.
+
+## 0.1.1
+
+- Screen reader users can jump directly to the start page's welcome card using the "Appointment preparation" landmark.
+
+## 0.1.0
+
+- Initial release of Ten Minutes, with note creation, editing, and deletion.
+- Production uses a persistent SQLite volume with snapshot and migration scripts.

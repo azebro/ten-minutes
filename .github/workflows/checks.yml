@@ -1,0 +1,54 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Set scratch paths
+        run: |
+          echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/ms-playwright" >> "$GITHUB_ENV"
+          echo "npm_config_cache=$RUNNER_TEMP/npm-cache" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.22.3
+          package-manager-cache: false
+      - name: Check repository policy
+        run: |
+          node test-config/check-repo.mjs
+          node --test test-config/check-repo.test.mjs test-config/image-pipeline.test.mjs
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --registry=https://registry.npmjs.org/
+      - name: Typecheck
+        run: npx --no-install tsc --noEmit --project test-config/tsconfig.typecheck.json
+      - name: Lint and format check
+        run: npx --no-install biome check --config-path test-config/biome.json src tests test-config
+      - name: Unit tests and coverage
+        run: npx --no-install vitest run --config test-config/vitest.config.ts --coverage
+      - name: Build server and client
+        run: |
+          npx --no-install tsc --project test-config/tsconfig.server.json
+          npx --no-install vite build --config test-config/vite.config.ts
+      - name: Install Chromium headless shell
+        run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Acceptance tests
+        run: npx --no-install playwright test --config test-config/playwright.config.ts --tsconfig test-config/tsconfig.acceptance.json
+      - name: Upload Playwright failure evidence
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-results
+          path: |
+            playwright-report/
+            test-results/
