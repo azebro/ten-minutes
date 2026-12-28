@@ -1,0 +1,39 @@
+:root {
+  --page: #f7f5f0;
+  --surface: #fff;
+  --text: #1f2a2e;
+  --muted: #55606a;
+  --border: #e2ded6;
+  --primary: #0e6b66;
+  --focus: #2b59c3;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; }
+a { color: var(--primary); text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip-link { position: absolute; top: 0; left: 1rem; padding: 0.75rem; background: var(--surface); transform: translateY(-150%); }
+.skip-link:focus { transform: translateY(0); }
+.site-header { padding: 1rem max(1rem, calc((100% - 64rem) / 2)); border-bottom: 1px solid var(--border); background: var(--surface); }
+.brand { display: inline-block; padding-block: 0.5rem; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+.brand span { margin-left: 0.5rem; color: var(--muted); font-size: 1rem; font-weight: 400; }
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.5rem; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.25rem; }
+nav a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
+main, footer { width: min(100% - 2rem, 52rem); margin-inline: auto; }
+main { padding-block: 2rem; }
+h1, h2, h3 { line-height: 1.3; }
+h1 { font-size: 2rem; }
+h2 { margin-top: 2rem; font-size: 1.5rem; }
+pre { overflow-x: auto; padding: 1rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+code { font-size: 0.9em; overflow-wrap: anywhere; }
+pre code { overflow-wrap: normal; }
+table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+th, td { padding: 0.75rem; border: 1px solid var(--border); text-align: left; }
+th { background: var(--surface); }
+img { display: block; max-width: 100%; height: auto; margin-block: 1rem; border: 1px solid var(--border); border-radius: 6px; }
+footer { padding-block: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 24rem) {
+  .brand span { display: block; margin-left: 0; }
+}

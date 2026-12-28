@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title | default: site.title | escape }} | Documentation</title>
+    <meta name="description" content="{{ site.description | escape }}">
+    <link rel="stylesheet" href="{{ '/docs/assets/site.css' | relative_url }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="{{ '/' | relative_url }}">Ten Minutes <span>Documentation</span></a>
+      <nav aria-label="Main navigation">
+        {% for link in site.navigation %}
+        <a href="{{ link.url | relative_url }}"{% if page.url == link.url or page.url == '/index.html' and link.url == '/' %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {% endfor %}
+        <a href="https://github.com/azebro/ten-minutes">GitHub</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      {{ content }}
+    </main>
+    <footer>
+      <p>Documentation only. Run the application on your own trusted server.</p>
+      <p><a href="{{ '/docs/publishing.html' | relative_url }}">About this site</a> &middot; <a href="{{ '/LICENSE' | relative_url }}">MIT license</a></p>
+    </footer>
+  </body>
+</html>

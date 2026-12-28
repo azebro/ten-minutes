@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added GitHub Pages HTML documentation with architecture, development guidance,
+  and a synthetic design-reference gallery.
 - Published as an independent MIT-licensed open-source project.
 - Replaced private Factory automation with GitHub-hosted checks and image builds.
 - Added standalone, loopback-only Docker Compose deployment with persistent storage.

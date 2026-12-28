@@ -1,0 +1,24 @@
+title: Ten Minutes
+description: Prepare, review, and export your own appointment notes.
+url: https://azebro.github.io
+baseurl: /ten-minutes
+repository: azebro/ten-minutes
+markdown: kramdown
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+  - jekyll-relative-links
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+navigation:
+  - title: Getting started
+    url: /
+  - title: Architecture
+    url: /docs/architecture/overview.html
+  - title: Design
+    url: /docs/ux/
+  - title: Development
+    url: /AGENTS.html
