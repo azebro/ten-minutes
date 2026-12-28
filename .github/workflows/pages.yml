@@ -1,0 +1,89 @@
+name: Documentation
+
+on:
+  pull_request:
+    paths:
+      - docs/**
+      - README.md
+      - AGENTS.md
+      - CHANGELOG.md
+      - LICENSE
+      - THIRD_PARTY_NOTICES.md
+      - src/client/public/fonts/noto-sans-2.008/LICENSE
+      - .github/workflows/pages.yml
+  push:
+    branches: [main]
+    paths:
+      - docs/**
+      - README.md
+      - AGENTS.md
+      - CHANGELOG.md
+      - LICENSE
+      - THIRD_PARTY_NOTICES.md
+      - src/client/public/fonts/noto-sans-2.008/LICENSE
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Stage documentation sources only
+        run: |
+          mkdir -p .pages-source/src/client/public/fonts/noto-sans-2.008
+          cp README.md .pages-source/index.md
+          cp AGENTS.md CHANGELOG.md LICENSE THIRD_PARTY_NOTICES.md .pages-source/
+          cp src/client/public/fonts/noto-sans-2.008/LICENSE .pages-source/src/client/public/fonts/noto-sans-2.008/
+          cp -R docs .pages-source/docs
+          mv .pages-source/docs/_config.yml .pages-source/_config.yml
+          mv .pages-source/docs/_layouts .pages-source/_layouts
+      - name: Build HTML
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: .pages-source
+          destination: _site
+      - name: Check required pages and assets
+        run: |
+          test -s _site/index.html
+          test -s _site/AGENTS.html
+          test -s _site/docs/architecture/overview.html
+          test -s _site/docs/ux/index.html
+          test -s _site/docs/ux/tokens/index.html
+          test -s _site/docs/publishing.html
+          test -s _site/docs/assets/site.css
+          for image in start editor-wide editor-mobile review not-fit; do
+            test -s "_site/docs/ux/mockups/$image.svg"
+          done
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy documentation
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -8,6 +8,10 @@ A4 PDF. You can reopen, copy, or permanently delete an individual note.
 interpret, or generate health content. It has no AI features, telemetry, or
 runtime cloud-service dependency.
 
+Read the [HTML documentation](https://azebro.github.io/ten-minutes/) for
+installation, architecture, development guidance, and design references.
+The documentation site does not run the application or store appointment notes.
+
 ## Quick start
 
 Use Node **24.22.3** and run these commands from the repository root:
@@ -84,7 +88,9 @@ project layout.
 
 GitHub Actions runs checks and Docker builds on GitHub-hosted runners.
 The manually triggered **Mutation report** workflow is informational.
-There is no automatic deployment or dependency on Factory infrastructure.
+There is no automatic application deployment or dependency on Factory
+infrastructure. A separate workflow publishes documentation to GitHub Pages;
+see [documentation publishing](docs/publishing.md).
 
 ## Contributing and license
 
