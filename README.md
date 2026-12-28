@@ -1,5 +1,7 @@
 # Ten Minutes
 
+<img src="docs/assets/ten-minutes-logo.svg" alt="Ten Minutes logo" width="96" height="96">
+
 Prepare for an appointment in your own words. Write your main concern and
 optional supporting notes, review and save them, then export a dated one-page
 A4 PDF. You can reopen, copy, or permanently delete an individual note.

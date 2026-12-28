@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the appointment-note-and-clock logo to the README and documentation
+  header and favicon, with SVG and PNG assets.
 - Added GitHub Pages HTML documentation with architecture, development guidance,
   and a synthetic design-reference gallery.
 - Published as an independent MIT-licensed open-source project.
