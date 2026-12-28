@@ -64,6 +64,8 @@ jobs:
           test -s _site/docs/ux/tokens/index.html
           test -s _site/docs/publishing.html
           test -s _site/docs/assets/site.css
+          test -s _site/docs/assets/ten-minutes-logo.svg
+          test -s _site/docs/assets/ten-minutes-logo.png
           for image in start editor-wide editor-mobile review not-fit; do
             test -s "_site/docs/ux/mockups/$image.svg"
           done
