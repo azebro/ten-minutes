@@ -32,13 +32,15 @@ struct WriteView: View {
             .foregroundStyle(saveStatusColor)
         }
         ToolbarItemGroup {
-          tryAgainButton
+          if saveState == .failed {
+            Button("Try again", systemImage: "arrow.clockwise", action: tryAgain)
+          }
           NavigationLink("Read", value: Screen.read(id))
         }
       }
     }
-    .onChange(of: saveState) {
-      if saveState == .failed { announceNotSaved() }
+    .onChange(of: saveState, initial: true) {
+      announceIfNotSaved()
     }
   }
 
@@ -76,10 +78,14 @@ struct WriteView: View {
         )
         .foregroundStyle(saveStatusColor)
       }
-      tryAgainButton
-        .labelStyle(.titleOnly)
-        .fontWeight(.semibold)
-        .frame(minHeight: 44)
+      if saveState == .failed {
+        Button(action: tryAgain) {
+          Text("Try again")
+            .fontWeight(.semibold)
+            .frame(minHeight: 44)
+            .contentShape(.rect)
+        }
+      }
       NavigationLink(value: Screen.read(id)) {
         Text("Read")
           .fontWeight(.semibold)
@@ -96,13 +102,6 @@ struct WriteView: View {
     .padding([.horizontal, .bottom])
     .padding(.top, 8)
     .background(.page)
-  }
-
-  @ViewBuilder
-  private var tryAgainButton: some View {
-    if saveState == .failed {
-      Button("Try again", systemImage: "arrow.clockwise") { store.save() }
-    }
   }
 
   private func card(for section: NoteSection, text: String) -> some View {
@@ -139,7 +138,13 @@ struct WriteView: View {
     .onTapGesture { editedSection = section }
   }
 
-  private func announceNotSaved() {
+  private func tryAgain() {
+    store.save()
+    announceIfNotSaved()
+  }
+
+  private func announceIfNotSaved() {
+    guard saveState == .failed else { return }
     var message = AttributedString("Not saved")
     message.accessibilitySpeechAnnouncementPriority = .high
     AccessibilityNotification.Announcement(message).post()

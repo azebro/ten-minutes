@@ -10,6 +10,7 @@ class AppTestCase: XCTestCase {
   }
 
   override func tearDown() {
+    try? FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: folder.path)
     try? FileManager.default.removeItem(at: folder)
   }
 
@@ -21,12 +22,15 @@ class AppTestCase: XCTestCase {
     return app
   }
 
-  /// Stores a note as the app would, with the names it uses for the sections.
+  /// Stores a note from 26 December 2026 as the app would, with the names it uses for the
+  /// sections.
   func store(_ texts: [String: String]) throws {
     let id = UUID().uuidString
+    let noon = DateComponents(calendar: .current, year: 2026, month: 12, day: 26, hour: 12)
+    let created = noon.date!.timeIntervalSinceReferenceDate
     let note: [String: Any] = [
       "version": 1,
-      "note": ["id": id, "created": 820_000_000, "changed": 820_000_000, "texts": texts],
+      "note": ["id": id, "created": created, "changed": created, "texts": texts],
     ]
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     try JSONSerialization.data(withJSONObject: note)

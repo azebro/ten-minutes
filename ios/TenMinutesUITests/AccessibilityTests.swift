@@ -27,21 +27,19 @@ final class AccessibilityTests: AppTestCase {
     for textSize in ["L", "AccessibilityXXXL"] {
       let app = launch(
         "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategory\(textSize)")
-      // At the largest size, some text is partly behind the bar at the bottom.
-      let checks = textSize == "L" ? XCUIAccessibilityAuditType.all : .all.subtracting(.contrast)
       let variant = "\(appearance == .dark ? "dark" : "light")-\(textSize)"
       let row = app.buttons.element(containing: "Knee pain on the stairs")
       XCTAssert(row.waitForExistence(timeout: 5))
       XCTAssertEqual(XCUIScreen.main.isDark, appearance == .dark)
-      try audit(app, for: checks, "list-\(variant)")
+      try audit(app, "list-\(variant)", bar: ["New appointment"])
 
       row.tap()
       XCTAssert(app.staticTexts["Saved"].waitForExistence(timeout: 5))
-      try audit(app, for: checks, "writing-\(variant)")
+      try audit(app, "writing-\(variant)", bar: ["Saved", "Read"])
 
       app.buttons["Read"].tap()
       XCTAssert(app.staticTexts["Rest and ice"].waitForExistence(timeout: 5))
-      try audit(app, for: checks, "reading-\(variant)")
+      try audit(app, "reading-\(variant)")
       app.navigationBars.buttons.firstMatch.tap()
 
       try setFolderPermissions(0o500)
@@ -51,10 +49,10 @@ final class AccessibilityTests: AppTestCase {
       // Without the keyboard, which leaves half-hidden text behind it.
       app.navigationBars.buttons["Appointments"].tap()
       row.tap()
-      try audit(app, for: checks, "not-saved-\(variant)")
+      try audit(app, "not-saved-\(variant)", bar: ["Not saved", "Try again", "Read"])
       XCUIDevice.shared.orientation = .landscapeLeft
       XCTAssert(app.navigationBars.staticTexts["Not saved"].waitForExistence(timeout: 5))
-      try audit(app, for: checks, "not-saved-landscape-\(variant)")
+      try audit(app, "not-saved-landscape-\(variant)")
       XCUIDevice.shared.orientation = .portrait
       try setFolderPermissions(0o700)
       XCTAssertEqual(XCUIScreen.main.isDark, appearance == .dark)
@@ -62,15 +60,17 @@ final class AccessibilityTests: AppTestCase {
     }
   }
 
+  /// `bar` names what the bar at the bottom shows, starting at its top.
   @MainActor
-  private func audit(
-    _ app: XCUIApplication, for checks: XCUIAccessibilityAuditType, _ name: String
-  ) throws {
+  private func audit(_ app: XCUIApplication, _ name: String, bar: [String] = []) throws {
     let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
     screenshot.name = name
     screenshot.lifetime = .keepAlways
     add(screenshot)
-    try app.performAccessibilityAudit(for: checks) { issue in
+    let bottom =
+      bar.first.map { app.descendants(matching: .any)[$0].firstMatch.frame.minY }
+      ?? app.frame.maxY
+    try app.performAccessibilityAudit { issue in
       guard let element = issue.element else { return false }
       let isInNavigationBar = app.navigationBars.firstMatch.frame.contains(element.frame)
       return switch issue.auditType {
@@ -78,8 +78,11 @@ final class AccessibilityTests: AppTestCase {
       case .textClipped: element.label.hasPrefix("Headaches")
       // iOS limits how large text gets in the navigation bar.
       case .dynamicType: isInNavigationBar
-      // On iOS 27, the audit misjudges the black text on iOS's own glass buttons.
-      case .contrast: isInNavigationBar && element.label == "Read"
+      // The colours of half-covered text cannot be measured. On iOS 27, the audit also
+      // misjudges the black text on iOS's own glass buttons.
+      case .contrast:
+        element.frame.maxY > bottom && !bar.contains(element.label)
+          || isInNavigationBar && element.label == "Read"
       default: false
       }
     }

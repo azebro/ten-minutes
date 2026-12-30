@@ -108,7 +108,9 @@ final class WritingTests: AppTestCase {
     XCTAssert(app.staticTexts["Not saved"].exists)
 
     try FileManager.default.removeItem(at: folder)
-    app.buttons["Try again"].tap()
+    let tryAgain = app.buttons["Try again"]
+    XCTAssertGreaterThanOrEqual(tryAgain.frame.height, 44)
+    tryAgain.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.05)).tap()
     XCTAssert(app.staticTexts["Saved"].waitForExistence(timeout: 2))
     XCTAssertFalse(app.staticTexts["Not saved"].exists)
     app.terminate()

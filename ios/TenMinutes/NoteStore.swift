@@ -23,7 +23,6 @@ final class NoteStore {
 
   init(folder: URL) {
     self.folder = folder
-    guard FileManager.default.fileExists(atPath: folder.path) else { return }
     do {
       let files = try FileManager.default.contentsOfDirectory(
         at: folder, includingPropertiesForKeys: nil)
@@ -36,6 +35,8 @@ final class NoteStore {
           hasUnreadableNotes = true
         }
       }
+    } catch CocoaError.fileReadNoSuchFile {
+      // Nothing has been stored yet.
     } catch {
       hasUnreadableNotes = true
     }
@@ -77,45 +78,55 @@ final class NoteStore {
   func save() {
     delayedSave?.cancel()
     for note in notes where saveState(of: note.id) != .saved {
-      if note.isBlank, !isStored(note.id) {
-        saveStates[note.id] = .waiting
-        continue
-      }
       do {
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        try JSONEncoder().encode(File(note: note)).write(to: file(of: note.id), options: .atomic)
-        saveStates[note.id] = .saved
+        // A new note that is left blank is not kept, even if it had text for a moment.
+        if note.id == newNoteID, note.isBlank {
+          try removeFile(of: note.id)
+          saveStates[note.id] = .waiting
+        } else {
+          try write(note)
+          saveStates[note.id] = .saved
+        }
       } catch {
         saveStates[note.id] = .failed
       }
     }
   }
 
-  /// A new note that is left blank is not kept, even if it had text for a moment.
+  /// Called when the person returns to the list. From then on, the note is not new.
   func discardNewNoteIfBlank() {
     guard let id = newNoteID else { return }
     newNoteID = nil
-    guard note(id).isBlank else { return }
-    try? FileManager.default.removeItem(at: file(of: id))
-    if !isStored(id) {
+    if note(id).isBlank, (try? removeFile(of: id)) != nil {
       notes.removeAll { $0.id == id }
     }
   }
 
-  private func isStored(_ id: Note.ID) -> Bool {
-    FileManager.default.fileExists(atPath: file(of: id).path)
+  private func write(_ note: Note) throws {
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    try JSONEncoder().encode(File(note: note))
+      .write(to: folder.appending(path: Self.fileName(of: note.id)), options: .atomic)
   }
 
-  private func file(of id: Note.ID) -> URL {
-    folder.appending(path: "\(id.uuidString).json")
+  private func removeFile(of id: Note.ID) throws {
+    do {
+      try FileManager.default.removeItem(at: folder.appending(path: Self.fileName(of: id)))
+    } catch CocoaError.fileNoSuchFile {
+      // It was never stored.
+    }
   }
 
   private static func read(_ file: URL) throws -> Note {
     let content = try JSONDecoder().decode(File.self, from: Data(contentsOf: file))
-    // An older build must not read a newer file and then drop what it does not know.
-    guard content.version == File.currentVersion else {
-      throw CocoaError(.fileReadCorruptFile)
-    }
+    // An older build must not read a newer file and then drop what it does not know. With
+    // the wrong name, saving the note could replace another one.
+    guard content.version == File.currentVersion,
+      file.lastPathComponent == fileName(of: content.note.id)
+    else { throw CocoaError(.fileReadCorruptFile) }
     return content.note
+  }
+
+  private static func fileName(of id: Note.ID) -> String {
+    "\(id.uuidString).json"
   }
 }

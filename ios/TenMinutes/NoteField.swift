@@ -5,7 +5,6 @@ import SwiftUI
 /// iOS adds its grey suggestions to the text of a field before they are accepted.
 /// SwiftUI's own field reports them, so the app would store words nobody wrote.
 struct NoteField: UIViewRepresentable {
-  /// Large enough for one line to be an easy target.
   static let insets = EdgeInsets(top: 6, leading: 16, bottom: 16, trailing: 16)
 
   let label: String
@@ -43,7 +42,7 @@ struct NoteField: UIViewRepresentable {
   ) -> CGSize? {
     guard let width = proposal.width, width.isFinite else { return nil }
     let size = CGSize(width: width, height: .greatestFiniteMagnitude)
-    return CGSize(width: width, height: view.sizeThatFits(size).height)
+    return CGSize(width: width, height: max(44, view.sizeThatFits(size).height))
   }
 
   final class Coordinator: NSObject, UITextViewDelegate {
@@ -64,8 +63,8 @@ extension UITextView {
   /// text right after the cursor. In a word that is still being composed, the cursor
   /// follows the marked text.
   fileprivate var writtenText: String {
-    guard let marked = markedTextRange, selectedTextRange?.start == marked.start,
-      selectedTextRange?.isEmpty == true
+    guard let marked = markedTextRange, let cursor = selectedTextRange, cursor.isEmpty,
+      compare(cursor.start, to: marked.start) == .orderedSame
     else { return text }
     let start = offset(from: beginningOfDocument, to: marked.start)
     let length = offset(from: marked.start, to: marked.end)
