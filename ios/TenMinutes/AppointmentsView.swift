@@ -50,7 +50,7 @@ struct AppointmentsView: View {
       }
     }
     .onChange(of: path) {
-      if path.isEmpty { store.discardNewNoteIfBlank() }
+      if path.isEmpty { store.discardBlankNewNotes() }
     }
   }
 
