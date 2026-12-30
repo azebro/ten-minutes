@@ -51,6 +51,26 @@ test("Compose persists notes in a node-owned volume and binds only loopback", (t
 	t.assert.doesNotMatch(compose, /external:|edge|\$\{IMAGE\}/);
 });
 
+test("the Image workflow runs the Docker tests on the image it built and rejects skips", (t) => {
+	const workflow = read(".github/workflows/image.yml");
+	t.assert.match(workflow, /^ {2}pull_request:$/m);
+	t.assert.match(workflow, /^ {2}push:\n {4}branches: \[main\]$/m);
+	const steps = workflow.split(/^ {6}- /m).slice(1);
+	const built = steps.findIndex((step) => /run: docker build /.test(step));
+	const image = /--tag (\S+) \.$/m.exec(steps[built])?.[1];
+	t.assert.ok(image, "the workflow must build a tagged image");
+	const tested = steps.findIndex((step) => /playwright test /.test(step));
+	t.assert.ok(tested > built, "the tests must run after the image is built");
+	const tests = steps[tested];
+	t.assert.match(tests, /--grep "Docker volume\|built Linux runtime image"/);
+	t.assert.match(tests, /^ {10}TM08_DOCKER: "1"$/m);
+	for (const name of ["TM08_IMAGE", "TM10_IMAGE"]) {
+		t.assert.match(tests, new RegExp(`^ {10}${name}: ${image}$`, "m"));
+	}
+	// Playwright exits 0 when tests are skipped, so the step checks the counts.
+	t.assert.match(tests, /stats\.expected !== 6 \|\| stats\.skipped/);
+});
+
 test("CI builds on hosted runners without Factory credentials or deployment", (t) => {
 	for (const name of ["checks", "image", "mutation"]) {
 		const workflow = read(`.github/workflows/${name}.yml`);

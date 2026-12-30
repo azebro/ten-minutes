@@ -17,5 +17,30 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.22.3
+          package-manager-cache: false
       - name: Build standalone image
         run: docker build --build-arg APP_NAME=ten-minutes --tag ten-minutes:ci .
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --registry=https://registry.npmjs.org/
+      - name: Build server and client
+        run: |
+          npx --no-install tsc --project test-config/tsconfig.server.json
+          npx --no-install vite build --config test-config/vite.config.ts
+      # Playwright passes a run with skipped tests, so all six must be counted.
+      - name: Run the Docker tests on the image
+        env:
+          TM08_DOCKER: "1"
+          TM08_IMAGE: ten-minutes:ci
+          TM10_IMAGE: ten-minutes:ci
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/docker-tests.json
+        run: |
+          npx --no-install playwright test --config test-config/playwright.config.ts --tsconfig test-config/tsconfig.acceptance.json --grep "Docker volume|built Linux runtime image" --reporter=list,json
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          const { stats } = JSON.parse(readFileSync(process.env.PLAYWRIGHT_JSON_OUTPUT_FILE, "utf8"));
+          console.log(`Docker tests: ${stats.expected} passed, ${stats.skipped} skipped`);
+          if (stats.expected !== 6 || stats.skipped) process.exit(1);
+          NODE
