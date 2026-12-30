@@ -656,5 +656,45 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - Review of agent memory: the stored fact that CI always skips the Docker tests was outdated. The Image workflow runs them since PR #8. The fact was voted down.
 - Next (planned): a complete run on iOS 27.0, commit IOS-2, then the two independent reviews.
 
+## Update U-056
+- Timestamp: 2026-12-30T19:33:53Z
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-056
+- IOS-2 (read it in the room) was committed as 303ead9. README, changelog and work log were committed as dc94eb8. Board: task #10 moved to In review.
+- Two faults were found by looking at screenshots while all tests passed. The reading screen was blank after a layout change. On iOS 27, the simulator had ignored the switch to dark mode, so dark mode had not been tested there.
+- Both were fixed before the commit. The tests now check from the pixels of a screenshot that text can be seen and that the mode really changed.
+
+## Update U-057
+- Timestamp: 2026-12-30T19:52:13Z
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-057
+- First review round of dc94eb8. GPT-6.3 Astra (xhigh): changes required, with 3 major and 3 minor findings. Gemini 4 Neon (high): approve with minor fixes, with 1 major and 3 minor findings and 3 details. No blockers.
+- All findings were accepted and fixed in 035064f, with new tests for the behaviour. Main points:
+  - A file with the name of another note is reported instead of used.
+  - A notes folder that cannot be opened is reported.
+  - An emptied new note no longer comes back.
+  - VoiceOver announces another failed attempt.
+  - "Try again" reacts across its full height.
+  - The signing file also applies to the test targets.
+
+## Update U-058
+- Timestamp: 2026-12-30T20:08:40Z
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-058
+- Second and third review rounds: Gemini approved 035064f. GPT found two smaller points, then one remaining edge case of the first round: an empty draft could be stored for good after storage had failed.
+- Fixed in f3168d0. Both reviewers approved f3168d0 with no open findings.
+
+## Update U-059
+- Timestamp: 2026-12-30T20:16:36Z
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-059
+- Final verification at f3168d0 with the command from AGENTS.md: all 24 unit tests and 12 screen tests pass on both iOS 26.5 and iOS 27.0.
+- Not verified yet, because it needs a real iPhone: VoiceOver and the screen staying on (RC-2 and RC-4 in the spec).
+- Next (planned): open the pull request for IOS-1 and IOS-2 and merge it when all checks on GitHub are green (standing permission from the owner). Then IOS-3, the first TestFlight build.
+
 ## Final persisted update
-- Final update ID: U-055
+- Final update ID: U-059
