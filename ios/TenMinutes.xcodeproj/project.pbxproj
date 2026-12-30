@@ -1,0 +1,443 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		7E4D1A000000000000000031 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7E4D1A000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7E4D1A000000000000000010;
+			remoteInfo = TenMinutes;
+		};
+		7E4D1A000000000000000032 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7E4D1A000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7E4D1A000000000000000010;
+			remoteInfo = TenMinutes;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		7E4D1A000000000000000004 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		7E4D1A000000000000000011 /* TenMinutes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TenMinutes.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7E4D1A000000000000000012 /* TenMinutesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TenMinutesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7E4D1A000000000000000013 /* TenMinutesUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TenMinutesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		7E4D1A000000000000000005 /* TenMinutes */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TenMinutes;
+			sourceTree = "<group>";
+		};
+		7E4D1A000000000000000006 /* TenMinutesTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TenMinutesTests;
+			sourceTree = "<group>";
+		};
+		7E4D1A000000000000000007 /* TenMinutesUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TenMinutesUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7E4D1A000000000000000022 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E4D1A000000000000000025 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E4D1A000000000000000028 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7E4D1A000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				7E4D1A000000000000000004 /* Signing.xcconfig */,
+				7E4D1A000000000000000005 /* TenMinutes */,
+				7E4D1A000000000000000006 /* TenMinutesTests */,
+				7E4D1A000000000000000007 /* TenMinutesUITests */,
+				7E4D1A000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7E4D1A000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7E4D1A000000000000000011 /* TenMinutes.app */,
+				7E4D1A000000000000000012 /* TenMinutesTests.xctest */,
+				7E4D1A000000000000000013 /* TenMinutesUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7E4D1A000000000000000010 /* TenMinutes */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7E4D1A000000000000000042 /* Build configuration list for PBXNativeTarget "TenMinutes" */;
+			buildPhases = (
+				7E4D1A000000000000000021 /* Sources */,
+				7E4D1A000000000000000022 /* Frameworks */,
+				7E4D1A000000000000000023 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				7E4D1A000000000000000005 /* TenMinutes */,
+			);
+			name = TenMinutes;
+			productName = TenMinutes;
+			productReference = 7E4D1A000000000000000011 /* TenMinutes.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7E4D1A000000000000000014 /* TenMinutesTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7E4D1A000000000000000043 /* Build configuration list for PBXNativeTarget "TenMinutesTests" */;
+			buildPhases = (
+				7E4D1A000000000000000024 /* Sources */,
+				7E4D1A000000000000000025 /* Frameworks */,
+				7E4D1A000000000000000026 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7E4D1A000000000000000033 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				7E4D1A000000000000000006 /* TenMinutesTests */,
+			);
+			name = TenMinutesTests;
+			productName = TenMinutesTests;
+			productReference = 7E4D1A000000000000000012 /* TenMinutesTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		7E4D1A000000000000000015 /* TenMinutesUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7E4D1A000000000000000044 /* Build configuration list for PBXNativeTarget "TenMinutesUITests" */;
+			buildPhases = (
+				7E4D1A000000000000000027 /* Sources */,
+				7E4D1A000000000000000028 /* Frameworks */,
+				7E4D1A000000000000000029 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7E4D1A000000000000000034 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				7E4D1A000000000000000007 /* TenMinutesUITests */,
+			);
+			name = TenMinutesUITests;
+			productName = TenMinutesUITests;
+			productReference = 7E4D1A000000000000000013 /* TenMinutesUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7E4D1A000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2730;
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					7E4D1A000000000000000010 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					7E4D1A000000000000000014 = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = 7E4D1A000000000000000010;
+					};
+					7E4D1A000000000000000015 = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = 7E4D1A000000000000000010;
+					};
+				};
+			};
+			buildConfigurationList = 7E4D1A000000000000000041 /* Build configuration list for PBXProject "TenMinutes" */;
+			developmentRegion = "en-GB";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"en-GB",
+				Base,
+			);
+			mainGroup = 7E4D1A000000000000000002;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7E4D1A000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7E4D1A000000000000000010 /* TenMinutes */,
+				7E4D1A000000000000000014 /* TenMinutesTests */,
+				7E4D1A000000000000000015 /* TenMinutesUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7E4D1A000000000000000023 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E4D1A000000000000000026 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E4D1A000000000000000029 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7E4D1A000000000000000021 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E4D1A000000000000000024 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E4D1A000000000000000027 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7E4D1A000000000000000033 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7E4D1A000000000000000010 /* TenMinutes */;
+			targetProxy = 7E4D1A000000000000000031 /* PBXContainerItemProxy */;
+		};
+		7E4D1A000000000000000034 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7E4D1A000000000000000010 /* TenMinutes */;
+			targetProxy = 7E4D1A000000000000000032 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		7E4D1A000000000000000051 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7E4D1A000000000000000052 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		7E4D1A000000000000000053 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7E4D1A000000000000000004 /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Ten Minutes";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.azebro.ten-minutes";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		7E4D1A000000000000000054 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7E4D1A000000000000000004 /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Ten Minutes";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.azebro.ten-minutes";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		7E4D1A000000000000000055 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.azebro.ten-minutes.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TenMinutes.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TenMinutes";
+			};
+			name = Debug;
+		};
+		7E4D1A000000000000000056 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.azebro.ten-minutes.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TenMinutes.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TenMinutes";
+			};
+			name = Release;
+		};
+		7E4D1A000000000000000057 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.azebro.ten-minutes.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TEST_TARGET_NAME = TenMinutes;
+			};
+			name = Debug;
+		};
+		7E4D1A000000000000000058 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.azebro.ten-minutes.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TEST_TARGET_NAME = TenMinutes;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7E4D1A000000000000000041 /* Build configuration list for PBXProject "TenMinutes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7E4D1A000000000000000051 /* Debug */,
+				7E4D1A000000000000000052 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7E4D1A000000000000000042 /* Build configuration list for PBXNativeTarget "TenMinutes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7E4D1A000000000000000053 /* Debug */,
+				7E4D1A000000000000000054 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7E4D1A000000000000000043 /* Build configuration list for PBXNativeTarget "TenMinutesTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7E4D1A000000000000000055 /* Debug */,
+				7E4D1A000000000000000056 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7E4D1A000000000000000044 /* Build configuration list for PBXNativeTarget "TenMinutesUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7E4D1A000000000000000057 /* Debug */,
+				7E4D1A000000000000000058 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7E4D1A000000000000000001 /* Project object */;
+}

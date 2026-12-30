@@ -1,0 +1,4 @@
+// Signing details stay on the Mac that builds the app. To run on an iPhone,
+// create ios/Local.xcconfig, which Git ignores, with this line:
+// DEVELOPMENT_TEAM = <your team ID>
+#include? "Local.xcconfig"
