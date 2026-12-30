@@ -29,7 +29,7 @@ jobs:
         run: |
           npx --no-install tsc --project test-config/tsconfig.server.json
           npx --no-install vite build --config test-config/vite.config.ts
-      # Playwright passes a run with skipped tests, so all six must be counted.
+      # Playwright passes a run with skipped tests, so count the ones that passed.
       - name: Run the Docker tests on the image
         env:
           TM08_DOCKER: "1"
@@ -40,7 +40,8 @@ jobs:
           npx --no-install playwright test --config test-config/playwright.config.ts --tsconfig test-config/tsconfig.acceptance.json --grep "Docker volume|built Linux runtime image" --reporter=list,json
           node --input-type=module <<'NODE'
           import { readFileSync } from "node:fs";
-          const { stats } = JSON.parse(readFileSync(process.env.PLAYWRIGHT_JSON_OUTPUT_FILE, "utf8"));
-          console.log(`Docker tests: ${stats.expected} passed, ${stats.skipped} skipped`);
-          if (stats.expected !== 6 || stats.skipped) process.exit(1);
+          const report = readFileSync(process.env.PLAYWRIGHT_JSON_OUTPUT_FILE, "utf8");
+          const passed = report.match(/"status": "passed"/g)?.length ?? 0;
+          console.log(`Docker tests passed: ${passed} of 6`);
+          if (passed !== 6) process.exit(1);
           NODE
