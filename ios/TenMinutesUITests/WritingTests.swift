@@ -57,6 +57,25 @@ final class WritingTests: AppTestCase {
   }
 
   @MainActor
+  func testTheLineBeingWrittenIsVisibleInLandscapeAtTheLargestTextSize() {
+    XCUIDevice.shared.orientation = .landscapeLeft
+    defer { XCUIDevice.shared.orientation = .portrait }
+    let app = launch(
+      "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL")
+    app.buttons["New appointment"].tap()
+    app.staticTexts["My main concern today"].tap()
+    app.typeText("Knee pain")
+    let bar = app.navigationBars.firstMatch
+    XCTAssert(bar.staticTexts["Saved"].waitForExistence(timeout: 2))
+    XCTAssert(bar.buttons["Read"].isHittable)
+
+    let field = app.textViews["My main concern today"]
+    XCTAssert(field.showsText)
+    XCTAssertGreaterThanOrEqual(field.frame.minY, bar.frame.maxY)
+    XCTAssertLessThanOrEqual(field.frame.maxY, app.keyboards.firstMatch.frame.minY)
+  }
+
+  @MainActor
   func testAnUnfinishedWordIsStoredAtOnceWhenTheAppLeavesTheScreen() {
     let app = launch()
     app.buttons["New appointment"].tap()
