@@ -54,3 +54,22 @@ To run the app on an iPhone, create `ios/Local.xcconfig`, which Git ignores, wit
 the line `DEVELOPMENT_TEAM = <your team ID>`. Do not choose a team in Xcode,
 which would write the ID into the project file. Do not add iCloud, network
 access or third-party packages.
+
+To send a build to TestFlight, pass all tests on both iOS versions and merge.
+For every build after the first, raise both `CURRENT_PROJECT_VERSION` entries in
+the project file before that. Then run from `main`:
+
+```sh
+xcodebuild archive -project ios/TenMinutes.xcodeproj -scheme TenMinutes \
+  -destination 'generic/platform=iOS' -allowProvisioningUpdates \
+  -archivePath ios/build/TenMinutes.xcarchive &&
+xcodebuild -exportArchive -allowProvisioningUpdates \
+  -archivePath ios/build/TenMinutes.xcarchive \
+  -exportOptionsPlist ios/ExportOptions.plist -exportPath ios/build/upload
+```
+
+This uploads the build, for internal testers only. It needs `ios/Local.xcconfig`,
+an Apple account in Xcode and the app's record in App Store Connect. When Apple
+has processed the build, install it from TestFlight and do the manual check in
+the [spec](https://github.com/azebro/ten-minutes/blob/main/spec/SPEC-iphone-app.md).
+A build stops opening after 90 days.
