@@ -69,7 +69,7 @@ test("the Image workflow runs the Docker tests on the image it built and rejects
 	}
 	// Playwright exits 0 when tests are skipped, so the step counts the passes.
 	t.assert.match(tests, /report\.match\(\/"status": "passed"\/g\)/);
-	t.assert.match(tests, /if \(passed !== 6\) process\.exit\(1\);/);
+	t.assert.match(tests, /if \(passed !== 6 \|\| skipped\) process\.exit\(1\);/);
 });
 
 test("CI builds on hosted runners without Factory credentials or deployment", (t) => {
