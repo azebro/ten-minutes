@@ -356,7 +356,7 @@ it("keeps every note when the delete confirmation is cancelled or escaped", asyn
 		expect(dialog.textContent).toMatch(/deleted permanently/i);
 		expect(dialog.textContent).toMatch(/copies made from it are not affected/i);
 		expect(dialog.textContent).toMatch(
-			/older encrypted homelab backups may still hold a copy/i,
+			/Downloaded PDFs and older backups may still hold a copy\./,
 		);
 		const cancel = screen.getByRole("button", { name: "Cancel" });
 		expect(document.activeElement).toBe(cancel);

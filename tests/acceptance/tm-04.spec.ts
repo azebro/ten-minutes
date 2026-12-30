@@ -110,7 +110,7 @@ test("TM-04 AC-18/20: confirmation names one target, warns about backups, and ca
 		await expect(dialog).toContainText(/deleted permanently/i);
 		await expect(dialog).toContainText(/copies made from it are not affected/i);
 		await expect(dialog).toContainText(
-			/older encrypted homelab backups may still hold a copy/i,
+			/Downloaded PDFs and older backups may still hold a copy\./,
 		);
 		await expect(
 			dialog.getByRole("button", { name: "Delete permanently", exact: true }),

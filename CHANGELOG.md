@@ -6,6 +6,8 @@
   README explains what the proxy has to pass on.
 - Symbols, units and fractions such as °, µ, ½ and £ can be printed. Notes that
   contain them no longer block the PDF.
+- The delete dialog says that downloaded PDFs and older backups may still hold a
+  copy. It used to describe the backups of one private installation.
 - Added the appointment-note-and-clock logo to the README and documentation
   header and favicon, with SVG and PNG assets.
 - Added GitHub Pages HTML documentation with architecture, development guidance,
