@@ -67,8 +67,9 @@ test("the Image workflow runs the Docker tests on the image it built and rejects
 	for (const name of ["TM08_IMAGE", "TM10_IMAGE"]) {
 		t.assert.match(tests, new RegExp(`^ {10}${name}: ${image}$`, "m"));
 	}
-	// Playwright exits 0 when tests are skipped, so the step checks the counts.
-	t.assert.match(tests, /stats\.expected !== 6 \|\| stats\.skipped/);
+	// Playwright exits 0 when tests are skipped, so the step counts the passes.
+	t.assert.match(tests, /report\.match\(\/"status": "passed"\/g\)/);
+	t.assert.match(tests, /if \(passed !== 6\) process\.exit\(1\);/);
 });
 
 test("CI builds on hosted runners without Factory credentials or deployment", (t) => {
