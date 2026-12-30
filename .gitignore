@@ -14,3 +14,15 @@
 *.sqlite-*
 *.pem
 *.key
+
+# iPhone app: signing details, Xcode user data and builds
+/ios/Local.xcconfig
+/ios/build/
+/ios/DerivedData/
+xcuserdata/
+*.cer
+*.ipa
+*.mobileprovision
+*.p8
+*.p12
+*.xcarchive/

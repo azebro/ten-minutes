@@ -1,0 +1,102 @@
+import SwiftUI
+
+struct AppointmentsView: View {
+  private enum Screen: Hashable {
+    case write(Note.ID)
+  }
+
+  let store: NoteStore
+  @State private var path: [Screen] = []
+  @Environment(\.dynamicTypeSize) private var textSize
+
+  var body: some View {
+    NavigationStack(path: $path) {
+      List {
+        Section {
+          if store.hasUnreadableNotes {
+            unreadableNotice
+          } else if store.notes.isEmpty {
+            Text("No appointments yet")
+              .foregroundStyle(.muted)
+          }
+          ForEach(store.notes) { note in
+            NavigationLink(value: Screen.write(note.id)) {
+              row(for: note)
+            }
+          }
+        } header: {
+          title
+        } footer: {
+          Text("Your notes stay on this iPhone and in its backups.")
+            .foregroundStyle(.muted)
+        }
+        .listRowBackground(Color.surface)
+      }
+      .scrollContentBackground(.hidden)
+      .background(.page)
+      .safeAreaBar(edge: .bottom) {
+        newAppointmentButton
+      }
+      .scrollEdgeEffectStyle(.hard, for: .bottom)
+      .navigationTitle("Appointments")
+      .navigationBarTitleDisplayMode(.inline)
+      .toolbar(removing: .title)
+      .navigationDestination(for: Screen.self) { screen in
+        switch screen {
+        case .write(let id): WriteView(store: store, id: id)
+        }
+      }
+    }
+    .onChange(of: path) {
+      if path.isEmpty { store.discardNewNoteIfBlank() }
+    }
+  }
+
+  /// The navigation bar's own large title is cut off at the largest text sizes.
+  private var title: some View {
+    Text("Appointments")
+      .font(.largeTitle.bold())
+      .foregroundStyle(.ink)
+      .lineLimit(1)
+      .minimumScaleFactor(0.5)
+      .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
+      .accessibilityAddTraits(.isHeader)
+  }
+
+  private var unreadableNotice: some View {
+    Label(
+      "Some appointments can't be read. They are still on this iPhone and have not been changed.",
+      systemImage: "exclamationmark.triangle"
+    )
+    .foregroundStyle(.danger)
+  }
+
+  private func row(for note: Note) -> some View {
+    VStack(alignment: .leading, spacing: 4) {
+      Text(note.firstWords)
+        .font(.headline)
+        .foregroundStyle(.ink)
+        .lineLimit(textSize.isAccessibilitySize ? 3 : 1)
+      Text(note.date)
+        .font(.subheadline)
+        .foregroundStyle(.muted)
+    }
+    .padding(.vertical, 4)
+  }
+
+  private var newAppointmentButton: some View {
+    Button {
+      path = [.write(store.startNote())]
+    } label: {
+      Text("New appointment")
+        .fontWeight(.semibold)
+        .foregroundStyle(.onAccent)
+        .frame(maxWidth: .infinity)
+    }
+    .buttonStyle(.borderedProminent)
+    .buttonBorderShape(.capsule)
+    .controlSize(.large)
+    .padding([.horizontal, .bottom])
+    .padding(.top, 8)
+  }
+}

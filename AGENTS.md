@@ -36,3 +36,21 @@ TypeScript, lint, browser, and test configuration lives in `test-config/`.
 The root `tsconfig.json` is for editors. External GitHub Actions stay pinned
 to full commit SHAs. Keep the Docker image non-root and the default Compose
 port bound to loopback.
+
+## iPhone app
+
+The app in `ios/` shares no code with the web app. It needs a Mac with Xcode 27
+and iPhone 17 simulators for iOS 26.5 and iOS 27.0. GitHub does not test it, so
+run these checks before every pull request that changes it:
+
+```sh
+xcodebuild test -project ios/TenMinutes.xcodeproj -scheme TenMinutes \
+  -destination 'platform=iOS Simulator,name=iPhone 17,OS=26.5' \
+  -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.0'
+xcrun swift-format lint --strict --recursive ios
+```
+
+To run the app on an iPhone, create `ios/Local.xcconfig`, which Git ignores, with
+the line `DEVELOPMENT_TEAM = <your team ID>`. Do not choose a team in Xcode,
+which would write the ID into the project file. Do not add iCloud, network
+access or third-party packages.
