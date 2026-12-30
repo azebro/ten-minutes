@@ -132,7 +132,10 @@ export function registerAppointments(
 	app.register(async (api) => {
 		api.addHook("onRequest", async (request, reply) => {
 			if (request.method === "GET" || request.method === "HEAD") return;
-			if (request.headers.origin !== `http://${request.host}`) {
+			// Behind an HTTPS proxy the browser's origin is https, but this
+			// server still receives plain HTTP, so either scheme can be its own.
+			const own = [`http://${request.host}`, `https://${request.host}`];
+			if (!own.includes(request.headers.origin ?? "")) {
 				return reply
 					.code(403)
 					.send({ error: "Use the app from its own origin." });
