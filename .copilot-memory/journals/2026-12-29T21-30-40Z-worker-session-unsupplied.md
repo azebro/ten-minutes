@@ -585,5 +585,76 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - Next (planned, not yet started): a build worker (MAI Code 2.1, available again) implements IOS-1, then IOS-2. Its work will be reviewed by Claude Opus 5.6 and Gemini 4 Neon.
 - Attempted, verified, or approved: none in this update.
 
+## Update U-048
+- Timestamp: 2026-12-30T16:15:00Z
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-048
+- Task: IOS-1. The build worker (MAI Code 2.1, high) failed after about eight minutes. The service reported that the requested model is not supported.
+- Left behind by the worker: a project file, empty stubs and draft tests. No screens.
+- Decision (approved fallback): the coordinating session (Claude Opus 5.6) builds IOS-1 and IOS-2 itself. The worker's leftover code was discarded.
+- Consequence: the reviewers for this work are GPT-6.3 Astra and Gemini 4 Neon, not Claude and Gemini as planned in U-047.
+
+## Update U-049
+- Timestamp: 2026-12-30T16:36:00Z
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-049
+- Finding (measured on iOS 26.5 and iOS 27.0 simulators): iOS puts its grey word suggestions into the text of a field before they are accepted. SwiftUI's own text fields report them. An app that saves while typing would store words nobody wrote.
+- Decision: the text fields wrap UITextView (ios/TenMinutes/NoteField.swift) and leave out marked text that starts at the cursor. A word that is still being composed is kept, because the cursor follows it.
+- Also measured: 10,000 characters draw completely with plain SwiftUI text, also at the largest text size.
+- Also noted: when a person leaves a field in the middle of a word, iOS itself completes or corrects it, as in every app. The app stores the text as it then stands.
+
+## Update U-050
+- Timestamp: 2026-12-30T17:10:00Z
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-050
+- Correction: an apparent fault, where the cursor jumped to the start of the text, was not a fault in the app. The test tool's plain tap on a text view taps the start of the text.
+- Change: tests now tap a section title or an exact position.
+
+## Update U-051
+- Timestamp: 2026-12-30T18:01:48Z
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-051
+- Task: IOS-1 (write a note and find it again) was built test-first and committed as 1b99bd7 on the feature branch.
+- Verified on iOS 26.5: 19 unit tests and 8 screen tests pass, including Apple's accessibility audit in light and dark at the standard and the largest text size.
+- Verified on iOS 27.0 before the last layout changes: the 7 functional screen tests passed. A complete run on iOS 27.0 is still to come.
+- Board: #9 moved to In review, #10 to In progress.
+
+## Update U-052
+- Timestamp: 2026-12-30T18:05:00Z
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-052
+- Task: IOS-2 (read it in the room) was built test-first: the reading screen, the "Read" button and keeping the phone awake.
+- Status: not committed yet.
+
+## Update U-053
+- Timestamp: 2026-12-30T18:42:00Z
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-053
+- Manual check on the smallest iPhone that runs iOS 26 found two faults that no automated test had caught. At the largest text size, the bar at the bottom covered the line being written. In landscape, it collided with the keyboard and the back button.
+- Fix: when there is no room, the save status, "Try again" and "Read" move to the navigation bar.
+- Added: a regression test and a landscape accessibility audit.
+
+## Update U-054
+- Timestamp: 2026-12-30T18:45:00Z
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-054
+- Test environment: the Mac was short of memory because of other work. Three test runs hung before they started a test, always on a simulator that had just started.
+- What works: build for testing first, restart the simulator, wait until it is ready, then test without building, on one simulator at a time.
+
+## Update U-055
+- Timestamp: 2026-12-30T18:50:00Z
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-055
+- Review of agent memory: the stored fact that CI always skips the Docker tests was outdated. The Image workflow runs them since PR #8. The fact was voted down.
+- Next (planned): a complete run on iOS 27.0, commit IOS-2, then the two independent reviews.
+
 ## Final persisted update
-- Final update ID: U-047
+- Final update ID: U-055

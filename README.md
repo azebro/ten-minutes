@@ -81,6 +81,15 @@ Choose a new destination filename for each snapshot. Copy snapshots to
 encrypted storage outside the volume and verify restores; no scheduled
 backup service is included.
 
+## iPhone app
+
+A separate iPhone app is being built in
+[`ios/`](https://github.com/azebro/ten-minutes/tree/main/ios). You write what
+you want to say on the phone, and read it in large print during the appointment.
+Notes are saved as you type. They stay on the phone and in its backups, and are
+not shared with the web app. The app needs iOS 26 and is not in the App Store.
+[AGENTS.md](AGENTS.md#iphone-app) explains how to build and test it.
+
 ## Development
 
 | Command | Purpose |
