@@ -315,3 +315,107 @@ Batch 3 (appended later in this same journal file; launch host clock UTC 2026-12
 
 ## Final persisted update
 - Final update ID: U-024
+
+---
+
+Batch 4 (appended later in this same journal file; launch host clock UTC 2026-12-30T14:18:37Z). Coordinator session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5. Reviewer IDs: GPT-6.3 Astra b01bbec0-22fc-43c3-b02b-957803b775c2; Gemini 4 Neon 6217b074-0484-40f4-bce1-5916378be082. This logger session ID: not supplied at launch; the existing filename is retained. Preceding journal reference: this file, final persisted update U-024. Branch for this batch: fix/standalone-fixes, pull request #8 into main (per launch metadata). Device: macOS. No handoff snapshot was requested. Times marked approximate were supplied that way and are recorded as supplied.
+
+## Update U-025
+- Timestamp: 2026-12-30T13:35:31Z
+- Branch: fix/standalone-fixes
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-025
+- Task: FIX-1 (HTTPS behind a proxy; issue #6). Commit 45cad07.
+- Verified:
+  - Test first: only the two https test cases failed; after the change, all tests passed.
+  - AC-1.5 checked once in Chromium through real proxies:
+    - Caddy with default settings: full note workflow allowed.
+    - nginx with the README line: full note workflow allowed.
+    - nginx without that line: refused with HTTP 403.
+- Status: done.
+
+## Update U-026
+- Timestamp: 2026-12-30T13:38:45Z
+- Branch: fix/standalone-fixes
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-026
+- Task: FIX-2 (printable symbols in PDF export; issue #7). Commit 63ccd47.
+- Verified:
+  - Two new acceptance tests failed first, then passed.
+  - All 1,717 printable characters export exactly as typed (1,489 before the change, 228 added).
+  - Expected counts were worked out separately using Python's Unicode tables.
+- Status: done.
+
+## Update U-027
+- Timestamp: 2026-12-30T13:44:49Z
+- Branch: fix/standalone-fixes
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-027
+- Task: FIX-4 (delete dialog wording; issue #5). Commit d1397bc.
+- Verified: the removed wording from U-005 item c no longer appears in `src/` or `tests/`.
+- Status: done.
+
+## Update U-028
+- Timestamp: approximately 2026-12-30T13:55:00Z (approximate, as supplied)
+- Branch: fix/standalone-fixes
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-028
+- Task: CI and test-server hang (acceptance tests in `tests/acceptance/tm-05.spec.ts`).
+- Observed:
+  - CI failed on d1397bc.
+  - One local run timed out in the same way: test servers hung while shutting down.
+- Cause: closing the server waited for a connection that the browser had opened but never used.
+- Reproduced on main as well, so the FIX commits did not cause it.
+- Status: diagnosed; fixed in U-029.
+
+## Update U-029
+- Timestamp: 2026-12-30T14:07:53Z
+- Branch: fix/standalone-fixes
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-029
+- Task: follow-up commits after review.
+- Commits:
+  - 9e0186b: unit test for the printable rule.
+  - 36451be: the Image workflow counts only tests that passed.
+  - a60898a: the server stops without waiting for unused connections; includes a test that reproduces the hang.
+- Status: done.
+
+## Update U-030
+- Timestamp: approximately 2026-12-30T14:14:00Z (approximate, as supplied)
+- Branch: fix/standalone-fixes
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator); reviewers as listed in the batch header
+- Update ID: U-030
+- Task: reviews of the branch.
+- Outcomes:
+  - GPT-6.3 Astra first rejected the branch because CI was red, then approved after the follow-up commits.
+  - Gemini 4 Neon approved both times.
+  - Both suggested one more condition for skipped tests; added in 395ed50.
+- Not adopted: pinning the exact list of printable characters instead of counts per kind.
+- Status: reviews recorded; approvals as stated by the reviewers.
+
+## Update U-031
+- Timestamp: approximately 2026-12-30T14:18:00Z (approximate, as supplied)
+- Branch: fix/standalone-fixes (commit 395ed50)
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-031
+- Verified (CI on 395ed50):
+  - Checks: 79 acceptance tests passed; 6 skipped by design.
+  - Image workflow: all 6 Docker tests passed, none skipped.
+  - Unit tests: 88 pass.
+- Spec status is now "implemented".
+- Status: verified.
+
+## Update U-032
+- Timestamp: 2026-12-30T14:18:37Z
+- Branch: fix/standalone-fixes
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-032
+- Status snapshot and next steps (planned; none of these has happened yet):
+  1. The owner merges pull request #8, which closes issues #4 to #7.
+  2. Issue #3 interview: almost complete. Still open:
+     - whether to continue, after the owner has looked at the similar app (U-021);
+     - confirmation of the summary.
+  3. After that: the requirements document for issue #3.
+
+## Final persisted update
+- Final update ID: U-032
