@@ -507,6 +507,34 @@ describe("Fastify app", () => {
 		expect(response.body.startsWith("%PDF-")).toBe(true);
 	});
 
+	it("prints symbols, units and fractions, and names the position of a blocked character", async () => {
+		const issues = async (text: string) => {
+			const response = await app.inject({
+				method: "POST",
+				url: "/api/fit",
+				headers,
+				payload: { sections: sections(text), clientSeq: 1 },
+			});
+			return response.json().fit.issues;
+		};
+		expect(
+			await issues(
+				"38.5\u00b0C, 50 \u00b5g or 50 \u03bcg, \u00bd tablet, \u00a320",
+			),
+		).toEqual([]);
+		for (const [text, position] of [
+			["A\ufffcB", 2],
+			["A\ufffdB", 2],
+			["Caf\u00e9 \u03a9", 6],
+			["Cafe\u0301", 5],
+			["\u{1f642}", 1],
+		] as const) {
+			expect(await issues(text)).toEqual([
+				`My main concern today: character at position ${position} cannot be printed.`,
+			]);
+		}
+	});
+
 	it("reports line and glyph issues for the exact unsaved edit sequence", async () => {
 		const checkFit = (sections: string[], clientSeq: number) =>
 			app.inject({
