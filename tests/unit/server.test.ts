@@ -1,5 +1,7 @@
 import { randomUUID } from "node:crypto";
+import { once } from "node:events";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { connect } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -533,6 +535,16 @@ describe("Fastify app", () => {
 				`My main concern today: character at position ${position} cannot be printed.`,
 			]);
 		}
+	});
+
+	it("stops at once while a browser holds an unused connection open", async () => {
+		const { port } = new URL(await app.listen({ host: "127.0.0.1", port: 0 }));
+		const accepted = once(app.server, "connection");
+		const spare = connect(Number(port), "127.0.0.1");
+		const dropped = once(spare, "close");
+		await accepted;
+		await app.close();
+		await dropped;
 	});
 
 	it("reports line and glyph issues for the exact unsaved edit sequence", async () => {

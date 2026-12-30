@@ -45,7 +45,11 @@ export function buildApp({
 	dbPath?: string;
 	dataDir?: string;
 } = {}) {
-	const app = Fastify({ bodyLimit: jsonLimit });
+	const app = Fastify({
+		bodyLimit: jsonLimit,
+		// Browsers hold unused connections open, which would stall a shutdown.
+		forceCloseConnections: true,
+	});
 	const pdf = pdfService(fontsDir);
 
 	app.addHook("onRequest", async (request, reply) => {
