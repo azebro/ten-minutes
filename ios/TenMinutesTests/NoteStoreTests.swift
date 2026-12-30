@@ -138,7 +138,7 @@ final class NoteStoreTests {
     store.setText(" \n", for: .concern, of: untouched)
     store.save()
     #expect(store.saveState(of: untouched) == .waiting)
-    store.discardNewNoteIfBlank()
+    store.discardBlankNewNotes()
     #expect(store.notes.isEmpty)
 
     let erased = store.startNote()
@@ -149,7 +149,7 @@ final class NoteStoreTests {
     store.save()
     #expect(store.saveState(of: erased) == .waiting)
     #expect(NoteStore(folder: folder).notes.isEmpty)
-    store.discardNewNoteIfBlank()
+    store.discardBlankNewNotes()
     #expect(store.notes.isEmpty)
   }
 
@@ -159,8 +159,20 @@ final class NoteStoreTests {
     store.setText("Oops", for: .concern, of: id)
     store.save()
     store.setText("", for: .concern, of: id)
-    store.discardNewNoteIfBlank()
+    store.discardBlankNewNotes()
     #expect(store.notes.isEmpty)
+    #expect(NoteStore(folder: folder).notes.isEmpty)
+  }
+
+  @Test func newNotesLeftBlankWhileStorageFailsAreNotStoredLater() throws {
+    try Data().write(to: folder)
+    let store = NoteStore(folder: folder)
+    _ = store.startNote()
+    store.discardBlankNewNotes()
+    _ = store.startNote()
+    store.discardBlankNewNotes()
+    try FileManager.default.removeItem(at: folder)
+    store.save()
     #expect(NoteStore(folder: folder).notes.isEmpty)
   }
 
@@ -169,11 +181,11 @@ final class NoteStoreTests {
     let id = store.startNote()
     store.setText("Knee pain", for: .concern, of: id)
     store.save()
-    store.discardNewNoteIfBlank()
+    store.discardBlankNewNotes()
 
     store.setText("", for: .concern, of: id)
     store.save()
-    store.discardNewNoteIfBlank()
+    store.discardBlankNewNotes()
     #expect(store.saveState(of: id) == .saved)
     #expect(NoteStore(folder: folder).notes.map(\.firstWords) == ["No text"])
   }
@@ -184,7 +196,7 @@ final class NoteStoreTests {
     let id = store.startNote()
     store.setText("Knee pain", for: .concern, of: id)
     store.save()
-    store.discardNewNoteIfBlank()
+    store.discardBlankNewNotes()
     try FileManager.default.removeItem(at: folder)
 
     store.setText("", for: .concern, of: id)
@@ -223,9 +235,11 @@ final class NoteStoreTests {
 
     let broken = folder.appending(path: "\(UUID().uuidString).json")
     try Data("not a note".utf8).write(to: broken)
-    let newer = folder.appending(path: "\(UUID().uuidString).json")
+    let newerID = UUID().uuidString
+    let newer = folder.appending(path: "\(newerID).json")
     let stored = try #require(try storedFiles().first { $0 != broken })
     let newerText = try String(contentsOf: stored, encoding: .utf8)
+      .replacing(stored.deletingPathExtension().lastPathComponent, with: newerID)
       .replacing("\"version\":1", with: "\"version\":2")
     try Data(newerText.utf8).write(to: newer)
 

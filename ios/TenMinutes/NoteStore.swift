@@ -18,7 +18,7 @@ final class NoteStore {
 
   private let folder: URL
   private var saveStates: [Note.ID: SaveState] = [:]
-  private var newNoteID: Note.ID?
+  private var newNoteIDs: Set<Note.ID> = []
   private var delayedSave: Task<Void, Never>?
 
   init(folder: URL) {
@@ -53,10 +53,10 @@ final class NoteStore {
   }
 
   func startNote() -> Note.ID {
-    discardNewNoteIfBlank()
+    discardBlankNewNotes()
     let note = Note()
     notes.insert(note, at: 0)
-    newNoteID = note.id
+    newNoteIDs.insert(note.id)
     return note.id
   }
 
@@ -80,7 +80,7 @@ final class NoteStore {
     for note in notes where saveState(of: note.id) != .saved {
       do {
         // A new note that is left blank is not kept, even if it had text for a moment.
-        if note.id == newNoteID, note.isBlank {
+        if note.isBlank, newNoteIDs.contains(note.id) {
           try removeFile(of: note.id)
           saveStates[note.id] = .waiting
         } else {
@@ -93,12 +93,15 @@ final class NoteStore {
     }
   }
 
-  /// Called when the person returns to the list. From then on, the note is not new.
-  func discardNewNoteIfBlank() {
-    guard let id = newNoteID else { return }
-    newNoteID = nil
-    if note(id).isBlank, (try? removeFile(of: id)) != nil {
-      notes.removeAll { $0.id == id }
+  /// Called when the person returns to the list. From then on, a kept note is not new.
+  func discardBlankNewNotes() {
+    for id in newNoteIDs {
+      if note(id).isBlank {
+        // If this fails, the note stays new, so that the next save tries again.
+        guard (try? removeFile(of: id)) != nil else { continue }
+        notes.removeAll { $0.id == id }
+      }
+      newNoteIDs.remove(id)
     }
   }
 
