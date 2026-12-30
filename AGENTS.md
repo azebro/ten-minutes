@@ -18,6 +18,15 @@ On Linux, add `--with-deps` when installing Chromium. Configure local npm
 settings outside the repository; lockfiles must use public npm URLs.
 GitHub Actions uses hosted runners and requires no deployment credentials.
 
+The acceptance run skips six tests that need Docker. The Image workflow runs
+them on every pull request. To run them locally after `npm run build`:
+
+```sh
+docker build --tag ten-minutes:test .
+TM08_DOCKER=1 TM08_IMAGE=ten-minutes:test TM10_IMAGE=ten-minutes:test \
+  npm run test:acceptance -- --grep "Docker volume|built Linux runtime image"
+```
+
 Keep the 80% line and branch coverage thresholds. Use synthetic notes only.
 Never commit real notes, database files, credentials, or downloaded PDFs.
 Preserve verbatim PDF content and the one-page constraint. There is no

@@ -88,7 +88,8 @@ fresh in-memory SQLite databases. See [AGENTS.md](AGENTS.md) for the complete
 check sequence and [architecture](docs/architecture/overview.md) for the
 project layout.
 
-GitHub Actions runs checks and Docker builds on GitHub-hosted runners.
+GitHub Actions runs checks, and builds and tests the Docker image, on
+GitHub-hosted runners.
 The manually triggered **Mutation report** workflow is informational.
 There is no automatic application deployment or dependency on Factory
 infrastructure. A separate workflow publishes documentation to GitHub Pages;

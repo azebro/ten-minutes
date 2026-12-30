@@ -28,11 +28,14 @@ async function waitForApp(origin: string, checkProcess: () => void) {
 					});
 					return response.status;
 				} catch (error) {
+					// Docker opens the port before the app listens and drops early connections.
 					if (
 						error instanceof TypeError &&
 						error.cause instanceof Error &&
 						"code" in error.cause &&
-						error.cause.code === "ECONNREFUSED"
+						["ECONNREFUSED", "ECONNRESET", "UND_ERR_SOCKET"].includes(
+							String(error.cause.code),
+						)
 					)
 						return "starting";
 					throw error;
