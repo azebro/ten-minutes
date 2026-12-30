@@ -1,10 +1,11 @@
 import SwiftUI
 
-struct AppointmentsView: View {
-  private enum Screen: Hashable {
-    case write(Note.ID)
-  }
+enum Screen: Hashable {
+  case write(Note.ID)
+  case read(Note.ID)
+}
 
+struct AppointmentsView: View {
   let store: NoteStore
   @State private var path: [Screen] = []
   @Environment(\.dynamicTypeSize) private var textSize
@@ -34,16 +35,17 @@ struct AppointmentsView: View {
       }
       .scrollContentBackground(.hidden)
       .background(.page)
-      .safeAreaBar(edge: .bottom) {
+      .safeAreaInset(edge: .bottom, spacing: 0) {
         newAppointmentButton
       }
-      .scrollEdgeEffectStyle(.hard, for: .bottom)
+      .plainNavigationBar()
       .navigationTitle("Appointments")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar(removing: .title)
       .navigationDestination(for: Screen.self) { screen in
         switch screen {
         case .write(let id): WriteView(store: store, id: id)
+        case .read(let id): ReadView(store: store, id: id)
         }
       }
     }
@@ -98,5 +100,6 @@ struct AppointmentsView: View {
     .controlSize(.large)
     .padding([.horizontal, .bottom])
     .padding(.top, 8)
+    .background(.page)
   }
 }

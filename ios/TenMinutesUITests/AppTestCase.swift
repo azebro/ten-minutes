@@ -39,3 +39,32 @@ extension XCUIElementQuery {
     containing(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
   }
 }
+
+extension XCUIScreenshotProviding {
+  /// Whether text can really be seen. Other checks do not notice a plain view in front of it.
+  @MainActor var showsText: Bool {
+    let brightness = screenshot().brightness
+    return brightness.max()! - brightness.min()! > 100
+  }
+
+  @MainActor var isDark: Bool {
+    let brightness = screenshot().brightness
+    return brightness.reduce(0) { $0 + Int($1) } / brightness.count < 128
+  }
+}
+
+extension XCUIScreenshot {
+  /// Every pixel from 0 (black) to 255 (white).
+  fileprivate var brightness: [UInt8] {
+    let image = image.cgImage!
+    var pixels = [UInt8](repeating: 0, count: image.width * image.height)
+    pixels.withUnsafeMutableBytes {
+      CGContext(
+        data: $0.baseAddress, width: image.width, height: image.height, bitsPerComponent: 8,
+        bytesPerRow: image.width, space: CGColorSpaceCreateDeviceGray(),
+        bitmapInfo: CGImageAlphaInfo.none.rawValue)!
+        .draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+    }
+    return pixels
+  }
+}
