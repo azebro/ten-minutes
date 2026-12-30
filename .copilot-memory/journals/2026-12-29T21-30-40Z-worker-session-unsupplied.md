@@ -419,3 +419,171 @@ Batch 4 (appended later in this same journal file; launch host clock UTC 2026-12
 
 ## Final persisted update
 - Final update ID: U-032
+
+---
+
+Batch 5 (appended later in this same journal file; launch host clock UTC 2026-12-30T15:27:12Z). Coordinator session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5. Worker IDs: spec draft 5623b6ea-96bb-4bcd-a860-1c1f5f429d89; spec revision 41aaf0cf-44ea-4792-8897-13b3b3420046; GPT review 65299be3-0ea6-47f1-bdb4-f3782ffe4b8d; Gemini review db75c115-1191-4dc4-b907-2ad07a548b48. This logger session ID: not supplied at launch; the existing filename is retained. Preceding journal reference: this file, final persisted update U-032. Branch: fix/standalone-fixes. Device: macOS. No handoff snapshot was requested. Times marked approximate (~) were supplied that way and are recorded as supplied; U-033 to U-039 carry supplied times, and U-040 carries the launch host-clock time.
+
+## Update U-033
+- Timestamp: approximately 2026-12-30T14:25:00Z (approximate, as supplied)
+- Branch: fix/standalone-fixes
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-033
+- Event: pull request #8 marked ready for review. All checks green.
+- Status: waiting for the owner to merge. Not merged by this session.
+
+## Update U-034
+- Timestamp: approximately 2026-12-30T14:27:00Z (approximate, as supplied)
+- Branch: fix/standalone-fixes
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-034
+- Decision: the owner chose to continue with the iPhone app. The owner asked for inspiration from the user experience of a similar app in the App Store.
+- Scope of inspiration: ideas only. No artwork or wording was taken.
+
+## Update U-035
+- Timestamp: approximately 2026-12-30T14:32:00Z (approximate, as supplied)
+- Branch: fix/standalone-fixes
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-035
+- Attempted: feasibility test in a throwaway folder (outside the repository; not transferred).
+- Method: Apple's text tools and the web app laid out 450 random notes.
+- Observed: 449 of 450 notes laid out identically. The only difference was the fraction slash (U+2044) between digits.
+- Status: verified as a one-off test. Not needed for version 1 after the decision in U-036.
+
+## Update U-036
+- Timestamp: approximately 2026-12-30T14:36:00Z (approximate, as supplied)
+- Branch: fix/standalone-fixes
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-036
+- Task: issue #3 (direction change).
+- Decision (owner): the iPhone app has no printed page and no one-page view, because people will read from the phone in the room.
+- Scope for version 1: medicines and allergies, kept once and reused, are included.
+- Deferred to later versions: appointment date with countdown; ranked questions; symptom log with charts and photos.
+
+## Update U-037
+- Timestamp: approximately 2026-12-30T14:39:00Z (approximate, as supplied)
+- Branch: fix/standalone-fixes
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-037
+- Decisions (owner, after the second sketch):
+  - build it;
+  - remove "Current medications" from the note;
+  - share as plain text.
+- The owner confirmed the shared understanding. The interview for issue #3 is complete.
+- Status: decisions approved by the owner.
+
+## Update U-038
+- Timestamp: approximately 2026-12-30T15:18:00Z (approximate, as supplied)
+- Branch: fix/standalone-fixes
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator); spec draft worker 5623b6ea-96bb-4bcd-a860-1c1f5f429d89
+- Update ID: U-038
+- Artefacts (repository-relative, not committed):
+  - `spec/SPEC-iphone-app.md` (V1 draft), written by a spec-writer worker (Claude Opus 5.6).
+  - `spec/images/iphone-v1-sketch.png` (sketch).
+- Status: drafted. Not committed.
+
+## Update U-039
+- Timestamp: approximately 2026-12-30T15:26:00Z (approximate, as supplied)
+- Branch: fix/standalone-fixes
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator); reviewers GPT review 65299be3-0ea6-47f1-bdb4-f3782ffe4b8d (GPT-6.3 Astra) and Gemini review db75c115-1191-4dc4-b907-2ad07a548b48 (Gemini 4 Neon)
+- Update ID: U-039
+- Outcome: both independent reviews returned "approve with changes".
+- Accepted changes:
+  - save at once when the phone locks;
+  - never lose unsaved text between screens;
+  - no autocorrect for medicines;
+  - clearer headings for current medicines;
+  - note text in the delete warning.
+- Cut from version 1 to keep it simple:
+  - a GitHub workflow for the app;
+  - a coverage target;
+  - two manual checks;
+  - a timed retry;
+  - the strictest file protection.
+- Status: a second spec-writer worker (revision worker 41aaf0cf-44ea-4792-8897-13b3b3420046) is applying these edits. Revision not yet verified.
+
+## Update U-040
+- Timestamp: 2026-12-30T15:27:12Z
+- Branch: fix/standalone-fixes
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-040
+- Status snapshot and next steps (planned; none of these has happened yet):
+  1. Check the revised spec (`spec/SPEC-iphone-app.md`) once the revision worker finishes.
+  2. Ask the owner to approve the spec.
+  3. Ask the owner to confirm the app identifier.
+- Not started: planning, tests, or app code for the iPhone app.
+- Not committed: the spec, the sketch, and this journal update.
+
+## Final persisted update
+- Final update ID: U-040
+
+---
+
+Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12-30T16:03:36Z). Coordinator session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5. Worker IDs: none involved in these events (the build worker for IOS-1 and IOS-2 is not yet launched; its ID was not supplied). This logger session ID: not supplied at launch; the existing filename is retained. Preceding journal reference: this file, final persisted update U-040. Branch: feature/iphone-write-and-read, created from main at 4060b27. Device: macOS. No handoff snapshot was requested. Times marked approximate (~) were supplied that way and are recorded as supplied. Update U-041 has a supplied approximate time; U-042 to U-046 carry supplied times; U-047 carries the launch host-clock time.
+
+## Update U-041
+- Timestamp: approximately 2026-12-30T15:34:00Z (approximate, as supplied)
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-041
+- Event: the revised `spec/SPEC-iphone-app.md` (V1) was checked and given to the owner for approval.
+- Change made by the main session: "Not saved" and "Try again" belong to the writing screen and My details, not the reading screen.
+- Status: submitted for owner approval.
+
+## Update U-042
+- Timestamp: 2026-12-30T15:41:04Z
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-042
+- Decision (owner): iPhone spec V1 approved.
+- Confirmed: app identifier `io.github.azebro.ten-minutes`.
+- Requested: merge of pull request #8.
+
+## Update U-043
+- Timestamp: 2026-12-30T15:42:18Z
+- Branch: feature/iphone-write-and-read (pull request #8 source branch, deleted after merge)
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-043
+- Event: pull request #8 merged by rebase. Main is at 4060b27.
+- Verified: the merged files match the reviewed branch exactly. The branch was deleted.
+- Verified on main: checks Image and Documentation passed.
+- Issue status: issues #4 to #7 are closed and Done.
+
+## Update U-044
+- Timestamp: approximately 2026-12-30T15:58:00Z (approximate, as supplied)
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-044
+- Decision (owner): `tasks/plan.md` approved for the iPhone app.
+- Plan contents:
+  - three steps, one pull request each;
+  - a TestFlight build after the first step and at the end;
+  - one JSON file per note;
+  - tests on iOS 26 and iOS 27 on the owner's Mac.
+
+## Update U-045
+- Timestamp: approximately 2026-12-30T15:58:00Z (approximate, as supplied)
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-045
+- Standing permission (owner) for this plan: the main session merges each step itself once all checks are green and both reviewers approve.
+
+## Update U-046
+- Timestamp: approximately 2026-12-30T16:02:00Z (approximate, as supplied)
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-046
+- Created: issues #9 (IOS-1), #10 (IOS-2), #11 (IOS-3), #12 (IOS-4), #13 (IOS-5) and #14 (IOS-6), as sub-issues of #3, and added to the project.
+- Comment on #3: explains why the PDF and iCloud are out of version 1.
+- Status: IOS-1 is in progress.
+
+## Update U-047
+- Timestamp: 2026-12-30T16:03:36Z
+- Branch: feature/iphone-write-and-read
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-047
+- Next (planned, not yet started): a build worker (MAI Code 2.1, available again) implements IOS-1, then IOS-2. Its work will be reviewed by Claude Opus 5.6 and Gemini 4 Neon.
+- Attempted, verified, or approved: none in this update.
+
+## Final persisted update
+- Final update ID: U-047
