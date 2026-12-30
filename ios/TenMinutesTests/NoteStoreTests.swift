@@ -144,9 +144,21 @@ final class NoteStoreTests {
     let erased = store.startNote()
     store.setText("Oops", for: .concern, of: erased)
     store.save()
+    #expect(NoteStore(folder: folder).notes.map(\.id) == [erased])
     store.setText("", for: .concern, of: erased)
     store.save()
-    #expect(NoteStore(folder: folder).notes.map(\.id) == [erased])
+    #expect(store.saveState(of: erased) == .waiting)
+    #expect(NoteStore(folder: folder).notes.isEmpty)
+    store.discardNewNoteIfBlank()
+    #expect(store.notes.isEmpty)
+  }
+
+  @Test func aNewNoteErasedJustBeforeLeavingIsNotKept() {
+    let store = NoteStore(folder: folder)
+    let id = store.startNote()
+    store.setText("Oops", for: .concern, of: id)
+    store.save()
+    store.setText("", for: .concern, of: id)
     store.discardNewNoteIfBlank()
     #expect(store.notes.isEmpty)
     #expect(NoteStore(folder: folder).notes.isEmpty)
@@ -162,6 +174,21 @@ final class NoteStoreTests {
     store.setText("", for: .concern, of: id)
     store.save()
     store.discardNewNoteIfBlank()
+    #expect(store.saveState(of: id) == .saved)
+    #expect(NoteStore(folder: folder).notes.map(\.firstWords) == ["No text"])
+  }
+
+  @Test func aNoteThatIsEmptiedBeforeItCouldBeStoredStays() throws {
+    try Data().write(to: folder)
+    let store = NoteStore(folder: folder)
+    let id = store.startNote()
+    store.setText("Knee pain", for: .concern, of: id)
+    store.save()
+    store.discardNewNoteIfBlank()
+    try FileManager.default.removeItem(at: folder)
+
+    store.setText("", for: .concern, of: id)
+    store.save()
     #expect(store.saveState(of: id) == .saved)
     #expect(NoteStore(folder: folder).notes.map(\.firstWords) == ["No text"])
   }
@@ -211,9 +238,26 @@ final class NoteStoreTests {
     #expect(try String(contentsOf: newer, encoding: .utf8) == newerText)
   }
 
+  @Test func aFileWithTheNameOfAnotherNoteIsReportedAndNotUsed() throws {
+    let store = NoteStore(folder: folder)
+    store.setText("Knee pain", for: .concern, of: store.startNote())
+    store.save()
+    let stored = try #require(try storedFiles().first)
+    try FileManager.default.copyItem(
+      at: stored, to: folder.appending(path: "\(UUID().uuidString).json"))
+
+    let reopened = NoteStore(folder: folder)
+    #expect(reopened.hasUnreadableNotes)
+    #expect(reopened.notes.map(\.firstWords) == ["Knee pain"])
+  }
+
   @Test func aFolderThatCannotBeReadIsReported() throws {
-    try Data().write(to: folder)
-    #expect(NoteStore(folder: folder).hasUnreadableNotes)
+    #expect(!NoteStore(folder: folder).hasUnreadableNotes)
+    try FileManager.default.createDirectory(
+      at: folder.appending(path: "Notes"), withIntermediateDirectories: true)
+    try FileManager.default.setAttributes([.posixPermissions: 0], ofItemAtPath: folder.path)
+    #expect(NoteStore(folder: folder.appending(path: "Notes")).hasUnreadableNotes)
+    try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: folder.path)
   }
 
   @Test func storedFilesAreIncludedInBackups() throws {
