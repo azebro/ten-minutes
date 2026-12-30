@@ -76,15 +76,25 @@ final class WritingTests: AppTestCase {
   }
 
   @MainActor
-  func testAnUnfinishedWordIsStoredAtOnceWhenTheAppLeavesTheScreen() {
+  func testAnUnfinishedWordIsStoredAtOnceWhenTheAppLeavesTheScreen() throws {
     let app = launch()
+    try Data().write(to: folder)  // A file in place of the folder blocks every save.
     app.buttons["New appointment"].tap()
     let concern = app.textViews["My main concern today"]
     concern.tap()
     concern.typeText("I have a headac")
-    XCUIDevice.shared.press(.home)
-    app.terminate()
+    XCTAssert(app.staticTexts["Not saved"].waitForExistence(timeout: 2))
 
+    // The save after typing has failed. Now only leaving the app can store the text.
+    try FileManager.default.removeItem(at: folder)
+    XCUIDevice.shared.press(.home)
+    let isStored = NSPredicate { [folder] _, _ in
+      let files = try? FileManager.default.contentsOfDirectory(atPath: folder.path)
+      return files?.contains { $0.hasSuffix(".json") } ?? false
+    }
+    wait(for: [expectation(for: isStored, evaluatedWith: nil)], timeout: 5)
+
+    app.terminate()
     app.launch()
     // Not "headache", which iOS may suggest while the word is unfinished.
     let row = app.buttons.element(containing: "I have a headac,")
@@ -94,7 +104,7 @@ final class WritingTests: AppTestCase {
   @MainActor
   func testTextThatCannotBeStoredIsKeptAndCanBeTriedAgain() throws {
     let app = launch()
-    try Data().write(to: folder)  // A file in place of the folder blocks every save.
+    try Data().write(to: folder)
     app.buttons["New appointment"].tap()
     let concern = app.textViews["My main concern today"]
     concern.tap()
