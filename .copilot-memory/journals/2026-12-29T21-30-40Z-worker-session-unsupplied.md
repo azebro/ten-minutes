@@ -696,5 +696,25 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - Not verified yet, because it needs a real iPhone: VoiceOver and the screen staying on (RC-2 and RC-4 in the spec).
 - Next (planned): open the pull request for IOS-1 and IOS-2 and merge it when all checks on GitHub are green (standing permission from the owner). Then IOS-3, the first TestFlight build.
 
+## Update U-060
+- Timestamp: 2026-12-30T20:39:05Z
+- Branch: feature/iphone-first-build
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-060
+- Pull request #15 with IOS-1 and IOS-2, the first usable iPhone version, was merged to main at 2026-12-30T20:21:27Z (1333072). Its checks were green. Board: tasks #9 and #10 are Done.
+- IOS-3 (#11), the first TestFlight build, is in progress. Pull request #16 (5086c68) adds the app icon, upload settings for internal testers only and the release steps in AGENTS.md. The app's code does not change.
+- Reviews of IOS-3: GPT-6.3 Astra (xhigh) and Gemini 4 Neon (high) both approved with minor fixes. All findings were about the release steps and were fixed. Both approved 5086c68 with no open findings.
+
+## Update U-061
+- Timestamp: 2026-12-30T20:39:05Z
+- Branch: feature/iphone-first-build
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-061
+- Owner's decision: the coordinator sets the app up in App Store Connect with the built-in browser, and the owner signs in himself. The name is "Ten Minutes", or "Ten Minutes Notes" if that is taken.
+- "Ten Minutes" was free. The record now exists with the identifier io.github.azebro.ten-minutes, the SKU ten-minutes and English (U.K.) as its language.
+- The group "Internal testers" was created with automatic distribution of new builds. The owner is its only tester. This setup is needed once, not for every build.
+- Nothing has been uploaded yet.
+- Next (planned): finish the tests on both iOS versions, merge pull request #16 and upload build 1 from main. Then the owner installs it from TestFlight, does the check RC-2 and tries the app before IOS-4 starts.
+
 ## Final persisted update
-- Final update ID: U-059
+- Final update ID: U-061
