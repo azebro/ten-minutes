@@ -135,7 +135,7 @@ function DeleteDialog({
 				This appointment will be deleted permanently. Copies made from it are
 				not affected.
 			</p>
-			<p>Older encrypted homelab backups may still hold a copy.</p>
+			<p>Downloaded PDFs and older backups may still hold a copy.</p>
 			{error && (
 				<Banner tone="error" role="alert">
 					{error}
