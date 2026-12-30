@@ -1,6 +1,6 @@
 # Spec Delta: Standalone fixes - V1
 
-Status: approved
+Status: implemented
 
 ID: `SPEC-standalone-fixes V1`. Date: 2026-12-29. The owner approved all four
 fixes on 2026-12-30.
