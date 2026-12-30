@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { mock } from "node:test";
+import { fileURLToPath } from "node:url";
 import {
 	type APIRequestContext,
 	type APIResponse,
@@ -217,7 +218,19 @@ test("TM-01 AC-2/6/9/10/12: fit and the renderer agree on the single-section qua
 			fits: false,
 			guidance: /My main concern today/i,
 		},
-		...["\u{1f642}", "e\u0301", "\t", "\u00a0"].map((glyph) => ({
+		...[
+			"\u{1f642}",
+			"e\u0301",
+			"\t",
+			"\u00a0",
+			"\u00ad",
+			"\u2265",
+			"\u2192",
+			"\u03a9",
+			"\u0416",
+			"\ufffc",
+			"\ufffd",
+		].map((glyph) => ({
 			name: `excluded ${JSON.stringify(glyph)}`,
 			text: `Synthetic ${glyph} note`,
 			fits: false,
@@ -265,6 +278,40 @@ test("TM-01 AC-2/6/9/10/12: fit and the renderer agree on the single-section qua
 				);
 			}
 		});
+	}
+});
+
+test("FIX-2 AC-2.2: the printable set is fixed, and each character exports exactly as typed", async () => {
+	const { pdfService } = await import(
+		new URL("../../dist/server/pdf.js", import.meta.url).href
+	);
+	const pdf = pdfService(
+		fileURLToPath(
+			new URL("../../dist/client/fonts/noto-sans-2.008/", import.meta.url),
+		),
+	);
+	const printable: string[] = [];
+	const kinds = { L: 0, N: 0, P: 0, S: 0 };
+	for (let point = 0x21; point <= 0x10ffff; point++) {
+		if (point >= 0xd800 && point <= 0xdfff) continue;
+		const character = String.fromCodePoint(point);
+		if (!pdf.layout(one(character)).fits) continue;
+		printable.push(character);
+		for (const kind of ["L", "N", "P", "S"] as const) {
+			if (new RegExp(`\\p{${kind}}`, "u").test(character)) kinds[kind]++;
+		}
+	}
+	// Counted from the bundled fonts: 1,489 characters before FIX-2, plus 186
+	// symbols, 40 numbers and two micro signs. A change here is a product change.
+	expect(kinds).toEqual({ L: 1284, N: 50, P: 188, S: 195 });
+	expect(printable).toHaveLength(1489 + 228);
+
+	const now = new Date();
+	for (let start = 0; start < printable.length; start += 60) {
+		const text = printable.slice(start, start + 60).join(" ");
+		const layout = pdf.layout(one(text));
+		expect(layout.fits, text).toBe(true);
+		await inspectPdf(await pdf.render(layout.lines, now), text, now, now);
 	}
 });
 

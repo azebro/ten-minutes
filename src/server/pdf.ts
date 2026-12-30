@@ -43,12 +43,15 @@ function checkedFile(dir: string, name: string, hash: string) {
 	return bytes;
 }
 
+// U+03BC is the Greek letter that pasted text often uses for "micro". U+FFFC and
+// U+FFFD stand for missing content, so they stay blocked.
 function supported(character: string) {
 	return (
 		character === "\n" ||
-		(/^(\p{Script=Latin}|[ -~]|\p{Punctuation})$/u.test(character) &&
-			!/\p{Mark}/u.test(character) &&
-			character !== "\u00ad")
+		(/^[ \p{Script=Latin}\p{Punctuation}\p{Symbol}\p{Number}\u00b5\u03bc]$/u.test(
+			character,
+		) &&
+			!/[\p{Mark}\u00ad\ufffc\ufffd]/u.test(character))
 	);
 }
 

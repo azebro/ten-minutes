@@ -34,6 +34,14 @@ const specimens = {
 		"",
 		short[5],
 	],
+	"symbols, units and fractions in every section": [
+		"Temp 38.5\u00b0C since Monday",
+		"Pain about \u00be of the day, 2\u00d7 worse at night",
+		"\u00bd tablet, then 50 \u00b5g",
+		"Nurofen\u00ae 200 mg, 50 \u03bcg spray",
+		"Is \u00a320 or \u20ac23 a month right?",
+		"BMI under 25 kg/m\u00b2 \u00b11",
+	],
 };
 
 function editor(page: Page) {

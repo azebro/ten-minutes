@@ -4,6 +4,8 @@
 
 - Notes can be saved and exported when the app runs behind an HTTPS proxy. The
   README explains what the proxy has to pass on.
+- Symbols, units and fractions such as °, µ, ½ and £ can be printed. Notes that
+  contain them no longer block the PDF.
 - Added the appointment-note-and-clock logo to the README and documentation
   header and favicon, with SVG and PNG assets.
 - Added GitHub Pages HTML documentation with architecture, development guidance,
