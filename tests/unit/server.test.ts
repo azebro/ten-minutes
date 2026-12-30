@@ -269,6 +269,77 @@ describe("Fastify app", () => {
 		).toBe(201);
 	});
 
+	it.each([
+		"http://notes.example",
+		"https://notes.example",
+		"http://notes.example:8080",
+		"https://notes.example:8443",
+	])("accepts every JSON write from its own address %s", async (address) => {
+		const own = { host: new URL(address).host, origin: address };
+		const write = (
+			method: "POST" | "PUT" | "DELETE",
+			url: string,
+			payload: object = {},
+		) => app.inject({ method, url, headers: own, payload });
+		const list = "/api/appointments";
+		const created = await write("POST", list);
+		expect(created.statusCode).toBe(201);
+		const url = `${list}/${created.json().id}`;
+		const edit = { sections: sections("Patient note."), clientSeq: 1 };
+		expect((await write("PUT", url, edit)).statusCode).toBe(200);
+		expect((await write("POST", "/api/fit", edit)).statusCode).toBe(200);
+		const pdf = await write("POST", `${url}/pdf`, { revision: 1 });
+		expect(pdf.statusCode).toBe(200);
+		expect((await write("POST", `${url}/copy`)).statusCode).toBe(201);
+		expect((await write("DELETE", url)).statusCode).toBe(204);
+
+		const untyped = await app.inject({
+			method: "POST",
+			url: list,
+			headers: own,
+		});
+		expect(untyped.statusCode).toBe(415);
+		const text = { ...own, "content-type": "text/plain" };
+		expect(
+			(
+				await app.inject({
+					method: "POST",
+					url: list,
+					headers: text,
+					payload: "{}",
+				})
+			).statusCode,
+		).toBe(415);
+	});
+
+	it.each([
+		["missing", undefined],
+		["null", "null"],
+		["another host", "https://other.example"],
+		["a longer host", "https://notes.example.other.example"],
+		["another port", "https://notes.example:8443"],
+		["another scheme", "ftp://notes.example"],
+	])(
+		"refuses a write when the origin is %s, whatever the forwarded headers say",
+		async (_case, sender) => {
+			const response = await app.inject({
+				method: "POST",
+				url: "/api/appointments",
+				headers: {
+					host: "notes.example",
+					"x-forwarded-host": "other.example",
+					"x-forwarded-proto": "https",
+					...(sender === undefined ? {} : { origin: sender }),
+				},
+				payload: {},
+			});
+			expect(response.statusCode).toBe(403);
+			expect(response.json()).toEqual({
+				error: "Use the app from its own origin.",
+			});
+		},
+	);
+
 	it("deletes only the confirmed draft, with no delete quota", async () => {
 		const drafts: string[] = [];
 		for (let slot = 0; slot < 4; slot++) drafts.push(await createDraft());

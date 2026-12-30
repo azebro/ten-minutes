@@ -54,6 +54,17 @@ edit, copy, and delete notes. Do not expose it directly to the internet or an
 untrusted network. Network restrictions, TLS, access control, encrypted
 storage, and backup policies are the operator's responsibility.
 
+To use HTTPS, run the app behind a proxy that passes on the original `Host`
+header. Otherwise the app refuses to save. Caddy and Traefik pass it on by
+default when they forward to the app over plain HTTP. nginx needs this line:
+
+```nginx
+proxy_set_header Host $http_host;
+```
+
+The address must match exactly. A proxy that adds a port to the header, such as
+`notes.example:443`, does not work.
+
 PDFs are rendered on demand rather than stored on the server. Deleting a
 note does not remove downloaded PDFs, independent copies, or older backups.
 Never put real appointment notes or database files in this repository or

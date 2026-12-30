@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Notes can be saved and exported when the app runs behind an HTTPS proxy. The
+  README explains what the proxy has to pass on.
 - Added the appointment-note-and-clock logo to the README and documentation
   header and favicon, with SVG and PNG assets.
 - Added GitHub Pages HTML documentation with architecture, development guidance,
