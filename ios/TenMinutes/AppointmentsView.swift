@@ -9,6 +9,8 @@ enum Screen: Hashable {
 struct AppointmentsView: View {
   let store: NoteStore
   @State private var path: [Screen] = []
+  @State private var noteToDelete: Note?
+  @State private var couldNotCopy = false
   @Environment(\.dynamicTypeSize) private var textSize
 
   var body: some View {
@@ -24,6 +26,13 @@ struct AppointmentsView: View {
           ForEach(store.notes) { note in
             NavigationLink(value: Screen.write(note.id)) {
               row(for: note)
+            }
+            .swipeActions(allowsFullSwipe: false) {
+              // With the destructive role, iOS would remove the row before the person confirms.
+              Button("Delete") { noteToDelete = note }
+                .tint(.deleteButton)
+              Button("Copy") { copy(note) }
+                .tint(.copyButton)
             }
           }
         } header: {
@@ -46,6 +55,12 @@ struct AppointmentsView: View {
       .toolbar {
         Button("My details", systemImage: "person") { path = [.details] }
       }
+      .sheet(item: $noteToDelete) { note in
+        DeleteView(store: store, note: note)
+      }
+      .alert(
+        "This appointment couldn't be copied. Nothing has changed.", isPresented: $couldNotCopy
+      ) {}
       .navigationDestination(for: Screen.self) { screen in
         switch screen {
         case .write(let id): WriteView(store: store, id: id)
@@ -89,6 +104,14 @@ struct AppointmentsView: View {
         .foregroundStyle(.muted)
     }
     .padding(.vertical, 4)
+  }
+
+  private func copy(_ note: Note) {
+    do {
+      path = [.write(try store.copy(note.id))]
+    } catch {
+      couldNotCopy = true
+    }
   }
 
   private var newAppointmentButton: some View {

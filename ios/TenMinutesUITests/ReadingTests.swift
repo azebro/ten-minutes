@@ -23,7 +23,8 @@ final class ReadingTests: AppTestCase {
         "What I'd like to leave with", "A plan for the nights",
         "Patient's own notes. Not medical advice.",
       ])
-    XCTAssertEqual(app.buttons.count, 1)  // Back
+    XCTAssertEqual(app.buttons.count, 2)  // Back and Share
+    XCTAssert(app.buttons["Share"].isHittable)
     XCTAssertEqual(app.textViews.count, 0)
     XCTAssertEqual(app.keyboards.count, 0)
     let outcome = app.staticTexts["A plan for the nights"]

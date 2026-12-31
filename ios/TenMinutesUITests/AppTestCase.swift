@@ -33,15 +33,15 @@ class AppTestCase: XCTestCase {
     }
   }
 
-  /// Stores a note from 26 December 2026 as the app would, with the names it uses for the
-  /// sections.
-  func store(_ texts: [String: String]) throws {
+  /// Stores a note from 26 December 2026, or My details, as the app would, with the names it
+  /// uses for the sections.
+  func store(_ texts: [String: String], as kind: String = "note") throws {
     let id = UUID().uuidString
     let noon = DateComponents(calendar: .current, year: 2026, month: 12, day: 26, hour: 12)
     let created = noon.date!.timeIntervalSinceReferenceDate
     let note: [String: Any] = [
       "version": 1,
-      "note": ["id": id, "created": created, "changed": created, "texts": texts],
+      kind: ["id": id, "created": created, "changed": created, "texts": texts],
     ]
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     try JSONSerialization.data(withJSONObject: note)

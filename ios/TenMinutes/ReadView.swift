@@ -6,20 +6,22 @@ struct ReadView: View {
   let id: Note.ID
 
   var body: some View {
+    let note = store.note(id)
+    let sections = note.readingSections(details: store.details)
     ScrollView {
       VStack(alignment: .leading, spacing: 20) {
-        ForEach(NoteSection.allCases.filter { !text(in: $0).isBlank }, id: \.self) { section in
+        ForEach(sections, id: \.section) { section, text in
           VStack(alignment: .leading, spacing: 4) {
             Text(section.title)
               .font(.headline)
               .foregroundStyle(.tint)
               .accessibilityAddTraits(.isHeader)
-            Text(text(in: section))
+            Text(text)
               .font(.title2)
               .foregroundStyle(.ink)
           }
         }
-        Text("Patient's own notes. Not medical advice.")
+        Text(Note.disclaimer)
           .font(.footnote)
           .foregroundStyle(.muted)
       }
@@ -28,14 +30,12 @@ struct ReadView: View {
     }
     .background(.page)
     .plainNavigationBar()
-    .navigationTitle(store.note(id).date)
+    .navigationTitle(note.date)
     .navigationBarTitleDisplayMode(.inline)
+    .toolbar {
+      ShareLink("Share", item: note.shareText(details: store.details))
+    }
     .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
     .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
-  }
-
-  private func text(in section: NoteSection) -> String {
-    let source = NoteSection.details.contains(section) ? store.details : store.note(id)
-    return source[section]
   }
 }

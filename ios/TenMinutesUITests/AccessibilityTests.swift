@@ -33,6 +33,21 @@ final class AccessibilityTests: AppTestCase {
       XCTAssertEqual(XCUIScreen.main.isDark, appearance == .dark)
       try audit(app, "list-\(variant)", bar: ["New appointment"])
 
+      try setFolderPermissions(0o500)
+      row.swipeLeft()
+      XCTAssert(app.buttons["Copy"].appears())
+      try audit(app, "list-swiped-\(variant)", only: ["Copy", "Delete"])
+      row.swipeLeft()  // The audit has closed the buttons.
+      app.buttons["Delete"].tap()
+      app.buttons["Delete permanently"].tap()
+      XCTAssert(
+        app.staticTexts["This appointment couldn't be deleted. Nothing has changed."].appears())
+      // The sheet grows with its text, but the audit does not wait for that when it changes the
+      // text size. It would report text as cut off that is not.
+      try audit(app, "delete-failed-\(variant)", for: .all.subtracting(.textClipped))
+      app.buttons["Cancel"].tap()
+      try setFolderPermissions(0o700)
+
       let openDetails = app.buttons["My details"]
       openDetails.tap()
       XCTAssert(app.textViews["My allergies"].appears())
@@ -92,9 +107,13 @@ final class AccessibilityTests: AppTestCase {
     XCTAssert(app.navigationBars.buttons["Appointments"].appears())
   }
 
-  /// `bar` names what the bar at the bottom shows, starting at its top.
+  /// `bar` names what the bar at the bottom shows, starting at its top. `only` limits the audit
+  /// to some elements, because iOS moves the text of a swiped row partly off the screen.
   @MainActor
-  private func audit(_ app: XCUIApplication, _ name: String, bar: [String] = []) throws {
+  private func audit(
+    _ app: XCUIApplication, _ name: String, bar: [String] = [], only: [String]? = nil,
+    for types: XCUIAccessibilityAuditType = .all
+  ) throws {
     waitUntilStill()
     let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
     screenshot.name = name
@@ -103,8 +122,9 @@ final class AccessibilityTests: AppTestCase {
     let bottom =
       bar.first.map { app.descendants(matching: .any)[$0].firstMatch.frame.minY }
       ?? app.frame.maxY
-    try app.performAccessibilityAudit { issue in
+    try app.performAccessibilityAudit(for: types) { issue in
       guard let element = issue.element else { return false }
+      if let only, !only.contains(element.label) { return true }
       let isInNavigationBar = app.navigationBars.firstMatch.frame.contains(element.frame)
       return switch issue.auditType {
       // Only the first words in the list may be cut off.
