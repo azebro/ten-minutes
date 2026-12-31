@@ -173,7 +173,7 @@ final class WritingTests: AppTestCase {
     try Data("not a note".utf8).write(to: folder.appending(path: "\(UUID().uuidString).json"))
     let app = launch()
     let message = """
-      Some appointments can't be read. They are still on this iPhone and have not been changed.
+      Some of your text can't be read. It is still on this iPhone and has not been changed.
       """
     XCTAssert(app.staticTexts[message].waitForExistence(timeout: 5))
     XCTAssertFalse(app.staticTexts["No appointments yet"].exists)

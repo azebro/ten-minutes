@@ -10,6 +10,7 @@ struct NoteField: UIViewRepresentable {
   let label: String
   let hint: String
   @Binding var text: String
+  var autocorrects = true
 
   func makeCoordinator() -> Coordinator {
     Coordinator(field: self)
@@ -23,6 +24,11 @@ struct NoteField: UIViewRepresentable {
     view.textColor = .ink
     view.font = .preferredFont(forTextStyle: .body)
     view.adjustsFontForContentSizeCategory = true
+    if !autocorrects {
+      view.autocorrectionType = .no
+      // A space accepts a grey suggestion, so it could change a word too.
+      view.inlinePredictionType = .no
+    }
     view.textContainer.lineFragmentPadding = 0
     view.textContainerInset = UIEdgeInsets(
       top: Self.insets.top, left: Self.insets.leading,

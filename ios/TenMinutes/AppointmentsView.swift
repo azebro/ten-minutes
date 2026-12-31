@@ -3,6 +3,7 @@ import SwiftUI
 enum Screen: Hashable {
   case write(Note.ID)
   case read(Note.ID)
+  case details
 }
 
 struct AppointmentsView: View {
@@ -42,10 +43,14 @@ struct AppointmentsView: View {
       .navigationTitle("Appointments")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar(removing: .title)
+      .toolbar {
+        Button("My details", systemImage: "person") { path = [.details] }
+      }
       .navigationDestination(for: Screen.self) { screen in
         switch screen {
         case .write(let id): WriteView(store: store, id: id)
         case .read(let id): ReadView(store: store, id: id)
+        case .details: WriteView(store: store, id: store.details.id)
         }
       }
     }
@@ -67,7 +72,7 @@ struct AppointmentsView: View {
 
   private var unreadableNotice: some View {
     Label(
-      "Some appointments can't be read. They are still on this iPhone and have not been changed.",
+      "Some of your text can't be read. It is still on this iPhone and has not been changed.",
       systemImage: "exclamationmark.triangle"
     )
     .foregroundStyle(.danger)

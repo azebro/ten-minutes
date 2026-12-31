@@ -205,6 +205,92 @@ final class NoteStoreTests {
     #expect(NoteStore(folder: folder).notes.map(\.firstWords) == ["No text"])
   }
 
+  // MARK: My details
+
+  @Test func detailsAreReadBackExactlyAndAreNotListed() {
+    let store = NoteStore(folder: folder)
+    let medicines = "  Sertraline 50 mg\r\ne\u{301} 👩🏽‍⚕️ \n"
+    store.setText(medicines, for: .medicines, of: store.details.id)
+    store.setText("Penicillin (rash)", for: .allergies, of: store.details.id)
+    store.save()
+    #expect(store.saveState(of: store.details.id) == .saved)
+    #expect(store.notes.isEmpty)
+
+    let reopened = NoteStore(folder: folder)
+    #expect(reopened.details.id == store.details.id)
+    #expect(Array(reopened.details[.medicines].unicodeScalars) == Array(medicines.unicodeScalars))
+    #expect(reopened.details[.allergies] == "Penicillin (rash)")
+    #expect(reopened.notes.isEmpty)
+    #expect(!reopened.hasUnreadableNotes)
+  }
+
+  @Test func detailsThatWereNeverWrittenAreNotStored() throws {
+    let store = NoteStore(folder: folder)
+    store.setText("Knee pain", for: .concern, of: store.startNote())
+    store.save()
+    store.discardBlankNewNotes()
+    store.save()
+    #expect(store.saveState(of: store.details.id) == .waiting)
+    #expect(try storedFiles().count == 1)
+  }
+
+  @Test func emptiedDetailsStayEmpty() {
+    let store = NoteStore(folder: folder)
+    store.setText("Sertraline 50 mg", for: .medicines, of: store.details.id)
+    store.save()
+    store.discardBlankNewNotes()
+    store.setText("", for: .medicines, of: store.details.id)
+    store.save()
+    #expect(store.saveState(of: store.details.id) == .saved)
+    #expect(NoteStore(folder: folder).details.isBlank)
+  }
+
+  @Test func aFailedSaveOfTheDetailsKeepsThemUntilTheyCanBeStored() throws {
+    try Data().write(to: folder)
+    let store = NoteStore(folder: folder)
+    store.setText("Sertraline 50 mg", for: .medicines, of: store.details.id)
+    store.save()
+    #expect(store.saveState(of: store.details.id) == .failed)
+    #expect(store.details[.medicines] == "Sertraline 50 mg")
+
+    try FileManager.default.removeItem(at: folder)
+    store.save()
+    #expect(store.saveState(of: store.details.id) == .saved)
+    #expect(NoteStore(folder: folder).details[.medicines] == "Sertraline 50 mg")
+  }
+
+  @Test func unreadableDetailsAreReportedAndNeverChanged() throws {
+    let store = NoteStore(folder: folder)
+    store.setText("Sertraline 50 mg", for: .medicines, of: store.details.id)
+    store.save()
+    let file = try #require(try storedFiles().first)
+    let newer = try String(contentsOf: file, encoding: .utf8)
+      .replacing("\"version\":1", with: "\"version\":2")
+    try Data(newer.utf8).write(to: file)
+
+    let reopened = NoteStore(folder: folder)
+    #expect(reopened.hasUnreadableNotes)
+    #expect(reopened.details.isBlank)
+    reopened.setText("Salbutamol inhaler", for: .medicines, of: reopened.details.id)
+    reopened.save()
+    #expect(try String(contentsOf: file, encoding: .utf8) == newer)
+    #expect(NoteStore(folder: folder).details[.medicines] == "Salbutamol inhaler")
+  }
+
+  @Test func theDetailsThatWereChangedLastCount() throws {
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    // Files are listed in no particular order, so a few would not prove much.
+    for changed in 1...20 {
+      let id = UUID().uuidString
+      let stored = """
+        {"version":1,"details":{"id":"\(id)","created":0,"changed":\(changed),
+        "texts":{"medicines":"Change \(changed)"}}}
+        """
+      try Data(stored.utf8).write(to: folder.appending(path: "\(id).json"))
+    }
+    #expect(NoteStore(folder: folder).details[.medicines] == "Change 20")
+  }
+
   // MARK: Stored files
 
   @Test func aNoteStoredByTheFirstBuildCanStillBeRead() throws {
@@ -223,8 +309,26 @@ final class NoteStoreTests {
     #expect(note.created == Date(timeIntervalSinceReferenceDate: 820_000_000.5))
     #expect(note.changed == Date(timeIntervalSinceReferenceDate: 820_000_100.25))
     #expect(
-      NoteSection.allCases.map { note[$0] }
+      NoteSection.appointment.map { note[$0] }
         == ["Knee pain", "Since May", "Rest", "Any tests?", "A plan"])
+  }
+
+  @Test func detailsStoredByTheSecondBuildCanStillBeRead() throws {
+    // This is how My details are stored on the phone, so do not change it to suit the code.
+    let stored = """
+      {"version":1,"details":{"id":"7C1D2E3F-4A5B-4C6D-8E7F-9A0B1C2D3E4F",
+      "created":820000000.5,"changed":820000100.25,"texts":{"medicines":"Sertraline 50 mg",
+      "allergies":"Penicillin (rash)"}}}
+      """
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    try Data(stored.utf8).write(
+      to: folder.appending(path: "7C1D2E3F-4A5B-4C6D-8E7F-9A0B1C2D3E4F.json"))
+
+    let details = NoteStore(folder: folder).details
+    #expect(details.id == UUID(uuidString: "7C1D2E3F-4A5B-4C6D-8E7F-9A0B1C2D3E4F"))
+    #expect(details.created == Date(timeIntervalSinceReferenceDate: 820_000_000.5))
+    #expect(details.changed == Date(timeIntervalSinceReferenceDate: 820_000_100.25))
+    #expect(NoteSection.details.map { details[$0] } == ["Sertraline 50 mg", "Penicillin (rash)"])
   }
 
   @Test func unreadableFilesAreReportedAndNeverChanged() throws {

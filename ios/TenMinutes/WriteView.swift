@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// The screen to write a note, or My details.
 struct WriteView: View {
   let store: NoteStore
   let id: Note.ID
@@ -11,8 +12,15 @@ struct WriteView: View {
     let note = store.note(id)
     ScrollView {
       VStack(spacing: 12) {
-        ForEach(NoteSection.allCases, id: \.self) { section in
+        ForEach(isDetails ? NoteSection.details : NoteSection.appointment, id: \.self) { section in
           card(for: section, text: note[section])
+        }
+        if isDetails {
+          Text("These appear at the end of every appointment when you read it.")
+            .font(.footnote)
+            .foregroundStyle(.muted)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal)
         }
       }
       .padding()
@@ -23,7 +31,7 @@ struct WriteView: View {
       if !isCramped { bar }
     }
     .plainNavigationBar()
-    .navigationTitle(note.date)
+    .navigationTitle(isDetails ? "My details" : note.date)
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
       if isCramped {
@@ -35,13 +43,19 @@ struct WriteView: View {
           if saveState == .failed {
             Button("Try again", systemImage: "arrow.clockwise", action: tryAgain)
           }
-          NavigationLink("Read", value: Screen.read(id))
+          if !isDetails {
+            NavigationLink("Read", value: Screen.read(id))
+          }
         }
       }
     }
     .onChange(of: saveState, initial: true) {
       announceIfNotSaved()
     }
+  }
+
+  private var isDetails: Bool {
+    id == store.details.id
   }
 
   private var saveState: NoteStore.SaveState {
@@ -70,7 +84,8 @@ struct WriteView: View {
     // Side by side, the parts would not fit at the largest text sizes.
     let layout =
       textSize.isAccessibilitySize
-      ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
+      ? AnyLayout(VStackLayout(alignment: isDetails ? .center : .leading))
+      : AnyLayout(HStackLayout())
     return layout {
       if saveState != .waiting {
         Label(
@@ -86,19 +101,23 @@ struct WriteView: View {
             .contentShape(.rect)
         }
       }
-      NavigationLink(value: Screen.read(id)) {
-        Text("Read")
-          .fontWeight(.semibold)
-          .foregroundStyle(.onAccent)
+      if !isDetails {
+        NavigationLink(value: Screen.read(id)) {
+          Text("Read")
+            .fontWeight(.semibold)
+            .foregroundStyle(.onAccent)
+        }
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.capsule)
+        .controlSize(.large)
+        .frame(maxWidth: .infinity, alignment: .trailing)
       }
-      .buttonStyle(.borderedProminent)
-      .buttonBorderShape(.capsule)
-      .controlSize(.large)
-      .frame(maxWidth: .infinity, alignment: .trailing)
     }
-    .padding(.leading)
-    .padding([.vertical, .trailing], 6)
-    .background(.surface, in: .rect(cornerRadius: 31))
+    // In My details, the bar holds only the status. It keeps its height without one, so that
+    // nothing moves while the person types.
+    .frame(maxWidth: .infinity, minHeight: 44)
+    .padding(isDetails ? EdgeInsets() : EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 6))
+    .background(isDetails ? Color.page : .surface, in: .rect(cornerRadius: 31))
     .padding([.horizontal, .bottom])
     .padding(.top, 8)
     .background(.page)
@@ -125,7 +144,8 @@ struct WriteView: View {
             store.note(id)[section]
           } set: {
             store.setText($0, for: section, of: id)
-          }
+          },
+          autocorrects: !isDetails
         )
         .focused($editedSection, equals: section)
       }
