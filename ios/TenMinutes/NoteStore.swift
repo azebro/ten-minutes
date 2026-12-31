@@ -68,13 +68,16 @@ final class NoteStore {
     return note.id
   }
 
-  /// Stores a new note with the same text and returns its ID.
+  /// Stores a new note with the same text and returns its ID. Like any new note, a blank one
+  /// is not stored.
   func copy(_ id: Note.ID) throws -> Note.ID {
     let copy = Note(copying: note(id))
-    try write(copy)
+    if !copy.isBlank {
+      try write(copy)
+      saveStates[copy.id] = .saved
+    }
     notes.insert(copy, at: 0)
     newNoteIDs.insert(copy.id)
-    saveStates[copy.id] = .saved
     return copy.id
   }
 

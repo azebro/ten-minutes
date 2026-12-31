@@ -164,9 +164,15 @@ struct WriteView: View {
   }
 
   private func announceIfNotSaved() {
-    guard saveState == .failed else { return }
-    var message = AttributedString("Not saved")
+    if saveState == .failed { AccessibilityNotification.postFailure("Not saved") }
+  }
+}
+
+extension AccessibilityNotification {
+  /// Makes VoiceOver say what failed before it says anything else.
+  static func postFailure(_ text: String) {
+    var message = AttributedString(text)
     message.accessibilitySpeechAnnouncementPriority = .high
-    AccessibilityNotification.Announcement(message).post()
+    Announcement(message).post()
   }
 }

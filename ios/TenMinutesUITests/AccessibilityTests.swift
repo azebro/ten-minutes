@@ -36,8 +36,11 @@ final class AccessibilityTests: AppTestCase {
       try setFolderPermissions(0o500)
       row.swipeLeft()
       XCTAssert(app.buttons["Copy"].appears())
-      try audit(app, "list-swiped-\(variant)", only: ["Copy", "Delete"])
-      row.swipeLeft()  // The audit has closed the buttons.
+      // Checks that change the text size would close the buttons.
+      try audit(
+        app, "list-swiped-\(variant)", only: ["Copy", "Delete"],
+        for: .all.subtracting([.dynamicType, .textClipped]))
+      XCTAssert(app.buttons["Copy"].exists)
       app.buttons["Delete"].tap()
       app.buttons["Delete permanently"].tap()
       XCTAssert(

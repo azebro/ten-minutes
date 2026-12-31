@@ -71,8 +71,8 @@ struct Note: Identifiable, Codable {
   /// One line for the list, from the first section that has text.
   var firstWords: String {
     let text = NoteSection.allCases.map { self[$0] }.first { !$0.isBlank } ?? "No text"
-    return text.split(maxSplits: 20, whereSeparator: \.isWhitespace).prefix(20)
-      .joined(separator: " ")
+    let words = text.split(maxSplits: 20, whereSeparator: \.isWhitespace).prefix(20)
+    return String(words.joined(separator: " ").prefix(200))
   }
 
   /// The creation date, as in "30 Dec 2026".
