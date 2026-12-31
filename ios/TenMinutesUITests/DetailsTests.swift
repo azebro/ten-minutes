@@ -90,9 +90,11 @@ final class DetailsTests: AppTestCase {
     XCTAssertEqual(medicines.value as? String, "Headace ")
   }
 
-  /// Types a word and a space like a person. iOS does not correct text from `typeText`.
+  /// Types a word and a space like a person, because iOS does not correct text from `typeText`.
+  /// This needs the simulator's original settings: an English keyboard that corrects words.
   @MainActor
   private func tapKeys(_ word: String, in app: XCUIApplication) {
+    XCTAssert(app.keyboards.keys["space"].waitForExistence(timeout: 5))
     for letter in word { app.keyboards.keys[String(letter)].tap() }
     app.keyboards.keys["space"].tap()
   }

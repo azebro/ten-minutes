@@ -67,9 +67,10 @@ struct NoteField: UIViewRepresentable {
 extension UITextView {
   /// The text without a suggestion that is not accepted yet. A suggestion is marked
   /// text right after the cursor. In a word that is still being composed, the cursor
-  /// follows the marked text.
+  /// follows the marked text. Where suggestions are off, everything is the person's own.
   fileprivate var writtenText: String {
-    guard let marked = markedTextRange, let cursor = selectedTextRange, cursor.isEmpty,
+    guard inlinePredictionType != .no, let marked = markedTextRange,
+      let cursor = selectedTextRange, cursor.isEmpty,
       compare(cursor.start, to: marked.start) == .orderedSame
     else { return text }
     let start = offset(from: beginningOfDocument, to: marked.start)

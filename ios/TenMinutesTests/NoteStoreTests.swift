@@ -277,18 +277,23 @@ final class NoteStoreTests {
     #expect(NoteStore(folder: folder).details[.medicines] == "Salbutamol inhaler")
   }
 
-  @Test func theDetailsThatWereChangedLastCount() throws {
+  @Test func theDetailsThatWereChangedLastCountEvenIfTheClockIsPutBack() throws {
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    let tomorrow = Date.now.timeIntervalSinceReferenceDate + 86_400
     // Files are listed in no particular order, so a few would not prove much.
-    for changed in 1...20 {
+    for change in 1...20 {
       let id = UUID().uuidString
       let stored = """
-        {"version":1,"details":{"id":"\(id)","created":0,"changed":\(changed),
-        "texts":{"medicines":"Change \(changed)"}}}
+        {"version":1,"details":{"id":"\(id)","created":0,"changed":\(tomorrow + Double(change)),
+        "texts":{"medicines":"Change \(change)"}}}
         """
       try Data(stored.utf8).write(to: folder.appending(path: "\(id).json"))
     }
-    #expect(NoteStore(folder: folder).details[.medicines] == "Change 20")
+    let store = NoteStore(folder: folder)
+    #expect(store.details[.medicines] == "Change 20")
+    store.setText("Latest change", for: .medicines, of: store.details.id)
+    store.save()
+    #expect(NoteStore(folder: folder).details[.medicines] == "Latest change")
   }
 
   // MARK: Stored files
@@ -367,6 +372,19 @@ final class NoteStoreTests {
     let reopened = NoteStore(folder: folder)
     #expect(reopened.hasUnreadableNotes)
     #expect(reopened.notes.map(\.firstWords) == ["Knee pain"])
+  }
+
+  @Test func aFileWithANoteAndDetailsIsReportedAndNotUsed() throws {
+    let id = UUID().uuidString
+    let note = "{\"id\":\"\(id)\",\"created\":0,\"changed\":0,\"texts\":{}}"
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    try Data("{\"version\":1,\"note\":\(note),\"details\":\(note)}".utf8)
+      .write(to: folder.appending(path: "\(id).json"))
+
+    let store = NoteStore(folder: folder)
+    #expect(store.hasUnreadableNotes)
+    #expect(store.notes.isEmpty)
+    #expect(store.details.id.uuidString != id)
   }
 
   @Test func aFolderThatCannotBeReadIsReported() throws {

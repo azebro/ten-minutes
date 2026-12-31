@@ -51,7 +51,7 @@ struct Note: Identifiable, Codable {
     get { texts[section, default: ""] }
     set {
       texts[section] = newValue
-      changed = .now
+      changed = max(changed, .now)  // The clock may have been put back.
     }
   }
 
