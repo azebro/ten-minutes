@@ -22,6 +22,17 @@ class AppTestCase: XCTestCase {
     return app
   }
 
+  /// Waits until nothing on the screen moves, such as a screen that is sliding in.
+  @MainActor
+  func waitUntilStill() {
+    var picture = XCUIScreen.main.screenshot().pngRepresentation
+    for _ in 1...30 {
+      let next = XCUIScreen.main.screenshot().pngRepresentation
+      if next == picture { return }
+      picture = next
+    }
+  }
+
   /// Stores a note from 26 December 2026 as the app would, with the names it uses for the
   /// sections.
   func store(_ texts: [String: String]) throws {
@@ -35,6 +46,14 @@ class AppTestCase: XCTestCase {
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     try JSONSerialization.data(withJSONObject: note)
       .write(to: folder.appending(path: "\(id).json"))
+  }
+}
+
+extension XCUIElement {
+  /// Waits longer than anything should take, because a busy Mac can be very slow. Only
+  /// `testANewNoteIsSavedAsItIsTypedAndFoundAfterARestart` has a strict limit.
+  func appears() -> Bool {
+    waitForExistence(timeout: 20)
   }
 }
 

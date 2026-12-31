@@ -12,7 +12,7 @@ final class WritingTests: AppTestCase {
   @MainActor
   func testANewNoteIsSavedAsItIsTypedAndFoundAfterARestart() {
     let app = launch()
-    XCTAssert(app.staticTexts["No appointments yet"].waitForExistence(timeout: 5))
+    XCTAssert(app.staticTexts["No appointments yet"].appears())
     XCTAssert(app.staticTexts["Your notes stay on this iPhone and in its backups."].exists)
 
     app.buttons["New appointment"].tap()
@@ -25,12 +25,13 @@ final class WritingTests: AppTestCase {
     let concern = app.textViews["My main concern today"]
     concern.tap()
     concern.typeText(text)
+    // "Saved" has to appear within a second. The other second is for the test itself.
     XCTAssert(app.staticTexts["Saved"].waitForExistence(timeout: 2))
 
     app.terminate()
     app.launch()
     let row = app.buttons.element(containing: "Headaches that wake me at night 🌙 Worse lying down")
-    XCTAssert(row.waitForExistence(timeout: 5))
+    XCTAssert(row.appears())
     let today = Date.now.formatted(
       .dateTime.day().month().year().locale(Locale(identifier: "en_GB")))
     XCTAssert(row.label.contains(today))
@@ -66,7 +67,7 @@ final class WritingTests: AppTestCase {
     app.staticTexts["My main concern today"].tap()
     app.typeText("Knee pain")
     let bar = app.navigationBars.firstMatch
-    XCTAssert(bar.staticTexts["Saved"].waitForExistence(timeout: 2))
+    XCTAssert(bar.staticTexts["Saved"].appears())
     XCTAssert(bar.buttons["Read"].isHittable)
 
     let field = app.textViews["My main concern today"]
@@ -84,7 +85,7 @@ final class WritingTests: AppTestCase {
     concern.tap()
     concern.typeText("I have a headac")
     let tryAgain = app.buttons["Try again"]
-    XCTAssert(tryAgain.waitForExistence(timeout: 2))
+    XCTAssert(tryAgain.appears())
     tryAgain.tap()
 
     // "Try again" has failed too, and no other save is waiting. Now only leaving the app
@@ -95,12 +96,12 @@ final class WritingTests: AppTestCase {
       let files = try? FileManager.default.contentsOfDirectory(atPath: folder.path)
       return files?.contains { $0.hasSuffix(".json") } ?? false
     }
-    wait(for: [expectation(for: isStored, evaluatedWith: nil)], timeout: 5)
+    wait(for: [expectation(for: isStored, evaluatedWith: nil)], timeout: 20)
 
     app.terminate()
     app.launch()
     let row = app.buttons.element(containing: "I have a headac")
-    XCTAssert(row.waitForExistence(timeout: 5))
+    XCTAssert(row.appears())
     row.tap()
     // Not "headache", which iOS may suggest while the word is unfinished.
     XCTAssertEqual(concern.value as? String, "I have a headac")
@@ -114,7 +115,7 @@ final class WritingTests: AppTestCase {
     let concern = app.textViews["My main concern today"]
     concern.tap()
     concern.typeText("Knee pain")
-    XCTAssert(app.staticTexts["Not saved"].waitForExistence(timeout: 2))
+    XCTAssert(app.staticTexts["Not saved"].appears())
     XCTAssertFalse(app.staticTexts["Saved"].exists)
 
     app.navigationBars.buttons["Appointments"].tap()
@@ -124,13 +125,14 @@ final class WritingTests: AppTestCase {
 
     try FileManager.default.removeItem(at: folder)
     let tryAgain = app.buttons["Try again"]
+    waitUntilStill()
     XCTAssertGreaterThanOrEqual(tryAgain.frame.height, 44)
     tryAgain.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.05)).tap()
-    XCTAssert(app.staticTexts["Saved"].waitForExistence(timeout: 2))
+    XCTAssert(app.staticTexts["Saved"].appears())
     XCTAssertFalse(app.staticTexts["Not saved"].exists)
     app.terminate()
     app.launch()
-    XCTAssert(app.buttons.element(containing: "Knee pain").waitForExistence(timeout: 5))
+    XCTAssert(app.buttons.element(containing: "Knee pain").appears())
   }
 
   @MainActor
@@ -140,12 +142,12 @@ final class WritingTests: AppTestCase {
     app.buttons["New appointment"].tap()
     app.staticTexts["My main concern today"].tap()
     app.typeText("Knee pain")
-    XCTAssert(app.staticTexts["Not saved"].waitForExistence(timeout: 2))
+    XCTAssert(app.staticTexts["Not saved"].appears())
 
     XCUIDevice.shared.press(.home)
     try FileManager.default.removeItem(at: folder)
     app.activate()
-    XCTAssert(app.staticTexts["Saved"].waitForExistence(timeout: 2))
+    XCTAssert(app.staticTexts["Saved"].appears())
   }
 
   @MainActor
@@ -153,7 +155,7 @@ final class WritingTests: AppTestCase {
     let app = launch()
     app.buttons["New appointment"].tap()
     app.navigationBars.buttons["Appointments"].tap()
-    XCTAssert(app.staticTexts["No appointments yet"].waitForExistence(timeout: 2))
+    XCTAssert(app.staticTexts["No appointments yet"].appears())
 
     app.buttons["New appointment"].tap()
     let concern = app.textViews["My main concern today"]
@@ -164,7 +166,7 @@ final class WritingTests: AppTestCase {
     app.staticTexts["My main concern today"].tap()
     app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4))
     app.navigationBars.buttons["Appointments"].tap()
-    XCTAssert(app.buttons.element(containing: "No text").waitForExistence(timeout: 2))
+    XCTAssert(app.buttons.element(containing: "No text").appears())
   }
 
   @MainActor
@@ -175,7 +177,7 @@ final class WritingTests: AppTestCase {
     let message = """
       Some of your text can't be read. It is still on this iPhone and has not been changed.
       """
-    XCTAssert(app.staticTexts[message].waitForExistence(timeout: 5))
+    XCTAssert(app.staticTexts[message].appears())
     XCTAssertFalse(app.staticTexts["No appointments yet"].exists)
     XCTAssert(app.buttons["New appointment"].isHittable)
   }

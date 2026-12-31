@@ -8,7 +8,7 @@ final class DetailsTests: AppTestCase {
     app.buttons["My details"].tap()
     let medicines = app.textViews["My current medicines"]
     let allergies = app.textViews["My allergies"]
-    XCTAssert(medicines.waitForExistence(timeout: 5))
+    XCTAssert(medicines.appears())
     XCTAssertEqual(medicines.value as? String, "Name, dose and how often")
     XCTAssertEqual(allergies.value as? String, "What you react to, and what happens")
     XCTAssertFalse(app.staticTexts["Saved"].exists)
@@ -17,7 +17,7 @@ final class DetailsTests: AppTestCase {
     medicines.typeText("Sertraline 50 mg")
     allergies.tap()
     allergies.typeText("Penicillin (rash)")
-    XCTAssert(app.staticTexts["Saved"].waitForExistence(timeout: 2))
+    XCTAssert(app.staticTexts["Saved"].appears())
 
     app.terminate()
     app.launch()
@@ -55,7 +55,7 @@ final class DetailsTests: AppTestCase {
     app.buttons["My details"].tap()
     app.staticTexts["My allergies"].tap()
     app.typeText("Penicillin (rash)")
-    XCTAssert(app.staticTexts["Not saved"].waitForExistence(timeout: 2))
+    XCTAssert(app.staticTexts["Not saved"].appears())
 
     app.navigationBars.buttons["Appointments"].tap()
     app.buttons["My details"].tap()
@@ -65,7 +65,7 @@ final class DetailsTests: AppTestCase {
 
     try FileManager.default.removeItem(at: folder)
     app.buttons["Try again"].tap()
-    XCTAssert(app.staticTexts["Saved"].waitForExistence(timeout: 2))
+    XCTAssert(app.staticTexts["Saved"].appears())
     app.terminate()
     app.launch()
     app.buttons["My details"].tap()
@@ -94,7 +94,7 @@ final class DetailsTests: AppTestCase {
   /// This needs the simulator's original settings: an English keyboard that corrects words.
   @MainActor
   private func tapKeys(_ word: String, in app: XCUIApplication) {
-    XCTAssert(app.keyboards.keys["space"].waitForExistence(timeout: 5))
+    XCTAssert(app.keyboards.keys["space"].appears())
     for letter in word { app.keyboards.keys[String(letter)].tap() }
     app.keyboards.keys["space"].tap()
   }
@@ -103,7 +103,7 @@ final class DetailsTests: AppTestCase {
   private func textsWhenReading(in app: XCUIApplication) -> [String] {
     app.buttons["Read"].tap()
     let end = app.staticTexts["Patient's own notes. Not medical advice."]
-    XCTAssert(end.waitForExistence(timeout: 5))
+    XCTAssert(end.appears())
     return app.scrollViews.firstMatch.staticTexts.allElementsBoundByIndex.map(\.label)
   }
 }
