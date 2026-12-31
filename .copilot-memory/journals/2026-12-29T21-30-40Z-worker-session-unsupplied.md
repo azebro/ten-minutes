@@ -778,5 +778,41 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - The person button's touch area was measured on both iOS versions: 44 points across, as the spec requires.
 - Next (planned): open the pull request for IOS-4 and merge it when all checks on GitHub are green. Then IOS-5: share, copy and delete.
 
+## Update U-068
+- Timestamp: 2026-12-31T17:39:17Z
+- Branch: main
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-068
+- Pull request #17 (IOS-4, My details) was merged when all checks on GitHub were green and both reviewers had approved, as the owner allows. main is at 7150b82.
+- Board: task #12 is Done and closed, and task #13 (IOS-5, share, copy and delete) is In progress.
+
+## Update U-069
+- Timestamp: 2026-12-31T21:13:33Z
+- Branch: feature/iphone-share-copy-delete
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-069
+- IOS-5: the first version was written by the delegated worker with MAI Code 2.1. It reported BLOCKED on one accessibility check: on iOS 27, iOS's own alert shows the deletion warning with a contrast of only 3.1 to 1, and the spec asks for 4.5 to 1.
+- Decision: the app asks with a sheet of its own. It shows the whole warning at every text size, and a failed deletion too. The coordinator also simplified the swipe buttons and rewrote the screen tests. Committed as 1701a2f.
+- The swipe buttons have text only, because iOS adds pale captions to symbols. "Delete" does not have the destructive role, because iOS would then remove the row before the person confirms.
+- Ten copies of the app, each broken in one way, were tested. A test noticed every fault.
+
+## Update U-070
+- Timestamp: 2026-12-31T21:13:33Z
+- Branch: feature/iphone-share-copy-delete
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-070
+- Reviewers for code by Claude and MAI: GPT-6.3 Astra (high) and Gemini 4 Neon (high). GPT found one major point on 1701a2f: a blank copy of a "No text" note was kept if the app ended. The other findings of both were minor.
+- All findings were fixed in 65055a8. A blank copy is no longer stored, and the first words of a note have at most 200 characters; for both, a test failed first. The share, delete and accessibility tests check more, and VoiceOver announces a failed deletion first.
+- Both reviewers approved 65055a8.
+
+## Update U-071
+- Timestamp: 2026-12-31T21:13:33Z
+- Branch: feature/iphone-share-copy-delete
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-071
+- With 65055a8, all 40 unit tests and 19 screen tests pass on both iOS 27.0 and iOS 26.5, in one complete run without repeats.
+- The build number is now 2 (39fd837), for the final V1 build.
+- Next (planned): open the pull request for IOS-5 and merge it when all checks on GitHub are green. Then IOS-6: check every criterion of the spec, check that build 2 keeps the notes of build 1, upload build 2 to TestFlight, and ask the owner for the last check on an iPhone.
+
 ## Final persisted update
-- Final update ID: U-067
+- Final update ID: U-071
