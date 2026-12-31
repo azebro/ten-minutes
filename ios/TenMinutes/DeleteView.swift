@@ -78,7 +78,7 @@ struct DeleteView: View {
       dismiss()
     } catch {
       hasFailed = true
-      AccessibilityNotification.Announcement(Self.failure).post()
+      AccessibilityNotification.postFailure(Self.failure)
     }
   }
 }

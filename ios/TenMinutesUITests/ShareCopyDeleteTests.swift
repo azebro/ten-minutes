@@ -3,7 +3,7 @@ import XCTest
 final class ShareCopyDeleteTests: AppTestCase {
   @MainActor
   func testShareOffersTheTextOfTheNoteAndMyDetails() throws {
-    try store(["concern": "Headaches"])
+    try store(["concern": "Headaches", "outcome": "A plan"])
     try store(["allergies": "Penicillin (rash)"], as: "details")
     let app = launch()
     app.buttons.element(containing: "Headaches").tap()
@@ -12,8 +12,15 @@ final class ShareCopyDeleteTests: AppTestCase {
     let menu = app.otherElements["ActivityListView"]
     XCTAssert(menu.appears())
     let preview = menu.descendants(matching: .any)
-      .matching(NSPredicate(format: "label CONTAINS %@", "My allergies\nPenicillin (rash)"))
-    XCTAssert(preview.firstMatch.appears())
+      .matching(NSPredicate(format: "label BEGINSWITH '26 Dec 2026'")).firstMatch
+    XCTAssert(preview.appears())
+    // The preview shows line breaks as spaces.
+    XCTAssertEqual(
+      preview.label.split(whereSeparator: \.isWhitespace).joined(separator: " "),
+      """
+      26 Dec 2026 My main concern today Headaches What I'd like to leave with A plan \
+      My allergies Penicillin (rash) Patient's own notes. Not medical advice.
+      """)
   }
 
   @MainActor
@@ -66,10 +73,14 @@ final class ShareCopyDeleteTests: AppTestCase {
     note.swipeLeft()
     app.buttons["Delete"].tap()
     app.buttons["Delete permanently"].tap()
-    XCTAssert(note.waitForNonExistence(timeout: 20))
+    XCTAssert(app.buttons["Delete permanently"].waitForNonExistence(timeout: 20))
+    waitUntilStill()
+    let otherNote = app.buttons["Headaches, 26 Dec 2026"]
+    XCTAssert(otherNote.isHittable)
+    XCTAssertFalse(note.exists)
     app.terminate()
     app.launch()
-    XCTAssert(app.buttons["Headaches, 26 Dec 2026"].appears())
+    XCTAssert(otherNote.appears())
     XCTAssertFalse(note.exists)
   }
 

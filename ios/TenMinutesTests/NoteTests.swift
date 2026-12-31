@@ -25,6 +25,12 @@ struct NoteTests {
     #expect(note.firstWords == "No text")
   }
 
+  @Test func firstWordsAreShortEvenWithoutSpaces() {
+    var note = Note()
+    note[.concern] = String(repeating: "a", count: 10_000)
+    #expect(note.firstWords.count == 200)
+  }
+
   @Test func theSharedTextIsInOrderAndExactlyAsWritten() {
     var note = Note()
     note[.outcome] = "A plan"

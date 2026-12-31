@@ -242,6 +242,22 @@ final class NoteStoreTests {
     #expect(NoteStore(folder: folder).notes.map(\.id) == [original])
   }
 
+  @Test func aCopyOfANoteWithoutTextIsNotKeptIfTheAppEnds() throws {
+    let store = NoteStore(folder: folder)
+    let original = store.startNote()
+    store.setText("Knee pain", for: .concern, of: original)
+    store.save()
+    store.discardBlankNewNotes()
+    store.setText("", for: .concern, of: original)
+    store.save()
+
+    let copy = try store.copy(original)
+    store.save()
+    #expect(store.notes.map(\.id) == [copy, original])
+    #expect(store.saveState(of: copy) == .waiting)
+    #expect(NoteStore(folder: folder).notes.map(\.id) == [original])
+  }
+
   @Test func aDeletedNoteIsGoneAndNothingElseIs() throws {
     let store = NoteStore(folder: folder)
     let kept = store.startNote()
