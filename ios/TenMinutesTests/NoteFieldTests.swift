@@ -14,8 +14,11 @@ final class NoteFieldTests {
 
   private struct Host: View {
     @Bindable var model: Model
+    var autocorrects = true
     var body: some View {
-      NoteField(label: "My main concern today", hint: "Hint", text: $model.text)
+      NoteField(
+        label: "My main concern today", hint: "Hint", text: $model.text,
+        autocorrects: autocorrects)
     }
   }
 
@@ -50,6 +53,19 @@ final class NoteFieldTests {
     #expect(model.text == "I have a headac")
     field.insertText("he ")
     #expect(model.text == "I have a headache ")
+  }
+
+  @Test func iOSCanBeKeptFromChangingWords() throws {
+    let field = try #require(window.firstTextView)
+    #expect(field.autocorrectionType == .default)
+    #expect(field.inlinePredictionType == .default)
+
+    window.rootViewController = UIHostingController(
+      rootView: Host(model: model, autocorrects: false))
+    window.layoutIfNeeded()
+    let exactField = try #require(window.firstTextView)
+    #expect(exactField.autocorrectionType == .no)
+    #expect(exactField.inlinePredictionType == .no)
   }
 }
 

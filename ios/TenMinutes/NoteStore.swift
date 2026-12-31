@@ -6,14 +6,18 @@ import Foundation
 final class NoteStore {
   enum SaveState { case waiting, saved, failed }
 
+  /// Holds a note or My details.
   private struct File: Codable {
     static let currentVersion = 1
     var version = currentVersion
-    let note: Note
+    var note: Note?
+    var details: Note?
   }
 
   /// Newest first.
   private(set) var notes: [Note] = []
+  /// My details are kept like a note, but are read with every note.
+  private(set) var details = Note()
   private(set) var hasUnreadableNotes = false
 
   private let folder: URL
@@ -23,14 +27,15 @@ final class NoteStore {
 
   init(folder: URL) {
     self.folder = folder
+    var storedDetails: [Note] = []
     do {
       let files = try FileManager.default.contentsOfDirectory(
         at: folder, includingPropertiesForKeys: nil)
       for file in files where file.pathExtension == "json" {
         do {
-          let note = try Self.read(file)
-          notes.append(note)
-          saveStates[note.id] = .saved
+          let content = try Self.read(file)
+          if let note = content.note { notes.append(note) }
+          if let details = content.details { storedDetails.append(details) }
         } catch {
           hasUnreadableNotes = true
         }
@@ -41,11 +46,14 @@ final class NoteStore {
       hasUnreadableNotes = true
     }
     notes.sort { $0.created > $1.created }
+    // Details that could not be read once are kept, so there can be more than one file.
+    if let latest = storedDetails.max(by: { $0.changed < $1.changed }) { details = latest }
+    for note in notes + storedDetails { saveStates[note.id] = .saved }
   }
 
   /// Returns a blank note for one that was just discarded, while its screen closes.
   func note(_ id: Note.ID) -> Note {
-    notes.first { $0.id == id } ?? Note()
+    id == details.id ? details : notes.first { $0.id == id } ?? Note()
   }
 
   func saveState(of id: Note.ID) -> SaveState {
@@ -61,10 +69,15 @@ final class NoteStore {
   }
 
   func setText(_ text: String, for section: NoteSection, of id: Note.ID) {
-    guard let index = notes.firstIndex(where: { $0.id == id }) else { return }
     // Strings can be equal and still differ in their characters, such as é and e + ´.
-    if notes[index][section].unicodeScalars.elementsEqual(text.unicodeScalars) { return }
-    notes[index][section] = text
+    if note(id)[section].unicodeScalars.elementsEqual(text.unicodeScalars) { return }
+    if id == details.id {
+      details[section] = text
+    } else if let index = notes.firstIndex(where: { $0.id == id }) {
+      notes[index][section] = text
+    } else {
+      return
+    }
     if saveStates[id] != .failed { saveStates[id] = .waiting }
 
     delayedSave?.cancel()
@@ -74,10 +87,10 @@ final class NoteStore {
     }
   }
 
-  /// Stores every note that has changed since it was last stored.
+  /// Stores everything that has changed since it was last stored.
   func save() {
     delayedSave?.cancel()
-    for note in notes where saveState(of: note.id) != .saved {
+    for note in notes + [details] where [.waiting, .failed].contains(saveStates[note.id]) {
       do {
         // A new note that is left blank is not kept, even if it had text for a moment.
         if note.isBlank, newNoteIDs.contains(note.id) {
@@ -106,8 +119,9 @@ final class NoteStore {
   }
 
   private func write(_ note: Note) throws {
+    let content = note.id == details.id ? File(details: note) : File(note: note)
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-    try JSONEncoder().encode(File(note: note))
+    try JSONEncoder().encode(content)
       .write(to: folder.appending(path: Self.fileName(of: note.id)), options: .atomic)
   }
 
@@ -119,14 +133,15 @@ final class NoteStore {
     }
   }
 
-  private static func read(_ file: URL) throws -> Note {
+  private static func read(_ file: URL) throws -> File {
     let content = try JSONDecoder().decode(File.self, from: Data(contentsOf: file))
     // An older build must not read a newer file and then drop what it does not know. With
     // the wrong name, saving the note could replace another one.
     guard content.version == File.currentVersion,
-      file.lastPathComponent == fileName(of: content.note.id)
+      let note = content.note ?? content.details,
+      file.lastPathComponent == fileName(of: note.id)
     else { throw CocoaError(.fileReadCorruptFile) }
-    return content.note
+    return content
   }
 
   private static func fileName(of id: Note.ID) -> String {
