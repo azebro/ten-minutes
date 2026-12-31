@@ -138,6 +138,7 @@ final class NoteStore {
     // An older build must not read a newer file and then drop what it does not know. With
     // the wrong name, saving the note could replace another one.
     guard content.version == File.currentVersion,
+      (content.note == nil) != (content.details == nil),
       let note = content.note ?? content.details,
       file.lastPathComponent == fileName(of: note.id)
     else { throw CocoaError(.fileReadCorruptFile) }

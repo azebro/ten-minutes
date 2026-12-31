@@ -66,6 +66,12 @@ final class NoteFieldTests {
     let exactField = try #require(window.firstTextView)
     #expect(exactField.autocorrectionType == .no)
     #expect(exactField.inlinePredictionType == .no)
+
+    // Without suggestions, a word that is still being composed is the person's own, wherever
+    // the cursor is.
+    exactField.setAttributedMarkedText(
+      NSAttributedString(string: "Sertral"), selectedRange: NSRange(location: 0, length: 0))
+    #expect(model.text == "Sertral")
   }
 }
 
