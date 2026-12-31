@@ -747,5 +747,36 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - IOS-3 is complete. Board: task #11 is Done and closed, and task #12 (IOS-4, My details) is In progress.
 - Design for IOS-4: My details is stored like a note, in a file of its own with its own ID, so it saves, fails and tries again in the same way. A file that cannot be read is never replaced, because new details get a new ID. The writing screen is used for both, with other sections and without "Read".
 
+## Update U-065
+- Timestamp: 2026-12-31T17:32:16Z
+- Branch: feature/iphone-my-details
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-065
+- IOS-4 (My details): the first version was written by the delegated worker with MAI Code 2.1, which is available again. The coordinator checked it and reworked parts of it: a second copy of the saving code, an unreported save on every change of screen, a misleading name, a test that could pass without checking anything, and a check of empty fields that were not empty.
+- My details is now stored by the same code as a note, in a file of its own with its own ID. Committed as 358e996.
+- Finding: iOS does not correct text that XCUITest types with typeText, only real taps on the on-screen keys. The test for automatic correction uses such taps.
+- Seven copies of the app, each broken in one way, were tested. A test noticed every fault.
+
+## Update U-066
+- Timestamp: 2026-12-31T17:32:16Z
+- Branch: feature/iphone-my-details
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-066
+- Reviewers for code by Claude and MAI: GPT-6.3 Astra (high) and Gemini 4 Neon (high). First round on 358e996: GPT required changes (2 major, 2 minor), Gemini approved with 3 minor fixes.
+- Fixed in 59eca24, with tests that failed first: a file that is both a note and My details is reported and not used; the date of the last change never goes back when the clock does; all composed text in My details is stored, wherever the cursor is.
+- Not changed: Gemini suspected an empty button shape in landscape. Pictures from both iOS versions show none.
+- Both reviewers approved 59eca24.
+
+## Update U-067
+- Timestamp: 2026-12-31T17:32:16Z
+- Branch: feature/iphone-my-details
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-067
+- iOS 26.5 passed on 59eca24, but two complete runs on iOS 27.0 failed because the Mac was short of memory: waiting times ran out, a tap got lost, a button was measured while its screen was moving, and simulator services crashed. Each failure was examined. The app was not at fault.
+- The screen tests now wait longer, and until nothing moves (487c302). GPT found that this could hide a "Saved" that appears too late, so one test keeps its strict limit.
+- With these tests, all 33 unit tests and 15 screen tests pass on both iOS 27.0 and iOS 26.5.
+- The person button's touch area was measured on both iOS versions: 44 points across, as the spec requires.
+- Next (planned): open the pull request for IOS-4 and merge it when all checks on GitHub are green. Then IOS-5: share, copy and delete.
+
 ## Final persisted update
-- Final update ID: U-064
+- Final update ID: U-067
