@@ -29,17 +29,17 @@ final class AccessibilityTests: AppTestCase {
         "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategory\(textSize)")
       let variant = "\(appearance == .dark ? "dark" : "light")-\(textSize)"
       let row = app.buttons.element(containing: "Knee pain on the stairs")
-      XCTAssert(row.waitForExistence(timeout: 5))
+      XCTAssert(row.appears())
       XCTAssertEqual(XCUIScreen.main.isDark, appearance == .dark)
       try audit(app, "list-\(variant)", bar: ["New appointment"])
 
       let openDetails = app.buttons["My details"]
       openDetails.tap()
-      XCTAssert(app.textViews["My allergies"].waitForExistence(timeout: 5))
+      XCTAssert(app.textViews["My allergies"].appears())
       try audit(app, "details-empty-\(variant)")
       app.staticTexts["My current medicines"].tap()
       app.typeText("Sertraline 50 mg")
-      XCTAssert(app.staticTexts["Saved"].waitForExistence(timeout: 2))
+      XCTAssert(app.staticTexts["Saved"].appears())
       reopenWithoutKeyboard(app, with: openDetails)
       try audit(app, "details-\(variant)", bar: ["Saved"])
       try auditNotSaved(
@@ -48,11 +48,11 @@ final class AccessibilityTests: AppTestCase {
       app.navigationBars.buttons["Appointments"].tap()
 
       row.tap()
-      XCTAssert(app.staticTexts["Saved"].waitForExistence(timeout: 5))
+      XCTAssert(app.staticTexts["Saved"].appears())
       try audit(app, "writing-\(variant)", bar: ["Saved", "Read"])
 
       app.buttons["Read"].tap()
-      XCTAssert(app.staticTexts["Rest and ice"].waitForExistence(timeout: 5))
+      XCTAssert(app.staticTexts["Rest and ice"].appears())
       try audit(app, "reading-\(variant)")
       app.navigationBars.buttons.firstMatch.tap()
 
@@ -74,11 +74,11 @@ final class AccessibilityTests: AppTestCase {
     try setFolderPermissions(0o500)
     app.staticTexts[title].tap()
     app.typeText(".")
-    XCTAssert(app.staticTexts["Not saved"].waitForExistence(timeout: 2))
+    XCTAssert(app.staticTexts["Not saved"].appears())
     reopenWithoutKeyboard(app, with: opener)
     try audit(app, "\(name)-\(variant)", bar: bar)
     XCUIDevice.shared.orientation = .landscapeLeft
-    XCTAssert(app.navigationBars.staticTexts["Not saved"].waitForExistence(timeout: 5))
+    XCTAssert(app.navigationBars.staticTexts["Not saved"].appears())
     try audit(app, "\(name)-landscape-\(variant)")
     XCUIDevice.shared.orientation = .portrait
     try setFolderPermissions(0o700)
@@ -89,12 +89,13 @@ final class AccessibilityTests: AppTestCase {
   private func reopenWithoutKeyboard(_ app: XCUIApplication, with opener: XCUIElement) {
     app.navigationBars.buttons["Appointments"].tap()
     opener.tap()
-    XCTAssert(app.navigationBars.buttons["Appointments"].waitForExistence(timeout: 5))
+    XCTAssert(app.navigationBars.buttons["Appointments"].appears())
   }
 
   /// `bar` names what the bar at the bottom shows, starting at its top.
   @MainActor
   private func audit(_ app: XCUIApplication, _ name: String, bar: [String] = []) throws {
+    waitUntilStill()
     let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
     screenshot.name = name
     screenshot.lifetime = .keepAlways

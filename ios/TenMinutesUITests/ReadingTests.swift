@@ -14,7 +14,7 @@ final class ReadingTests: AppTestCase {
     app.buttons["Read"].tap()
 
     let title = app.navigationBars.staticTexts["26 Dec 2026"]
-    XCTAssert(title.waitForExistence(timeout: 5))
+    XCTAssert(title.appears())
     XCTAssertEqual(
       app.scrollViews.firstMatch.staticTexts.allElementsBoundByIndex.map(\.label),
       [
@@ -27,11 +27,12 @@ final class ReadingTests: AppTestCase {
     XCTAssertEqual(app.textViews.count, 0)
     XCTAssertEqual(app.keyboards.count, 0)
     let outcome = app.staticTexts["A plan for the nights"]
+    waitUntilStill()
     XCTAssert(outcome.showsText)
     XCTAssertGreaterThan(outcome.frame.height, 26)  // One line of 22-point text.
 
     app.navigationBars.buttons.firstMatch.tap()
-    XCTAssert(app.textViews["My main concern today"].waitForExistence(timeout: 2))
+    XCTAssert(app.textViews["My main concern today"].appears())
   }
 
   @MainActor
@@ -41,9 +42,9 @@ final class ReadingTests: AppTestCase {
     app.buttons["New appointment"].tap()
     app.staticTexts["My main concern today"].tap()
     app.typeText("Knee pain")
-    XCTAssert(app.staticTexts["Not saved"].waitForExistence(timeout: 2))
+    XCTAssert(app.staticTexts["Not saved"].appears())
     app.typeText(" on the stairs")
     app.buttons["Read"].tap()
-    XCTAssert(app.staticTexts["Knee pain on the stairs"].waitForExistence(timeout: 2))
+    XCTAssert(app.staticTexts["Knee pain on the stairs"].appears())
   }
 }
