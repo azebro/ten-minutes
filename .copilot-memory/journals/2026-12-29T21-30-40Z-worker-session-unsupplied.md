@@ -716,5 +716,36 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - Nothing has been uploaded yet.
 - Next (planned): finish the tests on both iOS versions, merge pull request #16 and upload build 1 from main. Then the owner installs it from TestFlight, does the check RC-2 and tries the app before IOS-4 starts.
 
+## Update U-062
+- Timestamp: 2026-12-30T22:12:35Z
+- Branch: main
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-062
+- Before the merge of pull request #16, the complete test run failed once on iOS 26.5, in the screen test for text that is stored when the person leaves the app. The simulator's log showed the cause: the test ended the app 0.18 seconds after iOS had told it that it was leaving the screen, on a Mac that was short of memory. In six measured runs, the app needed 8 to 39 milliseconds to store the text.
+- The old test also passed with that feature removed, so it proved nothing. It was rewritten: the save after typing fails first, so only leaving the app can store the text. The new test fails without the feature.
+- GPT-6.3 Astra found a gap in the first version of the new test. An experiment confirmed it, and it was closed. Gemini 4 Neon had missed it and agreed after its own check. Both approved the final version (c60acce).
+- At c60acce, all 24 unit tests and 12 screen tests pass on both iOS 26.5 and iOS 27.0. Three extra runs of the new test passed on iOS 27.0. The extra runs on iOS 26.5 were stopped because the Mac had run out of memory. They were not needed for the release.
+- Pull request #16 was merged to main at 2026-12-30T21:46:45Z (dcb470d). The app's code did not change.
+
+## Update U-063
+- Timestamp: 2026-12-30T22:12:35Z
+- Branch: main
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-063
+- Version 1.0, build 1, was built from main (dcb470d) and uploaded at 2026-12-30T21:52Z. The archive was checked first: right name and identifier, iPhone only, no iCloud, no network code and no test-only settings. Apple has processed the build. Its status is "Testing", and it expires after 90 days.
+- The group "Internal testers" now has two testers. The coordinator added only the owner. The owner will be asked whether the second one is intended.
+- Board: task #11 moved to In review.
+- Next (planned): the owner installs the build from TestFlight, does the check RC-2 on the iPhone and says what to change. IOS-4 starts after that.
+
+## Update U-064
+- Timestamp: 2026-12-31T14:13:44Z
+- Branch: feature/iphone-my-details
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-064
+- The owner installed build 1 from TestFlight and did the check RC-2 on an iPhone. The screen stays on while reading, and the phone locks itself as usual on the list. The owner asked for no changes.
+- The second tester is intended: the owner added them.
+- IOS-3 is complete. Board: task #11 is Done and closed, and task #12 (IOS-4, My details) is In progress.
+- Design for IOS-4: My details is stored like a note, in a file of its own with its own ID, so it saves, fails and tries again in the same way. A file that cannot be read is never replaced, because new details get a new ID. The writing screen is used for both, with other sections and without "Read".
+
 ## Final persisted update
-- Final update ID: U-061
+- Final update ID: U-064
