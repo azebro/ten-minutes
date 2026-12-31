@@ -36,6 +36,9 @@ enum NoteSection: String, CaseIterable, Codable, CodingKeyRepresentable {
 }
 
 struct Note: Identifiable, Codable {
+  /// The end of everything that is read or shared.
+  static let disclaimer = "Patient's own notes. Not medical advice."
+
   let id: UUID
   let created: Date
   private(set) var changed: Date
@@ -45,6 +48,12 @@ struct Note: Identifiable, Codable {
     id = UUID()
     created = .now
     changed = created
+  }
+
+  /// A new note with the same text.
+  init(copying note: Note) {
+    self.init()
+    texts = note.texts
   }
 
   subscript(section: NoteSection) -> String {
@@ -70,6 +79,19 @@ struct Note: Identifiable, Codable {
   var date: String {
     created.formatted(
       .dateTime.day().month().year().locale(Locale(identifier: "en_GB")))
+  }
+
+  /// What is read or shared: the sections that have text, followed by those of My details.
+  func readingSections(details: Note) -> [(section: NoteSection, text: String)] {
+    NoteSection.allCases.compactMap { section in
+      let text = (NoteSection.details.contains(section) ? details : self)[section]
+      return text.isBlank ? nil : (section, text)
+    }
+  }
+
+  func shareText(details: Note) -> String {
+    let parts = readingSections(details: details).map { "\($0.section.title)\n\($0.text)" }
+    return ([date] + parts + [Self.disclaimer]).joined(separator: "\n\n")
   }
 }
 

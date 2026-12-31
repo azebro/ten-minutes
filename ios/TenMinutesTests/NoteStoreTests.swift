@@ -205,6 +205,79 @@ final class NoteStoreTests {
     #expect(NoteStore(folder: folder).notes.map(\.firstWords) == ["No text"])
   }
 
+  // MARK: Copying and deleting
+
+  @Test func aCopyIsANewNoteWithTheLatestText() throws {
+    let store = NoteStore(folder: folder)
+    let original = store.startNote()
+    for section in NoteSection.appointment {
+      store.setText("\(section) 🌙\n", for: section, of: original)
+    }
+    store.save()
+    let stored = try Data(contentsOf: file(of: original))
+    store.setText("Not saved yet", for: .concern, of: original)
+
+    let copy = try store.copy(original)
+    #expect(store.notes.map(\.id) == [copy, original])
+    #expect(store.note(copy).created > store.note(original).created)
+    #expect(store.saveState(of: copy) == .saved)
+    #expect(try Data(contentsOf: file(of: original)) == stored)
+    let reopened = NoteStore(folder: folder).note(copy)
+    #expect(
+      NoteSection.appointment.map { reopened[$0] }
+        == NoteSection.appointment.map { store.note(original)[$0] })
+    #expect(reopened[.concern] == "Not saved yet")
+  }
+
+  @Test func aCopyThatIsEmptiedAndLeftIsNotKept() throws {
+    let store = NoteStore(folder: folder)
+    let original = store.startNote()
+    store.setText("Knee pain", for: .concern, of: original)
+    store.save()
+    store.discardBlankNewNotes()
+
+    store.setText("", for: .concern, of: try store.copy(original))
+    store.discardBlankNewNotes()
+    #expect(store.notes.map(\.id) == [original])
+    #expect(NoteStore(folder: folder).notes.map(\.id) == [original])
+  }
+
+  @Test func aDeletedNoteIsGoneAndNothingElseIs() throws {
+    let store = NoteStore(folder: folder)
+    let kept = store.startNote()
+    store.setText("Asthma review", for: .concern, of: kept)
+    store.setText("Sertraline 50 mg", for: .medicines, of: store.details.id)
+    let deleted = store.startNote()
+    store.setText("Knee pain", for: .concern, of: deleted)
+    store.save()
+
+    store.setText("Knee pain on the stairs", for: .concern, of: deleted)
+    try store.delete(deleted)
+    store.save()  // The change that was waiting must not bring the note back.
+    #expect(store.notes.map(\.id) == [kept])
+    #expect(try storedFiles().count == 2)
+    let reopened = NoteStore(folder: folder)
+    #expect(reopened.notes.map(\.firstWords) == ["Asthma review"])
+    #expect(reopened.details[.medicines] == "Sertraline 50 mg")
+  }
+
+  @Test func aFailedCopyOrDeletionChangesNothing() throws {
+    let store = NoteStore(folder: folder)
+    let id = store.startNote()
+    store.setText("Knee pain", for: .concern, of: id)
+    store.save()
+    try FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: folder.path)
+    defer {
+      try? FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: folder.path)
+    }
+
+    #expect(throws: (any Error).self) { try store.copy(id) }
+    #expect(throws: (any Error).self) { try store.delete(id) }
+    #expect(store.notes.map(\.id) == [id])
+    #expect(try storedFiles().count == 1)
+    #expect(NoteStore(folder: folder).notes.map(\.firstWords) == ["Knee pain"])
+  }
+
   // MARK: My details
 
   @Test func detailsAreReadBackExactlyAndAreNotListed() {
@@ -404,6 +477,10 @@ final class NoteStoreTests {
       let values = try url.resourceValues(forKeys: [.isExcludedFromBackupKey])
       #expect(values.isExcludedFromBackup == false)
     }
+  }
+
+  private func file(of id: Note.ID) -> URL {
+    folder.appending(path: "\(id).json")
   }
 
   private func storedFiles() throws -> [URL] {

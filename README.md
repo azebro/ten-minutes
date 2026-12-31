@@ -87,9 +87,10 @@ A separate iPhone app is being built in
 [`ios/`](https://github.com/azebro/ten-minutes/tree/main/ios). You write what
 you want to say on the phone, and read it in large print during the appointment.
 You write your medicines and allergies only once, and every note ends with them.
-Notes are saved as you type. They stay on the phone and in its backups, and are
-not shared with the web app. The app needs iOS 26 and is not in the App Store.
-[AGENTS.md](AGENTS.md#iphone-app) explains how to build and test it.
+Notes are saved as you type. You can share a note as plain text, start a new one
+from it, or delete it. Unless you share them, notes stay on the phone and in its
+backups. The web app does not get them. The app needs iOS 26 and is not in the
+App Store. [AGENTS.md](AGENTS.md#iphone-app) explains how to build and test it.
 
 ## Development
 

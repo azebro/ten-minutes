@@ -68,6 +68,23 @@ final class NoteStore {
     return note.id
   }
 
+  /// Stores a new note with the same text and returns its ID.
+  func copy(_ id: Note.ID) throws -> Note.ID {
+    let copy = Note(copying: note(id))
+    try write(copy)
+    notes.insert(copy, at: 0)
+    newNoteIDs.insert(copy.id)
+    saveStates[copy.id] = .saved
+    return copy.id
+  }
+
+  func delete(_ id: Note.ID) throws {
+    try removeFile(of: id)
+    notes.removeAll { $0.id == id }
+    newNoteIDs.remove(id)
+    saveStates[id] = nil
+  }
+
   func setText(_ text: String, for section: NoteSection, of id: Note.ID) {
     // Strings can be equal and still differ in their characters, such as é and e + ´.
     if note(id)[section].unicodeScalars.elementsEqual(text.unicodeScalars) { return }

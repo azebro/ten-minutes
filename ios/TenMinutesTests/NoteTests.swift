@@ -24,4 +24,30 @@ struct NoteTests {
     #expect(note.isBlank)
     #expect(note.firstWords == "No text")
   }
+
+  @Test func theSharedTextIsInOrderAndExactlyAsWritten() {
+    var note = Note()
+    note[.outcome] = "A plan"
+    note[.concern] = "  Headaches 🌙\n"
+    note[.happening] = " \n"
+    var details = Note()
+    details[.allergies] = "Penicillin\n(rash)"
+    #expect(
+      note.shareText(details: details) == """
+        \(note.date)
+
+        My main concern today
+          Headaches 🌙
+
+
+        What I'd like to leave with
+        A plan
+
+        My allergies
+        Penicillin
+        (rash)
+
+        Patient's own notes. Not medical advice.
+        """)
+  }
 }
