@@ -814,5 +814,32 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - The build number is now 2 (39fd837), for the final V1 build.
 - Next (planned): open the pull request for IOS-5 and merge it when all checks on GitHub are green. Then IOS-6: check every criterion of the spec, check that build 2 keeps the notes of build 1, upload build 2 to TestFlight, and ask the owner for the last check on an iPhone.
 
+## Update U-072
+- Timestamp: 2026-12-31T21:29:32Z
+- Branch: main
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-072
+- Pull request #18 (IOS-5, share, copy and delete) was merged when all checks on GitHub were green and both reviewers had approved, as the owner allows. main is at 97ffc72. Merging gave the commits new IDs: 1701a2f is now dfc51b0, 65055a8 is 3575be1, and 39fd837 is c36957d.
+- Board: task #13 is Done and closed, and task #14 (IOS-6, final V1 build) is In progress.
+
+## Update U-073
+- Timestamp: 2026-12-31T21:36:26Z
+- Branch: docs/iphone-v1
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-073
+- Upgrade check on iOS 26.5 and iOS 27.0, before the upload: build 1, built from dcb470d without the test setting, wrote three notes: a full one with emoji, line breaks and composed characters, a short one, and an emptied one. Build 2 was then installed over it. It found all three with every character the same, the stored files did not change, and My details got a file of its own.
+- The first two attempts failed because of the check itself: it tapped a title behind the bar at the bottom, and it put the cursor in front of a letter. The recordings showed both. The app was not at fault. The check ran on the Mac only and is not in the repository.
+- The criteria of the spec were compared with the tests, the code and the archive. The web app, the workflows and the published documentation have not changed since the iPhone work began.
+- Not covered by a test: that VoiceOver speaks "Not saved" and a failed deletion. The code asks iOS to do it, and both reviewers read it, but nobody has heard it.
+
+## Update U-074
+- Timestamp: 2026-12-31T21:36:26Z
+- Branch: docs/iphone-v1
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-074
+- Build 2 was archived from main (97ffc72) and checked: name, identifier, version 1.0, build 2, iPhone only, no iCloud, no network code, no test setting. The upload succeeded at 2026-12-31T21:35:19Z.
+- Its status in App Store Connect was not checked, because the sign-in there has expired. The owner will see the build in the TestFlight app when Apple has processed it.
+- Next (planned): the owner's last check on an iPhone, RC-1 to RC-4. After that, bring the documentation up to date and settle issue #3.
+
 ## Final persisted update
-- Final update ID: U-071
+- Final update ID: U-074
