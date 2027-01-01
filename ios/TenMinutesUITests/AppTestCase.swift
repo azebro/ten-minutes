@@ -55,7 +55,7 @@ class AppTestCase: XCTestCase {
         "year": day.year!, "month": day.month!, "day": day.day!, "hour": 10, "minute": 30,
       ]
     }
-    let file: [String: Any] = ["version": day == nil ? 1 : 2, kind: note]
+    let file: [String: Any] = ["version": 2, kind: note]
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     try JSONSerialization.data(withJSONObject: file)
       .write(to: folder.appending(path: "\(id).json"))

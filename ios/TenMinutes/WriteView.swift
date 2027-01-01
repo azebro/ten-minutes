@@ -4,8 +4,8 @@ import SwiftUI
 struct WriteView: View {
   let store: NoteStore
   let id: Note.ID
-  /// Where to put the cursor when the screen appears.
-  @Binding var sectionToWrite: NoteSection?
+  /// Where the cursor is when the screen opens.
+  @State var start: NoteSection?
   @FocusState private var editedSection: NoteSection?
   @AccessibilityFocusState private var spokenSection: NoteSection?
   @State private var isCalendarOpen = false
@@ -56,10 +56,10 @@ struct WriteView: View {
       status.announceIfNotSaved()
     }
     .onAppear {
-      guard let sectionToWrite else { return }
-      editedSection = sectionToWrite
-      spokenSection = sectionToWrite
-      self.sectionToWrite = nil
+      guard let start else { return }
+      editedSection = start
+      spokenSection = start
+      self.start = nil  // Not again when the person comes back from reading.
     }
     .onChange(of: isCalendarOpen) {
       if isCalendarOpen { editedSection = nil }  // The keyboard would hide the calendar.
