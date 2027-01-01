@@ -9,7 +9,8 @@
   appointment, and the list shows which appointment is next. Health conditions,
   medicines and allergies are written once and shown at the end of every note. A
   note can be shared as plain text, copied and deleted. The app does not
-  exchange notes with the web app.
+  exchange notes with the web app. Its version 1.0 can't read notes that 2.0 has
+  changed.
 - Notes can be saved and exported when the app runs behind an HTTPS proxy. The
   README explains what the proxy has to pass on.
 - Symbols, units and fractions such as °, µ, ½ and £ can be printed. Notes that
