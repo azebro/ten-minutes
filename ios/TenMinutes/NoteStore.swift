@@ -6,9 +6,9 @@ import Foundation
 final class NoteStore {
   enum SaveState { case waiting, saved, failed }
 
-  /// Holds a note or My details.
+  /// Holds a note or My details. Version 1 comes from 1.0, which refuses later versions.
   private struct File: Codable {
-    static let currentVersion = 1
+    static let currentVersion = 2
     var version = currentVersion
     var note: Note?
     var details: Note?
@@ -157,7 +157,7 @@ final class NoteStore {
     let content = try JSONDecoder().decode(File.self, from: Data(contentsOf: file))
     // An older build must not read a newer file and then drop what it does not know. With
     // the wrong name, saving the note could replace another one.
-    guard content.version == File.currentVersion,
+    guard (1...File.currentVersion).contains(content.version),
       (content.note == nil) != (content.details == nil),
       let note = content.note ?? content.details,
       file.lastPathComponent == fileName(of: note.id)

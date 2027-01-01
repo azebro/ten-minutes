@@ -38,6 +38,8 @@ struct NoteTests {
     note[.happening] = " \n"
     var details = Note()
     details[.allergies] = "Penicillin\n(rash)"
+    details[.medicines] = "Ramipril 5 mg"
+    details[.conditions] = "Asthma"
     #expect(
       note.shareText(details: details) == """
         \(note.date)
@@ -48,6 +50,12 @@ struct NoteTests {
 
         What I'd like to leave with
         A plan
+
+        My health conditions
+        Asthma
+
+        My current medicines
+        Ramipril 5 mg
 
         My allergies
         Penicillin
