@@ -4,7 +4,10 @@ import SwiftUI
 struct WriteView: View {
   let store: NoteStore
   let id: Note.ID
+  /// Where to put the cursor when the screen appears.
+  @Binding var sectionToWrite: NoteSection?
   @FocusState private var editedSection: NoteSection?
+  @AccessibilityFocusState private var spokenSection: NoteSection?
   @State private var isCalendarOpen = false
   @Environment(\.dynamicTypeSize) private var textSize
   @Environment(\.verticalSizeClass) private var verticalSizeClass
@@ -51,6 +54,12 @@ struct WriteView: View {
     }
     .onChange(of: status.state, initial: true) {
       status.announceIfNotSaved()
+    }
+    .onAppear {
+      guard let sectionToWrite else { return }
+      editedSection = sectionToWrite
+      spokenSection = sectionToWrite
+      self.sectionToWrite = nil
     }
     .onChange(of: isCalendarOpen) {
       if isCalendarOpen { editedSection = nil }  // The keyboard would hide the calendar.
@@ -134,6 +143,7 @@ struct WriteView: View {
           autocorrects: !isDetails
         )
         .focused($editedSection, equals: section)
+        .accessibilityFocused($spokenSection, equals: section)
       }
     }
     .onTapGesture { editedSection = section }

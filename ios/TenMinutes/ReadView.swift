@@ -4,6 +4,7 @@ import SwiftUI
 struct ReadView: View {
   let store: NoteStore
   let id: Note.ID
+  let writeWhatWasAgreed: () -> Void
 
   var body: some View {
     let note = store.note(id)
@@ -29,6 +30,14 @@ struct ReadView: View {
         Text(Note.disclaimer)
           .font(.footnote)
           .foregroundStyle(.muted)
+        Button(action: writeWhatWasAgreed) {
+          Text("Write what was agreed")
+            .fontWeight(.semibold)
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.bordered)
+        .buttonBorderShape(.capsule)
+        .controlSize(.large)
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       .padding()

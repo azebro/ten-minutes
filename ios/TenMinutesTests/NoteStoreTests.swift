@@ -224,9 +224,10 @@ final class NoteStoreTests {
     #expect(try Data(contentsOf: file(of: original)) == stored)
     let reopened = NoteStore(folder: folder).note(copy)
     #expect(
-      NoteSection.appointment.map { reopened[$0] }
-        == NoteSection.appointment.map { store.note(original)[$0] })
-    #expect(reopened[.concern] == "Not saved yet")
+      NoteSection.appointment.map { reopened[$0] } == [
+        "Not saved yet", "happening 🌙\n", "tried 🌙\n", "questions 🌙\n", "outcome 🌙\n",
+        "",  // What was agreed belongs to the other appointment.
+      ])
   }
 
   @Test func aCopyThatIsEmptiedAndLeftIsNotKept() throws {
@@ -530,7 +531,7 @@ final class NoteStoreTests {
     #expect(note.changed == Date(timeIntervalSinceReferenceDate: 820_000_100.25))
     #expect(
       NoteSection.appointment.map { note[$0] }
-        == ["Knee pain", "Since May", "Rest", "Any tests?", "A plan"])
+        == ["Knee pain", "Since May", "Rest", "Any tests?", "A plan", ""])
   }
 
   @Test func detailsStoredByTheSecondBuildCanStillBeRead() throws {

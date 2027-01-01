@@ -24,7 +24,7 @@ final class ReadingTests: AppTestCase {
         "What I'd like to leave with", "A plan for the nights",
         "Patient's own notes. Not medical advice.",
       ])
-    XCTAssertEqual(app.buttons.count, 2)  // Back and Share
+    XCTAssertEqual(app.buttons.count, 3)  // Back, Share and "Write what was agreed"
     XCTAssert(app.buttons["Share"].isHittable)
     XCTAssertEqual(app.textViews.count, 0)
     XCTAssertEqual(app.keyboards.count, 0)
@@ -35,6 +35,43 @@ final class ReadingTests: AppTestCase {
 
     app.navigationBars.buttons.firstMatch.tap()
     XCTAssert(app.textViews["My main concern today"].appears())
+  }
+
+  @MainActor
+  func testWhatWasAgreedIsWrittenRightAfterReading() throws {
+    try store([
+      "concern": "Headaches", "happening": String(repeating: "Every night.\n", count: 30),
+      "agreed": "Blood test on Monday",
+    ])
+    let app = launch()
+    app.buttons.element(containing: "Headaches").tap()
+    app.buttons["Read"].tap()
+    let button = app.buttons["Write what was agreed"]
+    XCTAssert(button.appears())
+    XCTAssertGreaterThan(
+      button.frame.minY, app.staticTexts["Patient's own notes. Not medical advice."].frame.maxY)
+    button.tap()
+    app.typeText(", back in 2 weeks")
+    let agreed = app.textViews["What was agreed"]
+    XCTAssertEqual(agreed.value as? String, "Blood test on Monday, back in 2 weeks")
+    waitUntilStill()
+    XCTAssert(agreed.showsText)
+    XCTAssertGreaterThanOrEqual(agreed.frame.minY, app.navigationBars.firstMatch.frame.maxY)
+    XCTAssertLessThanOrEqual(agreed.frame.maxY, app.keyboards.firstMatch.frame.minY)
+
+    app.buttons["Read"].tap()
+    XCTAssert(app.staticTexts["Blood test on Monday, back in 2 weeks"].appears())
+    app.navigationBars.buttons.firstMatch.tap()
+    XCTAssert(agreed.appears())
+    waitUntilStill()
+    XCTAssertEqual(app.keyboards.count, 0)
+    app.navigationBars.buttons.firstMatch.tap()
+    XCTAssert(app.buttons["New appointment"].appears())
+    app.terminate()
+    app.launch()
+    app.buttons.element(containing: "Headaches").tap()
+    XCTAssert(agreed.appears())
+    XCTAssertEqual(agreed.value as? String, "Blood test on Monday, back in 2 weeks")
   }
 
   @MainActor

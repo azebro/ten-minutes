@@ -7,6 +7,7 @@ final class WritingTests: AppTestCase {
     ("What I've already tried", "Medicines, rest, heat or ice. Did anything help?"),
     ("Questions I want to ask", "The one that matters most first"),
     ("What I'd like to leave with", "A test, a plan, or just an answer"),
+    ("What was agreed", "What the doctor said, and what happens next"),
   ]
 
   @MainActor

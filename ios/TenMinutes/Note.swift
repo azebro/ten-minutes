@@ -2,11 +2,11 @@ import Foundation
 
 /// What the person writes, in the order it is read.
 enum NoteSection: String, CaseIterable, Codable, CodingKeyRepresentable {
-  case concern, happening, tried, questions, outcome
+  case concern, happening, tried, questions, outcome, agreed
   case conditions, medicines, allergies
 
   /// The sections of a note.
-  static let appointment: [Self] = [.concern, .happening, .tried, .questions, .outcome]
+  static let appointment: [Self] = [.concern, .happening, .tried, .questions, .outcome, .agreed]
   /// The sections of My details, which are kept once and read with every note.
   static let details: [Self] = [.conditions, .medicines, .allergies]
 
@@ -17,6 +17,7 @@ enum NoteSection: String, CaseIterable, Codable, CodingKeyRepresentable {
     case .tried: "What I've already tried"
     case .questions: "Questions I want to ask"
     case .outcome: "What I'd like to leave with"
+    case .agreed: "What was agreed"
     case .conditions: "My health conditions"
     case .medicines: "My current medicines"
     case .allergies: "My allergies"
@@ -30,6 +31,7 @@ enum NoteSection: String, CaseIterable, Codable, CodingKeyRepresentable {
     case .tried: "Medicines, rest, heat or ice. Did anything help?"
     case .questions: "The one that matters most first"
     case .outcome: "A test, a plan, or just an answer"
+    case .agreed: "What the doctor said, and what happens next"
     case .conditions: "Such as asthma or high blood pressure"
     case .medicines: "Name, dose and how often"
     case .allergies: "What you react to, and what happens"
@@ -58,10 +60,11 @@ struct Note: Identifiable, Codable {
     changed = created
   }
 
-  /// A new note with the same text, for another appointment.
+  /// A new note with the same preparation, for another appointment.
   init(copying note: Note) {
     self.init()
     texts = note.texts
+    texts[.agreed] = nil
   }
 
   subscript(section: NoteSection) -> String {
