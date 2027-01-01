@@ -109,7 +109,9 @@ final class NoteStore {
 
   /// Stores the date at once, so that it does not wait while the person keeps typing.
   func setAppointment(_ appointment: Appointment?, of id: Note.ID) {
-    guard let index = notes.firstIndex(where: { $0.id == id }) else { return }
+    guard let index = notes.firstIndex(where: { $0.id == id }),
+      notes[index].appointment != appointment
+    else { return }
     notes[index].appointment = appointment
     saveStates[id] = .waiting
     save()
@@ -167,7 +169,7 @@ final class NoteStore {
     // the wrong name, saving the note could replace another one.
     guard (1...File.currentVersion).contains(content.version),
       (content.note == nil) != (content.details == nil),
-      let note = content.note ?? content.details,
+      let note = content.note ?? content.details, note.appointment?.exists != false,
       file.lastPathComponent == fileName(of: note.id)
     else { throw CocoaError(.fileReadCorruptFile) }
     return content

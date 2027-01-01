@@ -67,9 +67,10 @@ struct NoteTests {
   }
 
   @Test func aNoteShowsItsAppointmentOrTheDayItWasStarted() throws {
+    let noon = DateComponents(calendar: .current, year: 2026, month: 12, day: 26, hour: 12).date!
     let stored = """
-      {"id":"\(UUID())","created":\(try date("2026-12-26T12:00:00Z").timeIntervalSinceReferenceDate),
-      "changed":0,"texts":{"concern":"Knee pain"}}
+      {"id":"\(UUID())","created":\(noon.timeIntervalSinceReferenceDate),"changed":0,
+      "texts":{"concern":"Knee pain"}}
       """
     var note = try JSONDecoder().decode(Note.self, from: Data(stored.utf8))
     #expect(note.date == "Started 26 Dec 2026")
@@ -86,8 +87,7 @@ struct NoteTests {
     ("2027-01-31T23:15:00Z", Appointment(year: 2027, month: 2, day: 1, hour: 0, minute: 0)),
   ])
   func anAppointmentStartsAtTheNextFullHour(now: String, expected: Appointment) throws {
-    let now = try date(now)
-    #expect(Appointment.next(after: now, in: .withoutClockChanges(now: now, in: .gmt)) == expected)
+    #expect(Appointment.next(after: try date(now), in: .gmt) == expected)
   }
 
   @Test(arguments: ["Europe/London", "Europe/Rome", "America/New_York", "Asia/Tokyo"])

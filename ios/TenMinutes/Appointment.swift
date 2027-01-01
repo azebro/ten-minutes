@@ -15,16 +15,25 @@ extension Appointment {
   }
 
   /// The next full hour, for the person to start from.
-  static func next(after now: Date, in calendar: Calendar) -> Self {
+  static func next(after now: Date = .now, in zone: TimeZone) -> Self {
+    let calendar = Calendar.withoutClockChanges(now: now, in: zone)
     let fullHour = DateComponents(minute: 0)
     return Self(
       calendar.nextDate(after: now, matching: fullHour, matchingPolicy: .nextTime)!, in: calendar)
   }
 
+  /// Whether there is such a day and time. A damaged file could hold any numbers.
+  var exists: Bool {
+    let calendar = Calendar.withoutClockChanges(in: .gmt)
+    return calendar.date(from: parts).map { Self($0, in: calendar) } == self
+  }
+
   func date(in calendar: Calendar) -> Date {
-    calendar.date(
-      from: DateComponents(year: year, month: month, day: day, hour: hour, minute: minute))
-      ?? .distantPast
+    calendar.date(from: parts)!
+  }
+
+  private var parts: DateComponents {
+    DateComponents(year: year, month: month, day: day, hour: hour, minute: minute)
   }
 
   /// As in "7 Jan 2027, 10:30".

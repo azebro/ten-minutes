@@ -308,6 +308,9 @@ final class NoteStoreTests {
 
     let store = NoteStore(folder: folder)
     store.setAppointment(appointment, of: id)
+    let changed = store.note(id).changed
+    store.setAppointment(appointment, of: id)
+    #expect(store.note(id).changed == changed)
     store.setText("Knee pain on the stairs", for: .concern, of: id)  // Still being typed.
     #expect(NoteStore(folder: folder).note(id).appointment == appointment)
     let stored = try JSONSerialization.jsonObject(with: Data(contentsOf: file(of: id)))
@@ -573,6 +576,26 @@ final class NoteStoreTests {
     #expect(store.hasUnreadableNotes)
     #expect(store.notes.isEmpty)
     #expect(store.details.id.uuidString != id)
+  }
+
+  @Test(arguments: [
+    Appointment(year: 2027, month: 2, day: 31, hour: 10, minute: 30),
+    Appointment(year: 2027, month: 1, day: 7, hour: 24, minute: 0),
+    Appointment(year: 2027, month: 1, day: 7, hour: 10, minute: .max),
+    Appointment(year: .min, month: 1, day: 7, hour: 10, minute: 30),
+  ])
+  func aNoteWithADateThatDoesNotExistIsReportedAndNeverChanged(date: Appointment) throws {
+    let store = NoteStore(folder: folder)
+    let id = store.startNote()
+    store.setText("Knee pain", for: .concern, of: id)
+    store.setAppointment(date, of: id)
+    let damaged = try Data(contentsOf: file(of: id))
+
+    let reopened = NoteStore(folder: folder)
+    #expect(reopened.hasUnreadableNotes)
+    #expect(reopened.notes.isEmpty)
+    reopened.save()
+    #expect(try Data(contentsOf: file(of: id)) == damaged)
   }
 
   @Test func aFolderThatCannotBeReadIsReported() throws {
