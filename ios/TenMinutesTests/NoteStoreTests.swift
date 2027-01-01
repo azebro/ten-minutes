@@ -359,6 +359,54 @@ final class NoteStoreTests {
     #expect(reopened.note(id).appointment == appointment)
   }
 
+  // MARK: Ticks
+
+  @Test func aTickIsStoredAtOnce() throws {
+    let id = UUID()
+    let fromVersion1 = """
+      {"version":1,"note":{"id":"\(id)","created":0,"changed":0,"texts":{"questions":"Tests?"}}}
+      """
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    try Data(fromVersion1.utf8).write(to: file(of: id))
+
+    let store = NoteStore(folder: folder)
+    for isTicked in [true, false] {
+      store.setTicked(isTicked, "Tests?", of: id)
+      #expect(store.saveState(of: id) == .saved)
+      store.setText("Knee pain, \(isTicked)", for: .concern, of: id)  // Still being typed.
+      #expect(NoteStore(folder: folder).note(id).isTicked("Tests?") == isTicked)
+      // Version 1.0 would drop the tick, so it must refuse the file.
+      #expect(try String(contentsOf: file(of: id), encoding: .utf8).contains("\"version\":2"))
+    }
+  }
+
+  @Test func aTickThatCannotBeStoredIsKeptUntilItCan() throws {
+    try Data().write(to: folder)
+    let store = NoteStore(folder: folder)
+    let id = store.startNote()
+    store.setText("Tests?", for: .questions, of: id)
+    store.setTicked(true, "Tests?", of: id)
+    #expect(store.saveState(of: id) == .failed)
+    #expect(store.note(id).isTicked("Tests?"))
+
+    try FileManager.default.removeItem(at: folder)
+    store.save()
+    #expect(store.saveState(of: id) == .saved)
+    #expect(NoteStore(folder: folder).note(id).isTicked("Tests?"))
+  }
+
+  @Test func aCopyStartsWithoutTicks() throws {
+    let store = NoteStore(folder: folder)
+    let id = store.startNote()
+    store.setText("Tests?", for: .questions, of: id)
+    store.setTicked(true, "Tests?", of: id)
+    let copy = try store.copy(id)
+    let reopened = NoteStore(folder: folder)
+    #expect(reopened.note(copy).questions == ["Tests?"])
+    #expect(!reopened.note(copy).isTicked("Tests?"))
+    #expect(reopened.note(id).isTicked("Tests?"))
+  }
+
   // MARK: My details
 
   @Test func detailsAreReadBackExactlyAndAreNotListed() {

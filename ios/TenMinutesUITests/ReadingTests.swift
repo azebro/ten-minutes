@@ -7,7 +7,7 @@ final class ReadingTests: AppTestCase {
       "outcome": "A plan for the nights",
       "concern": "Headaches that wake me at night",
       "happening": " \n",
-      "questions": "Could it be the new tablets?\nDo I need any tests? 🌙",
+      "questions": "Could it be the new tablets?\n\n  Do I need any tests? 🌙",
     ])
     let app = launch()
     app.buttons.element(containing: "Headaches").tap()
@@ -16,10 +16,11 @@ final class ReadingTests: AppTestCase {
     let title = app.navigationBars.staticTexts["Started 26 Dec 2026"]
     XCTAssert(title.appears())
     XCTAssertEqual(
-      app.scrollViews.firstMatch.staticTexts.allElementsBoundByIndex.map(\.label),
+      app.scrollViews.firstMatch.staticTexts.allElementsBoundByIndex
+        .sorted { $0.frame.minY < $1.frame.minY }.map(\.label),
       [
         "My main concern today", "Headaches that wake me at night",
-        "Questions I want to ask", "Could it be the new tablets?\nDo I need any tests? 🌙",
+        "Questions I want to ask", "Could it be the new tablets?", "  Do I need any tests? 🌙",
         "What I'd like to leave with", "A plan for the nights",
         "Patient's own notes. Not medical advice.",
       ])

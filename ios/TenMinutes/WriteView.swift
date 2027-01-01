@@ -41,22 +41,16 @@ struct WriteView: View {
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
       if isCramped {
-        ToolbarItem(placement: .subtitle) {
-          Text(saveStatus)
-            .foregroundStyle(saveStatusColor)
-        }
-        ToolbarItemGroup {
-          if saveState == .failed {
-            Button("Try again", systemImage: "arrow.clockwise", action: tryAgain)
-          }
-          if !isDetails {
+        status.toolbarItems
+        if !isDetails {
+          ToolbarItem {
             NavigationLink("Read", value: Screen.read(id))
           }
         }
       }
     }
-    .onChange(of: saveState, initial: true) {
-      announceIfNotSaved()
+    .onChange(of: status.state, initial: true) {
+      status.announceIfNotSaved()
     }
     .onChange(of: isCalendarOpen) {
       if isCalendarOpen { editedSection = nil }  // The keyboard would hide the calendar.
@@ -67,20 +61,8 @@ struct WriteView: View {
     id == store.details.id
   }
 
-  private var saveState: NoteStore.SaveState {
-    store.saveState(of: id)
-  }
-
-  private var saveStatus: String {
-    switch saveState {
-    case .waiting: ""
-    case .saved: "Saved"
-    case .failed: "Not saved"
-    }
-  }
-
-  private var saveStatusColor: Color {
-    saveState == .failed ? .danger : .success
+  private var status: SaveStatus {
+    SaveStatus(store: store, id: id)
   }
 
   /// Whether the bar would hide the text that is being written. Its parts are in the
@@ -96,14 +78,15 @@ struct WriteView: View {
       ? AnyLayout(VStackLayout(alignment: isDetails ? .center : .leading))
       : AnyLayout(HStackLayout())
     return layout {
-      if saveState != .waiting {
+      if status.state != .waiting {
         Label(
-          saveStatus, systemImage: saveState == .saved ? "checkmark" : "exclamationmark.triangle"
+          status.text,
+          systemImage: status.state == .saved ? "checkmark" : "exclamationmark.triangle"
         )
-        .foregroundStyle(saveStatusColor)
+        .foregroundStyle(status.color)
       }
-      if saveState == .failed {
-        Button(action: tryAgain) {
+      if status.state == .failed {
+        Button(action: status.tryAgain) {
           Text("Try again")
             .fontWeight(.semibold)
             .frame(minHeight: 44)
@@ -154,15 +137,6 @@ struct WriteView: View {
       }
     }
     .onTapGesture { editedSection = section }
-  }
-
-  private func tryAgain() {
-    store.save()
-    announceIfNotSaved()
-  }
-
-  private func announceIfNotSaved() {
-    if saveState == .failed { AccessibilityNotification.postFailure("Not saved") }
   }
 }
 
