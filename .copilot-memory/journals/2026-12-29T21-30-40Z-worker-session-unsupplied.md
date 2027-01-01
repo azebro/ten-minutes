@@ -859,5 +859,35 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - The spec is marked as implemented and the plan as completed. README and CHANGELOG no longer say that the app is being built.
 - Next (planned): merge these documents, close #14 and #3, and delete the temporary files on the Mac. After that, only #19 is open.
 
+## Update U-077
+- Timestamp: 2027-01-01T15:40:03Z
+- Branch: main
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-077
+- Pull request #20 was merged (main is at 9c9823d), issues #14 and #3 were closed, and the temporary files were deleted. The owner confirmed that version 1 is complete.
+- At the owner's request, the code of build 1.0 (2), commit 97ffc72, has the Git tag ios-v1.0. The web app keeps its own version number.
+
+## Update U-078
+- Timestamp: 2027-01-01T15:40:03Z
+- Branch: docs/iphone-v2-spec
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-078
+- The owner chose the scope of version 2 and its order: 2.0 with the appointment date, ticking off questions, health conditions and "What was agreed" (#22), then 2.1 with photos (#23), then 2.2 with a symptom diary (#24). More languages, Italian first, are in the backlog (#21).
+- Decisions of the owner for 2.0: a button at the end of the reading screen opens "What was agreed", and past notes always show the current medicines, allergies and conditions. The smaller decisions, shown together with a sketch, were accepted without changes.
+- Checked: version 1.0 refuses a file that contains a section it does not know, and leaves it unchanged.
+- Claude Opus 5.6 (max) is writing the capability map and the spec of 2.0. Next (planned): reviews by GPT-6.3 Astra and Gemini 4 Neon, then the owner's approval. Nothing is built before that.
+
+## Update U-079
+- Timestamp: 2027-01-01T16:38:14Z
+- Branch: docs/iphone-v2-spec
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-079
+- Drafted by Claude Opus 5.6 (max): `spec/capability-map.md` and `spec/SPEC-iphone-appointment.md` for version 2.0, with a sketch. Status of the spec: proposed.
+- Found while drafting: version 1.0 would read a note that only gained a date, and drop the date at the next edit. So 2.0 must use a new format version, which 1.0 refuses (AC-13.3).
+- First reviews by GPT-6.3 Astra (xhigh) and Gemini 4 Neon (high): both asked for changes. The main points, all adopted: a tick that can't be stored is reported on the reading screen, ticks follow clear rules when the text changes, one rule for every place that shows a date, distance in whole days, and no promise about going back to 1.0.
+- Not adopted: dropping the rule that updating alone changes no file. It protects the notes during the update.
+- After the revision, both approved with three small wording fixes, which are in.
+- Next (planned): the owner approves the spec or asks for changes. Nothing is planned or built before that.
+
 ## Final persisted update
-- Final update ID: U-076
+- Final update ID: U-079
