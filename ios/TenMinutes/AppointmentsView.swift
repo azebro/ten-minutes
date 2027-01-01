@@ -46,7 +46,10 @@ struct AppointmentsView: View {
           WriteView(store: store, id: id, start: section).id(screen)
         case .read(let id):
           ReadView(store: store, id: id) {
-            path = [.write(id, at: .agreed, visit: UUID())]
+            // If the screen slid in, iOS 27 would leave the section behind the keyboard.
+            withTransaction(\.disablesAnimations, true) {
+              path = [.write(id, at: .agreed, visit: UUID())]
+            }
           }
         case .details: WriteView(store: store, id: store.details.id)
         }
