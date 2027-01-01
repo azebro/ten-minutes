@@ -36,6 +36,7 @@ final class AccessibilityTests: AppTestCase {
         [
           "concern": "Knee pain on the stairs", "tried": "Rest and ice",
           "questions": "Do I need a scan?\nWhat can I do at home?",
+          "agreed": "Back in two weeks",
         ], on: day(0))
       let app = launch(
         "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategory\(textSize)")
@@ -98,6 +99,9 @@ final class AccessibilityTests: AppTestCase {
       XCTAssert(app.staticTexts["Not saved"].appears())
       try audit(app, "reading-not-saved-\(variant)")
       try setFolderPermissions(0o700)
+      let agreed = app.buttons["Write what was agreed"]
+      for _ in 1...10 where !agreed.isHittable { app.swipeUp() }
+      try audit(app, "reading-end-\(variant)")
       app.navigationBars.buttons.firstMatch.tap()
 
       try auditNotSaved(

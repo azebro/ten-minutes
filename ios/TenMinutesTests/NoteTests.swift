@@ -34,6 +34,7 @@ struct NoteTests {
 
   @Test func theSharedTextIsInOrderAndExactlyAsWritten() {
     var note = Note()
+    note[.agreed] = "Blood test on Monday"
     note[.outcome] = "A plan"
     note[.concern] = "  Headaches 🌙\n"
     note[.happening] = " \n"
@@ -56,6 +57,9 @@ struct NoteTests {
 
         What I'd like to leave with
         A plan
+
+        What was agreed
+        Blood test on Monday
 
         My health conditions
         Asthma

@@ -9,6 +9,8 @@ enum Screen: Hashable {
 struct AppointmentsView: View {
   let store: NoteStore
   @State private var path: [Screen] = []
+  /// Where the writing screen puts the cursor when it appears next.
+  @State private var sectionToWrite: NoteSection?
   @State private var noteToDelete: Note?
   @State private var couldNotCopy = false
   @Environment(\.dynamicTypeSize) private var textSize
@@ -40,9 +42,15 @@ struct AppointmentsView: View {
       ) {}
       .navigationDestination(for: Screen.self) { screen in
         switch screen {
-        case .write(let id): WriteView(store: store, id: id)
-        case .read(let id): ReadView(store: store, id: id)
-        case .details: WriteView(store: store, id: store.details.id)
+        case .write(let id):
+          WriteView(store: store, id: id, sectionToWrite: $sectionToWrite)
+        case .read(let id):
+          ReadView(store: store, id: id) {
+            sectionToWrite = .agreed
+            path = [.write(id)]
+          }
+        case .details:
+          WriteView(store: store, id: store.details.id, sectionToWrite: $sectionToWrite)
         }
       }
     }

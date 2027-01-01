@@ -14,7 +14,7 @@ struct ReadViewTests {
     window.makeKeyAndVisible()
     #expect(!UIApplication.shared.isIdleTimerDisabled)
 
-    let screen = UIHostingController(rootView: ReadView(store: store, id: store.startNote()))
+    let screen = UIHostingController(rootView: ReadView(store: store, id: store.startNote()) {})
     navigation.pushViewController(screen, animated: false)
     #expect(try await withinASecond { UIApplication.shared.isIdleTimerDisabled })
     navigation.popViewController(animated: false)
