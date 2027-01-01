@@ -889,5 +889,17 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - After the revision, both approved with three small wording fixes, which are in.
 - Next (planned): the owner approves the spec or asks for changes. Nothing is planned or built before that.
 
+## Update U-080
+- Timestamp: 2027-01-01T17:08:54Z
+- Branch: docs/iphone-v2-spec
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-080
+- The owner approved the spec of 2.0 and asked for the plan.
+- Tried before planning, in a throwaway copy on iOS 26.5 and iOS 27.0: iOS's small date button is only 34 points high and can show "05/01/2027". So the app gets its own row, and iOS's calendar opens below it. Two things in that calendar stay outside the rules of V1: its month arrows (43 by 38 points) and its text, which grows only partly with the text size.
+- Plan for 2.0 in `tasks/plan.md`: IOS-7 (#27), IOS-8 (#26), IOS-9 (#29), IOS-10 (#30), IOS-11 (#28) and IOS-12 (#25). All are parts of #22 and in the backlog.
+- Reviews by GPT-6.3 Astra (xhigh) and Gemini 4 Neon (high): both asked for changes first and approve the current version. Main points: the appointment is stored as year, month, day, hour and minute, dates and ticks are saved at once, the list follows the day by itself, and a new 1.0 build, if one is needed, comes from the tag ios-v1.0.
+- New rule for ticks: a tick belongs to the words of a question. It replaces "each has its own tick" in AC-10.5, which could not be kept in every case.
+- Next (planned): the owner approves the plan with its two changes to the spec. Nothing is built before that.
+
 ## Final persisted update
-- Final update ID: U-079
+- Final update ID: U-080
