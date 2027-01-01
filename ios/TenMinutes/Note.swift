@@ -3,12 +3,12 @@ import Foundation
 /// What the person writes, in the order it is read.
 enum NoteSection: String, CaseIterable, Codable, CodingKeyRepresentable {
   case concern, happening, tried, questions, outcome
-  case medicines, allergies
+  case conditions, medicines, allergies
 
   /// The sections of a note.
   static let appointment: [Self] = [.concern, .happening, .tried, .questions, .outcome]
   /// The sections of My details, which are kept once and read with every note.
-  static let details: [Self] = [.medicines, .allergies]
+  static let details: [Self] = [.conditions, .medicines, .allergies]
 
   var title: String {
     switch self {
@@ -17,6 +17,7 @@ enum NoteSection: String, CaseIterable, Codable, CodingKeyRepresentable {
     case .tried: "What I've already tried"
     case .questions: "Questions I want to ask"
     case .outcome: "What I'd like to leave with"
+    case .conditions: "My health conditions"
     case .medicines: "My current medicines"
     case .allergies: "My allergies"
     }
@@ -29,6 +30,7 @@ enum NoteSection: String, CaseIterable, Codable, CodingKeyRepresentable {
     case .tried: "Medicines, rest, heat or ice. Did anything help?"
     case .questions: "The one that matters most first"
     case .outcome: "A test, a plan, or just an answer"
+    case .conditions: "Such as asthma or high blood pressure"
     case .medicines: "Name, dose and how often"
     case .allergies: "What you react to, and what happens"
     }

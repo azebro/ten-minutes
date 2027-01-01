@@ -55,14 +55,14 @@ final class AccessibilityTests: AppTestCase {
       openDetails.tap()
       XCTAssert(app.textViews["My allergies"].appears())
       try audit(app, "details-empty-\(variant)")
-      app.staticTexts["My current medicines"].tap()
-      app.typeText("Sertraline 50 mg")
+      app.staticTexts["My health conditions"].tap()
+      app.typeText("High blood pressure since 2019")
       XCTAssert(app.staticTexts["Saved"].appears())
       reopenWithoutKeyboard(app, with: openDetails)
       try audit(app, "details-\(variant)", bar: ["Saved"])
       try auditNotSaved(
-        app, "details-not-saved", variant, typingIn: "My allergies", with: openDetails,
-        bar: ["Not saved", "Try again"])
+        app, "details-not-saved", variant, typingIn: "My health conditions",
+        with: openDetails, bar: ["Not saved", "Try again"])
       app.navigationBars.buttons["Appointments"].tap()
 
       row.tap()

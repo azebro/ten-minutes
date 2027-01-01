@@ -354,7 +354,7 @@ final class NoteStoreTests {
     store.save()
     let file = try #require(try storedFiles().first)
     let newer = try String(contentsOf: file, encoding: .utf8)
-      .replacing("\"version\":1", with: "\"version\":2")
+      .replacing("\"version\":2", with: "\"version\":3")
     try Data(newer.utf8).write(to: file)
 
     let reopened = NoteStore(folder: folder)
@@ -422,7 +422,44 @@ final class NoteStoreTests {
     #expect(details.id == UUID(uuidString: "7C1D2E3F-4A5B-4C6D-8E7F-9A0B1C2D3E4F"))
     #expect(details.created == Date(timeIntervalSinceReferenceDate: 820_000_000.5))
     #expect(details.changed == Date(timeIntervalSinceReferenceDate: 820_000_100.25))
-    #expect(NoteSection.details.map { details[$0] } == ["Sertraline 50 mg", "Penicillin (rash)"])
+    #expect(
+      NoteSection.details.map { details[$0] } == ["", "Sertraline 50 mg", "Penicillin (rash)"])
+  }
+
+  @Test func filesFromVersion1StayAsTheyAreUntilTheirTextChanges() throws {
+    let noteID = UUID()
+    let note = """
+      {"version":1,"note":{"id":"\(noteID)","created":0,"changed":0,
+      "texts":{"concern":"Knee pain"}}}
+      """
+    let detailsID = UUID()
+    let details = """
+      {"version":1,"details":{"id":"\(detailsID)","created":0,"changed":0,
+      "texts":{"allergies":"Penicillin"}}}
+      """
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    try Data(note.utf8).write(to: file(of: noteID))
+    try Data(details.utf8).write(to: file(of: detailsID))
+
+    let store = NoteStore(folder: folder)
+    store.save()
+    #expect(!store.hasUnreadableNotes)
+    #expect(try String(contentsOf: file(of: noteID), encoding: .utf8) == note)
+    #expect(try String(contentsOf: file(of: detailsID), encoding: .utf8) == details)
+
+    store.setText("Asthma", for: .conditions, of: detailsID)
+    store.save()
+    #expect(try String(contentsOf: file(of: noteID), encoding: .utf8) == note)
+    store.setText("Knee pain on the stairs", for: .concern, of: noteID)
+    store.save()
+    // Version 1.0 reads only version 1. It would drop what it does not know.
+    for file in try storedFiles() {
+      #expect(try String(contentsOf: file, encoding: .utf8).contains("\"version\":2"))
+    }
+    let reopened = NoteStore(folder: folder)
+    #expect(!reopened.hasUnreadableNotes)
+    #expect(reopened.note(noteID)[.concern] == "Knee pain on the stairs")
+    #expect(NoteSection.details.map { reopened.details[$0] } == ["Asthma", "", "Penicillin"])
   }
 
   @Test func unreadableFilesAreReportedAndNeverChanged() throws {
@@ -438,7 +475,7 @@ final class NoteStoreTests {
     let stored = try #require(try storedFiles().first { $0 != broken })
     let newerText = try String(contentsOf: stored, encoding: .utf8)
       .replacing(stored.deletingPathExtension().lastPathComponent, with: newerID)
-      .replacing("\"version\":1", with: "\"version\":2")
+      .replacing("\"version\":2", with: "\"version\":3")
     try Data(newerText.utf8).write(to: newer)
 
     let reopened = NoteStore(folder: folder)

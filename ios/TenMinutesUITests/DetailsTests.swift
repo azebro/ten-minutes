@@ -9,8 +9,15 @@ final class DetailsTests: AppTestCase {
     let medicines = app.textViews["My current medicines"]
     let allergies = app.textViews["My allergies"]
     XCTAssert(medicines.appears())
-    XCTAssertEqual(medicines.value as? String, "Name, dose and how often")
-    XCTAssertEqual(allergies.value as? String, "What you react to, and what happens")
+    XCTAssertEqual(
+      app.textViews.allElementsBoundByIndex.map(\.label),
+      ["My health conditions", "My current medicines", "My allergies"])
+    XCTAssertEqual(
+      app.textViews.allElementsBoundByIndex.map { $0.value as? String },
+      [
+        "Such as asthma or high blood pressure", "Name, dose and how often",
+        "What you react to, and what happens",
+      ])
     XCTAssertFalse(app.staticTexts["Saved"].exists)
     XCTAssertFalse(app.buttons["Read"].exists)
     medicines.tap()
@@ -35,6 +42,8 @@ final class DetailsTests: AppTestCase {
     app.buttons["My details"].tap()
     app.staticTexts["My current medicines"].tap()
     app.typeText(", once a day")
+    app.staticTexts["My health conditions"].tap()
+    app.typeText("Asthma since childhood")
     app.navigationBars.buttons["Appointments"].tap()
     app.buttons["New appointment"].tap()
     app.staticTexts["My main concern today"].tap()
@@ -42,7 +51,7 @@ final class DetailsTests: AppTestCase {
     XCTAssertEqual(
       textsWhenReading(in: app),
       [
-        "My main concern today", "Headaches",
+        "My main concern today", "Headaches", "My health conditions", "Asthma since childhood",
         "My current medicines", "Sertraline 50 mg, once a day",
         "My allergies", "Penicillin (rash)", "Patient's own notes. Not medical advice.",
       ])
