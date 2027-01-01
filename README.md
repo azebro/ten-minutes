@@ -83,7 +83,7 @@ backup service is included.
 
 ## iPhone app
 
-A separate iPhone app is being built in
+There is a separate iPhone app in
 [`ios/`](https://github.com/azebro/ten-minutes/tree/main/ios). You write what
 you want to say on the phone, and read it in large print during the appointment.
 You write your medicines and allergies only once, and every note ends with them.

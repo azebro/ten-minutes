@@ -841,5 +841,23 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - Its status in App Store Connect was not checked, because the sign-in there has expired. The owner will see the build in the TestFlight app when Apple has processed it.
 - Next (planned): the owner's last check on an iPhone, RC-1 to RC-4. After that, bring the documentation up to date and settle issue #3.
 
+## Update U-075
+- Timestamp: 2027-01-01T15:10:03Z
+- Branch: docs/iphone-v1
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-075
+- The owner installed build 1.0 (2) from TestFlight and did the last check on an iPhone. All four parts passed: RC-1 (all notes from build 1 are there and unchanged), RC-2 (the reading screen stays on for two minutes, and the phone locks itself on the list), RC-3 (a shared note arrives complete) and RC-4 (every task works with VoiceOver). The owner asked for no changes.
+- Version 1 is complete. One detail is still unheard: VoiceOver speaking "Not saved" (see U-073).
+
+## Update U-076
+- Timestamp: 2027-01-01T15:10:03Z
+- Branch: docs/iphone-v1
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-076
+- Decision by the owner: close issue #3. The approved spec leaves out iCloud sync, because of Apple's rules, and the PDF.
+- New task #19 in the backlog: upload a newer build before 31 March 2027. A TestFlight build stops opening 90 days after its upload, and then the notes cannot be opened until a newer build is installed.
+- The spec is marked as implemented and the plan as completed. README and CHANGELOG no longer say that the app is being built.
+- Next (planned): merge these documents, close #14 and #3, and delete the temporary files on the Mac. After that, only #19 is open.
+
 ## Final persisted update
-- Final update ID: U-074
+- Final update ID: U-076

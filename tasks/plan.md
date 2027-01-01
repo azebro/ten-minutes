@@ -4,8 +4,8 @@ Source spec: [`spec/SPEC-iphone-app.md`](../spec/SPEC-iphone-app.md) V1,
 approved on 2026-12-30. The plan for the four standalone fixes was completed and
 is in the Git history.
 
-Status: approved on 2026-12-30. Tasks are tracked as issues under #3 on the "Ten Minutes"
-GitHub project; this file is only the ordered index.
+Status: completed on 2027-01-01. The tasks were tracked as issues under #3 on the
+"Ten Minutes" GitHub project; this file is only the ordered index.
 
 ## Overview
 
