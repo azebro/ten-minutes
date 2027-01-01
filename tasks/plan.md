@@ -5,7 +5,7 @@ V2.0, approved on 2027-01-01. It is the first of the three parts in the
 [capability map](../spec/capability-map.md). The plan for V1 was completed and is
 in the Git history.
 
-Status: proposed on 2027-01-01. Tasks are tracked as issues under #22 on the
+Status: approved on 2027-01-01. Tasks are tracked as issues under #22 on the
 "Ten Minutes" GitHub project; this file is only the ordered index.
 
 ## Overview
@@ -84,9 +84,6 @@ One short session for IOS-12: update the app from TestFlight and do RC-1 to RC-4
 
 ## Open Questions
 
-Two changes to the approved spec, for the owner to approve with this plan:
-
-- AC-10.5: the same question written twice is ticked together. Before, each had its
-  own tick, but when one of them is deleted or pasted, the app could not always
-  tell which one.
-- The exception for iOS's own calendar, under "What Must Not Change".
+None. With this plan, the owner also approved two changes to the spec: the same
+question written twice is ticked together (AC-10.5), and the exception for iOS's
+own calendar under "What Must Not Change".

@@ -901,5 +901,14 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - New rule for ticks: a tick belongs to the words of a question. It replaces "each has its own tick" in AC-10.5, which could not be kept in every case.
 - Next (planned): the owner approves the plan with its two changes to the spec. Nothing is built before that.
 
+## Update U-081
+- Timestamp: 2027-01-01T17:15:53Z
+- Branch: docs/iphone-v2-spec
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-081
+- The owner approved the plan of 2.0 with its two changes to the spec, and asked to deliver the whole plan without stopping between the steps.
+- As in V1, the coordinator merges each step when all tests pass, the checks on GitHub are green and both reviewers approve.
+- Next (planned): merge the spec and the plan, then IOS-7 (#27), health conditions.
+
 ## Final persisted update
-- Final update ID: U-080
+- Final update ID: U-081
