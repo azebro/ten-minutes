@@ -922,5 +922,20 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - IOS-8 (appointment date, #26) is being built in a separate working copy by the delegated worker with MAI Code 2.1.
 - Next (planned): open the pull request for IOS-7 and merge it when the checks on GitHub are green.
 
+## Update U-083
+- Timestamp: 2027-01-01T20:40:00Z
+- Branch: feature/iphone-appointment-date
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-083
+- Pull request #32 (health conditions) was merged at 18:10Z. Main is at 5f91cae and #27 is done.
+- IOS-8 (appointment date, #26): MAI Code 2.1 built a first version from the approved criteria and stopped at a failing accessibility check. The coordinator simplified it and rewrote the tests (7bfb796). Fixed on the way: the calendar started its week on Sunday, and today's number was hard to read in dark mode. Nine copies with deliberate mistakes were all noticed by the tests.
+- MAI Code 2.1 was also meant to build IOS-10 at the same time, but the service answered "400 The requested model is not supported". The owner was told. As agreed for this case, the coordinator builds the remaining steps.
+- GPT-6.3 Astra and Gemini 4 Neon (both high) first asked for changes, and all were adopted in 0fa1362: a note whose stored date does not exist is reported as unreadable and never changed, the suggested time is worked out at the tap, setting the same date again changes nothing, and the tests are more reliable and allow less. Both approve it, also the later test change 93e924a.
+- Found on a very busy Mac and fixed in the tests: two notes had the same creation time, so their order was random; the Simulator can ignore a change to light mode; and the accessibility check measured colours while it was changing the text size.
+- iOS's own calendar needs a third exception from the rules of V1, which is in the spec and still has to be reported to the owner: its weekday names in light mode (3.4 to 1) and today's number in dark mode (4 to 1) have less contrast than 4.5 to 1.
+- All 49 unit tests and 21 screen tests pass on iOS 27.0 and iOS 26.5, in one complete run at 93e924a.
+- IOS-9 (#29), IOS-10 (#30) and IOS-11 (#28) are being prepared in separate working copies, tests first.
+- Next (planned): open the pull request for IOS-8 and merge it when the checks on GitHub are green. Then finish IOS-9.
+
 ## Final persisted update
-- Final update ID: U-082
+- Final update ID: U-083
