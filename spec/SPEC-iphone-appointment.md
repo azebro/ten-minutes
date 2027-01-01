@@ -1,11 +1,11 @@
 # Spec Delta: Before, during and after the appointment - iPhone 2.0
 
-Status: proposed
+Status: approved
 
 ID: `SPEC-iphone-appointment V2.0`. Date: 2027-01-01. Based on the
 [capability map](capability-map.md), an interview with the owner on 2027-01-01
-and [issue #22](https://github.com/azebro/ten-minutes/issues/22). Items marked
-(P) are proposals, which the owner approves with the spec.
+and [issue #22](https://github.com/azebro/ten-minutes/issues/22). The owner approved
+it on 2027-01-01. Items marked (P) were proposals, approved with the spec.
 
 ## Objective
 
@@ -74,8 +74,9 @@ The sketch shows intent, not exact pixels. Where they differ, the criteria apply
   says the question and whether it is ticked, also right after that changes.
 - **AC-10.4** A tick stays until the person removes it or changes that question.
   Changes to other lines do not matter.
-- **AC-10.5 (P)** A question that was changed, or deleted and written again,
-  starts without a tick. If a question is there twice, each has its own tick.
+- **AC-10.5 (P)** A tick belongs to the words of a question. It is gone as soon as
+  no line has these words any more, also if the question is written again later. If
+  the same question is there twice, both are ticked together.
 
 ### 11. Health conditions
 
@@ -112,6 +113,11 @@ Everything else in V1 and the web app, above all the person's own words exactly
 as typed, the one text field for all questions, how text is saved, large print,
 the screen that stays on, no network and no iCloud. AC-7.1 to AC-7.4 cover every
 new control.
+
+One exception, proposed with the plan: iOS's own calendar, which opens to choose
+the date. Its month arrows are 43 by 38 points instead of 44 by 44 (AC-7.3), but
+swiping changes the month too. Its text grows only partly with the text size
+(AC-7.2).
 
 ## Testing Strategy
 
