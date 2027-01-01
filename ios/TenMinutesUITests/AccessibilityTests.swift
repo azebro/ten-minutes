@@ -76,6 +76,11 @@ final class AccessibilityTests: AppTestCase {
         with: openDetails, bar: ["Not saved", "Try again"])
       app.navigationBars.buttons["Appointments"].tap()
 
+      app.buttons["New appointment"].tap()
+      XCTAssert(app.buttons["Add date and time"].appears())
+      try audit(app, "writing-new-\(variant)", bar: ["Read"])
+      app.navigationBars.buttons["Appointments"].tap()
+
       row.tap()
       XCTAssert(app.staticTexts["Saved"].appears())
       try audit(app, "writing-\(variant)", bar: ["Saved", "Read"])

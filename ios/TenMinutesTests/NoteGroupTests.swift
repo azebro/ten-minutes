@@ -5,21 +5,23 @@ import Testing
 
 struct NoteGroupTests {
   @Test func theListHasThreeSortedGroups() throws {
-    // The store keeps the newest note first.
-    let notes = [
-      note("Mole"),
-      note("Headaches", Appointment(year: 2027, month: 1, day: 7, hour: 10, minute: 30)),
-      note("Asthma", Appointment(year: 2026, month: 9, day: 3, hour: 14, minute: 0)),
-      note("Blood test", Appointment(year: 2027, month: 1, day: 7, hour: 9, minute: 45)),
-      note("Knee pain", Appointment(year: 2026, month: 11, day: 12, hour: 9, minute: 20)),
-      note("Back pain"),
-      note("Eye test", Appointment(year: 2027, month: 1, day: 2, hour: 16, minute: 0)),
-    ]
+    let notes =
+      [
+        note("Back pain"),
+        note("Headaches", Appointment(year: 2027, month: 1, day: 7, hour: 10, minute: 30)),
+        note("Asthma", Appointment(year: 2026, month: 9, day: 3, hour: 14, minute: 0)),
+        note("Blood test", Appointment(year: 2027, month: 1, day: 7, hour: 9, minute: 45)),
+        note("Knee pain", Appointment(year: 2026, month: 11, day: 12, hour: 9, minute: 20)),
+        note("Mole"),
+        note("Flu jab", Appointment(year: 2026, month: 11, day: 12, hour: 9, minute: 5)),
+        note("Eye test", Appointment(year: 2027, month: 1, day: 2, hour: 16, minute: 0)),
+      ].reversed() as [Note]  // The store keeps the newest note first.
     let groups = NoteGroup.groups(of: notes, now: try date("2027-01-01T15:00:00Z"), in: .gmt)
     #expect(groups.map(\.title) == ["Upcoming", "No date yet", "Past"])
     #expect(
       groups.map { $0.notes.map(\.firstWords) } == [
-        ["Eye test", "Blood test", "Headaches"], ["Mole", "Back pain"], ["Knee pain", "Asthma"],
+        ["Eye test", "Blood test", "Headaches"], ["Mole", "Back pain"],
+        ["Knee pain", "Flu jab", "Asthma"],
       ])
   }
 

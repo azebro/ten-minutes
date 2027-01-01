@@ -4,7 +4,8 @@ import XCTest
 class AppTestCase: XCTestCase {
   let folder = URL.temporaryDirectory.appending(
     path: UUID().uuidString, directoryHint: .isDirectory)
-  let gregorian = Calendar(identifier: .gregorian)
+  /// A test can move the app to another time zone here.
+  var calendar = Calendar(identifier: .gregorian)
   private var stored = 0.0
 
   override func setUp() {
@@ -17,10 +18,10 @@ class AppTestCase: XCTestCase {
   }
 
   @MainActor
-  func launch(_ arguments: String..., in zone: TimeZone? = nil) -> XCUIApplication {
+  func launch(_ arguments: String...) -> XCUIApplication {
     let app = XCUIApplication()
     app.launchArguments = ["-notesFolder", folder.path] + arguments
-    app.launchEnvironment["TZ"] = zone?.identifier
+    app.launchEnvironment["TZ"] = calendar.timeZone.identifier
     app.launch()
     return app
   }
@@ -43,7 +44,7 @@ class AppTestCase: XCTestCase {
     _ texts: [String: String], as kind: String = "note", on day: DateComponents? = nil
   ) throws {
     let id = UUID().uuidString
-    let noon = DateComponents(calendar: .current, year: 2026, month: 12, day: 26, hour: 12)
+    let noon = DateComponents(calendar: calendar, year: 2026, month: 12, day: 26, hour: 12)
     stored += 1
     let created = noon.date!.timeIntervalSinceReferenceDate + stored
     var note: [String: Any] = [
@@ -62,8 +63,8 @@ class AppTestCase: XCTestCase {
 
   /// A day, counted from today.
   func day(_ distance: Int) -> DateComponents {
-    gregorian.dateComponents(
-      [.year, .month, .day], from: gregorian.date(byAdding: .day, value: distance, to: .now)!)
+    calendar.dateComponents(
+      [.year, .month, .day], from: calendar.date(byAdding: .day, value: distance, to: .now)!)
   }
 }
 
