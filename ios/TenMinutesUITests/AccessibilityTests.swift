@@ -140,34 +140,39 @@ final class AccessibilityTests: AppTestCase {
       ?? app.frame.maxY
     let calendar = app.datePickers.firstMatch
     let calendarFrame = calendar.exists ? calendar.frame : .null
-    try app.performAccessibilityAudit(for: types) { issue in
-      // The text of iOS's own calendar grows only partly. The letters above its days are not for
-      // VoiceOver, which reads the weekday with every day. The audit reports both, partly without
-      // saying where, and it misjudges the colours of the time.
-      guard let element = issue.element else {
-        return calendar.exists && [.dynamicType, .elementDetection].contains(issue.auditType)
-      }
-      if calendarFrame.contains(element.frame),
-        issue.auditType == .dynamicType
-          || issue.auditType == .contrast && element.label.contains(":")
-      {
-        return true
-      }
-      if let only, !only.contains(element.label) { return true }
-      let isInNavigationBar = app.navigationBars.firstMatch.frame.contains(element.frame)
-      return switch issue.auditType {
-      // Only the first words in the list may be cut off.
-      case .textClipped: element.label.hasPrefix("Headaches")
-      // iOS limits how large text gets in the navigation bar. The line below the list leaves the
-      // screen when the notes above it grow, so only the empty list can show that it grows too.
-      case .dynamicType:
-        isInNavigationBar || element.label.hasPrefix("Your notes stay") && !name.contains("empty")
-      // The colours of half-covered text cannot be measured. On iOS 27, the audit also
-      // misjudges the black text on iOS's own glass buttons.
-      case .contrast:
-        element.frame.maxY > bottom && !bar.contains(element.label)
-          || isInNavigationBar && element.label == "Read"
-      default: false
+    // Two checks change the text size, which moves what the others are looking at.
+    let sizeChecks: XCUIAccessibilityAuditType = [.dynamicType, .textClipped]
+    let parts = [types.subtracting(sizeChecks), types.intersection(sizeChecks)]
+    for part in parts where !part.isEmpty {
+      try app.performAccessibilityAudit(for: part) { issue in
+        // The text of iOS's own calendar grows only partly. The letters above its days are not for
+        // VoiceOver, which reads the weekday with every day. The audit reports both, partly without
+        // saying where, and it misjudges the colours of the time.
+        guard let element = issue.element else {
+          return calendar.exists && [.dynamicType, .elementDetection].contains(issue.auditType)
+        }
+        if calendarFrame.contains(element.frame),
+          issue.auditType == .dynamicType
+            || issue.auditType == .contrast && element.label.contains(":")
+        {
+          return true
+        }
+        if let only, !only.contains(element.label) { return true }
+        let isInNavigationBar = app.navigationBars.firstMatch.frame.contains(element.frame)
+        return switch issue.auditType {
+        // Only the first words in the list may be cut off.
+        case .textClipped: element.label.hasPrefix("Headaches")
+        // iOS limits how large text gets in the navigation bar. The line below the list leaves the
+        // screen when the notes above it grow, so only the empty list can show that it grows too.
+        case .dynamicType:
+          isInNavigationBar || element.label.hasPrefix("Your notes stay") && !name.contains("empty")
+        // The colours of half-covered text cannot be measured. On iOS 27, the audit also
+        // misjudges the black text on iOS's own glass buttons.
+        case .contrast:
+          element.frame.maxY > bottom && !bar.contains(element.label)
+            || isInNavigationBar && element.label == "Read"
+        default: false
+        }
       }
     }
   }
