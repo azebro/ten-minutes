@@ -20,6 +20,8 @@ final class DetailsTests: AppTestCase {
       ])
     XCTAssertFalse(app.staticTexts["Saved"].exists)
     XCTAssertFalse(app.buttons["Read"].exists)
+    app.staticTexts["My health conditions"].tap()
+    app.typeText("Asthma")
     medicines.tap()
     medicines.typeText("Sertraline 50 mg")
     allergies.tap()
@@ -33,8 +35,8 @@ final class DetailsTests: AppTestCase {
       textsWhenReading(in: app),
       [
         "My main concern today", "Knee pain", "What I'd like to leave with", "A plan",
-        "My current medicines", "Sertraline 50 mg", "My allergies", "Penicillin (rash)",
-        "Patient's own notes. Not medical advice.",
+        "My health conditions", "Asthma", "My current medicines", "Sertraline 50 mg",
+        "My allergies", "Penicillin (rash)", "Patient's own notes. Not medical advice.",
       ])
     app.navigationBars.buttons.firstMatch.tap()
     app.navigationBars.buttons["Appointments"].tap()
@@ -42,8 +44,6 @@ final class DetailsTests: AppTestCase {
     app.buttons["My details"].tap()
     app.staticTexts["My current medicines"].tap()
     app.typeText(", once a day")
-    app.staticTexts["My health conditions"].tap()
-    app.typeText("Asthma since childhood")
     app.navigationBars.buttons["Appointments"].tap()
     app.buttons["New appointment"].tap()
     app.staticTexts["My main concern today"].tap()
@@ -51,7 +51,7 @@ final class DetailsTests: AppTestCase {
     XCTAssertEqual(
       textsWhenReading(in: app),
       [
-        "My main concern today", "Headaches", "My health conditions", "Asthma since childhood",
+        "My main concern today", "Headaches", "My health conditions", "Asthma",
         "My current medicines", "Sertraline 50 mg, once a day",
         "My allergies", "Penicillin (rash)", "Patient's own notes. Not medical advice.",
       ])
@@ -93,10 +93,12 @@ final class DetailsTests: AppTestCase {
 
     app.navigationBars.buttons["Appointments"].tap()
     app.buttons["My details"].tap()
-    let medicines = app.textViews["My current medicines"]
-    medicines.tap()
-    tapKeys("Headace", in: app)
-    XCTAssertEqual(medicines.value as? String, "Headace ")
+    for title in ["My health conditions", "My current medicines"] {
+      let field = app.textViews[title]
+      field.tap()
+      tapKeys("Headace", in: app)
+      XCTAssertEqual(field.value as? String, "Headace ")
+    }
   }
 
   /// Types a word and a space like a person, because iOS does not correct text from `typeText`.
