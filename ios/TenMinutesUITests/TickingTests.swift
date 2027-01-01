@@ -16,10 +16,10 @@ final class TickingTests: AppTestCase {
       circles.allElementsBoundByIndex.map(\.label),
       ["Could it be the tablets?", "Do I need any tests?", "Could it be the tablets?"])
     XCTAssertEqual(ticks(in: app), ["0", "0", "0"])
+    XCTAssert(circles.allElementsBoundByIndex.allSatisfy { $0.frame.height >= 44 })
     waitUntilStill()
-    let frames = circles.allElementsBoundByIndex.map(\.frame)
-    XCTAssert(frames.allSatisfy { $0.height >= 44 })
-    let words = app.staticTexts["Headaches"].frame
+    let texts = app.scrollViews.firstMatch.staticTexts
+    let places = texts.allElementsBoundByIndex.map(\.frame)
 
     // The circle and the end of the row belong to the same button.
     tap(circles.element(boundBy: 0), at: 0.02)
@@ -29,8 +29,7 @@ final class TickingTests: AppTestCase {
     tap(circles.element(boundBy: 2), at: 0.5)
     XCTAssertEqual(ticks(in: app), ["0", "1", "0"])
     waitUntilStill()
-    XCTAssertEqual(circles.allElementsBoundByIndex.map(\.frame), frames)
-    XCTAssertEqual(app.staticTexts["Headaches"].frame, words)
+    XCTAssertEqual(texts.allElementsBoundByIndex.map(\.frame), places)
     XCTAssertEqual(app.keyboards.count, 0)
 
     app.terminate()

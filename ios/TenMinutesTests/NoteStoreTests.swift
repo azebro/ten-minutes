@@ -372,12 +372,25 @@ final class NoteStoreTests {
     let store = NoteStore(folder: folder)
     for isTicked in [true, false] {
       store.setTicked(isTicked, "Tests?", of: id)
+      let changed = store.note(id).changed
+      store.setTicked(isTicked, "Tests?", of: id)
+      #expect(store.note(id).changed == changed)
       #expect(store.saveState(of: id) == .saved)
       store.setText("Knee pain, \(isTicked)", for: .concern, of: id)  // Still being typed.
       #expect(NoteStore(folder: folder).note(id).isTicked("Tests?") == isTicked)
       // Version 1.0 would drop the tick, so it must refuse the file.
       #expect(try String(contentsOf: file(of: id), encoding: .utf8).contains("\"version\":2"))
     }
+  }
+
+  @Test func aTickIsGoneForGoodEvenWhileThePersonKeepsTyping() throws {
+    let store = NoteStore(folder: folder)
+    let id = store.startNote()
+    store.setText("Any tests?", for: .questions, of: id)
+    store.setTicked(true, "Any tests?", of: id)
+    store.setText("Any blood tests?", for: .questions, of: id)
+    store.setText("Any tests?", for: .questions, of: id)  // Still being typed.
+    #expect(!NoteStore(folder: folder).note(id).isTicked("Any tests?"))
   }
 
   @Test func aTickThatCannotBeStoredIsKeptUntilItCan() throws {
