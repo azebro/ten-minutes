@@ -4,6 +4,7 @@ import XCTest
 class AppTestCase: XCTestCase {
   let folder = URL.temporaryDirectory.appending(
     path: UUID().uuidString, directoryHint: .isDirectory)
+  let gregorian = Calendar(identifier: .gregorian)
   private var stored = 0.0
 
   override func setUp() {
@@ -16,9 +17,10 @@ class AppTestCase: XCTestCase {
   }
 
   @MainActor
-  func launch(_ arguments: String...) -> XCUIApplication {
+  func launch(_ arguments: String..., in zone: TimeZone? = nil) -> XCUIApplication {
     let app = XCUIApplication()
     app.launchArguments = ["-notesFolder", folder.path] + arguments
+    app.launchEnvironment["TZ"] = zone?.identifier
     app.launch()
     return app
   }
@@ -36,19 +38,32 @@ class AppTestCase: XCTestCase {
 
   /// Stores a note from 26 December 2026, or My details, as the app would, with the names it
   /// uses for the sections. Each is a second newer than the one before, so that their order is
-  /// known.
-  func store(_ texts: [String: String], as kind: String = "note") throws {
+  /// known. A note can have an appointment at 10:30 on a day.
+  func store(
+    _ texts: [String: String], as kind: String = "note", on day: DateComponents? = nil
+  ) throws {
     let id = UUID().uuidString
     let noon = DateComponents(calendar: .current, year: 2026, month: 12, day: 26, hour: 12)
     stored += 1
     let created = noon.date!.timeIntervalSinceReferenceDate + stored
-    let note: [String: Any] = [
-      "version": 1,
-      kind: ["id": id, "created": created, "changed": created, "texts": texts],
+    var note: [String: Any] = [
+      "id": id, "created": created, "changed": created, "texts": texts,
     ]
+    if let day {
+      note["appointment"] = [
+        "year": day.year!, "month": day.month!, "day": day.day!, "hour": 10, "minute": 30,
+      ]
+    }
+    let file: [String: Any] = ["version": day == nil ? 1 : 2, kind: note]
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-    try JSONSerialization.data(withJSONObject: note)
+    try JSONSerialization.data(withJSONObject: file)
       .write(to: folder.appending(path: "\(id).json"))
+  }
+
+  /// A day, counted from today.
+  func day(_ distance: Int) -> DateComponents {
+    gregorian.dateComponents(
+      [.year, .month, .day], from: gregorian.date(byAdding: .day, value: distance, to: .now)!)
   }
 }
 

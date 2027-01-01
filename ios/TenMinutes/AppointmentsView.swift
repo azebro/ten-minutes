@@ -12,36 +12,13 @@ struct AppointmentsView: View {
   @State private var noteToDelete: Note?
   @State private var couldNotCopy = false
   @Environment(\.dynamicTypeSize) private var textSize
+  @Environment(\.timeZone) private var timeZone
 
   var body: some View {
     NavigationStack(path: $path) {
-      List {
-        Section {
-          if store.hasUnreadableNotes {
-            unreadableNotice
-          } else if store.notes.isEmpty {
-            Text("No appointments yet")
-              .foregroundStyle(.muted)
-          }
-          ForEach(store.notes) { note in
-            NavigationLink(value: Screen.write(note.id)) {
-              row(for: note)
-            }
-            .swipeActions(allowsFullSwipe: false) {
-              // With the destructive role, iOS would remove the row before the person confirms.
-              Button("Delete") { noteToDelete = note }
-                .tint(.deleteButton)
-              Button("Copy") { copy(note) }
-                .tint(.copyButton)
-            }
-          }
-        } header: {
-          title
-        } footer: {
-          Text("Your notes stay on this iPhone and in its backups.")
-            .foregroundStyle(.muted)
-        }
-        .listRowBackground(Color.surface)
+      // An open list looks at the clock every minute, because "today" ends at midnight.
+      TimelineView(.everyMinute) { context in
+        list(now: context.date)
       }
       .scrollContentBackground(.hidden)
       .background(.page)
@@ -74,6 +51,48 @@ struct AppointmentsView: View {
     }
   }
 
+  private func list(now: Date) -> some View {
+    List {
+      Section {
+        if store.hasUnreadableNotes {
+          unreadableNotice
+        } else if store.notes.isEmpty {
+          Text("No appointments yet")
+            .foregroundStyle(.muted)
+        }
+      } header: {
+        title
+      }
+      .listRowBackground(Color.surface)
+      .listSectionSpacing(0)
+      ForEach(NoteGroup.groups(of: store.notes, now: now, in: timeZone)) { group in
+        Section {
+          ForEach(group.notes) { note in
+            NavigationLink(value: Screen.write(note.id)) {
+              row(for: note, now: now)
+            }
+            .swipeActions(allowsFullSwipe: false) {
+              // With the destructive role, iOS would remove the row before the person confirms.
+              Button("Delete") { noteToDelete = note }
+                .tint(.deleteButton)
+              Button("Copy") { copy(note) }
+                .tint(.copyButton)
+            }
+          }
+        } header: {
+          Text(group.title)
+            .foregroundStyle(.muted)
+        }
+        .listRowBackground(Color.surface)
+      }
+      Section {
+      } footer: {
+        Text("Your notes stay on this iPhone and in its backups.")
+          .foregroundStyle(.muted)
+      }
+    }
+  }
+
   /// The navigation bar's own large title is cut off at the largest text sizes.
   private var title: some View {
     Text("Appointments")
@@ -93,15 +112,24 @@ struct AppointmentsView: View {
     .foregroundStyle(.danger)
   }
 
-  private func row(for note: Note) -> some View {
-    VStack(alignment: .leading, spacing: 4) {
+  private func row(for note: Note, now: Date) -> some View {
+    let distance = note.appointment?.distance(from: now, in: timeZone)
+    return VStack(alignment: .leading, spacing: 4) {
       Text(note.firstWords)
         .font(.headline)
         .foregroundStyle(.ink)
         .lineLimit(textSize.isAccessibilitySize ? 3 : 1)
-      Text(note.date)
-        .font(.subheadline)
-        .foregroundStyle(.muted)
+      Group {
+        if let distance {
+          let separator = textSize.isAccessibilitySize ? "\n" : " · "
+          Text("\(note.date)\(separator)\(Text(distance).bold().foregroundStyle(.tint))")
+            .accessibilityLabel("\(note.date), \(distance)")
+        } else {
+          Text(note.date)
+        }
+      }
+      .font(.subheadline)
+      .foregroundStyle(.muted)
     }
     .padding(.vertical, 4)
   }

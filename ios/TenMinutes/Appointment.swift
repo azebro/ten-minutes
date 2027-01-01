@@ -2,8 +2,13 @@ import Foundation
 
 /// When the appointment is, as the person entered it. It has no time zone, so that 10:30 stays
 /// 10:30 wherever the phone is.
-struct Appointment: Codable, Equatable {
+struct Appointment: Codable, Comparable {
   var year, month, day, hour, minute: Int
+
+  static func < (one: Self, other: Self) -> Bool {
+    (one.year, one.month, one.day, one.hour, one.minute)
+      < (other.year, other.month, other.day, other.hour, other.minute)
+  }
 }
 
 extension Appointment {
@@ -34,6 +39,19 @@ extension Appointment {
 
   private var parts: DateComponents {
     DateComponents(year: year, month: month, day: day, hour: hour, minute: minute)
+  }
+
+  /// How far away its day is, as in "in 6 days", or nothing when that day is over.
+  func distance(from now: Date, in zone: TimeZone) -> String? {
+    let calendar = Calendar.withoutClockChanges(now: now, in: zone)
+    let today = calendar.startOfDay(for: now)
+    let day = calendar.startOfDay(for: date(in: calendar))
+    return switch calendar.dateComponents([.day], from: today, to: day).day! {
+    case ..<0: nil
+    case 0: "today"
+    case 1: "tomorrow"
+    case let days: "in \(days) days"
+    }
   }
 
   /// As in "7 Jan 2027, 10:30".
