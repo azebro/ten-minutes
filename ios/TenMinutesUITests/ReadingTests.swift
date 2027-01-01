@@ -13,7 +13,7 @@ final class ReadingTests: AppTestCase {
     app.buttons.element(containing: "Headaches").tap()
     app.buttons["Read"].tap()
 
-    let title = app.navigationBars.staticTexts["26 Dec 2026"]
+    let title = app.navigationBars.staticTexts["Started 26 Dec 2026"]
     XCTAssert(title.appears())
     XCTAssertEqual(
       app.scrollViews.firstMatch.staticTexts.allElementsBoundByIndex.map(\.label),

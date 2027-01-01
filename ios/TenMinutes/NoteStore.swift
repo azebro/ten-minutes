@@ -107,6 +107,14 @@ final class NoteStore {
     }
   }
 
+  /// Stores the date at once, so that it does not wait while the person keeps typing.
+  func setAppointment(_ appointment: Appointment?, of id: Note.ID) {
+    guard let index = notes.firstIndex(where: { $0.id == id }) else { return }
+    notes[index].appointment = appointment
+    saveStates[id] = .waiting
+    save()
+  }
+
   /// Stores everything that has changed since it was last stored.
   func save() {
     delayedSave?.cancel()

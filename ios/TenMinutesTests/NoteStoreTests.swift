@@ -294,6 +294,68 @@ final class NoteStoreTests {
     #expect(NoteStore(folder: folder).notes.map(\.firstWords) == ["Knee pain"])
   }
 
+  // MARK: Appointments
+
+  private let appointment = Appointment(year: 2027, month: 1, day: 7, hour: 10, minute: 30)
+
+  @Test func anAppointmentIsStoredAtOnceWithoutATimeZone() throws {
+    let id = UUID()
+    let fromVersion1 = """
+      {"version":1,"note":{"id":"\(id)","created":0,"changed":0,"texts":{"concern":"Knee pain"}}}
+      """
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    try Data(fromVersion1.utf8).write(to: file(of: id))
+
+    let store = NoteStore(folder: folder)
+    store.setAppointment(appointment, of: id)
+    store.setText("Knee pain on the stairs", for: .concern, of: id)  // Still being typed.
+    #expect(NoteStore(folder: folder).note(id).appointment == appointment)
+    let stored = try JSONSerialization.jsonObject(with: Data(contentsOf: file(of: id)))
+    let content = try #require(stored as? [String: Any])
+    #expect(content["version"] as? Int == 2)
+    #expect(
+      (content["note"] as? [String: Any])?["appointment"] as? [String: Int]
+        == ["year": 2027, "month": 1, "day": 7, "hour": 10, "minute": 30])
+  }
+
+  @Test func anAppointmentThatCannotBeStoredIsKeptUntilItCan() throws {
+    try Data().write(to: folder)
+    let store = NoteStore(folder: folder)
+    let id = store.startNote()
+    store.setAppointment(appointment, of: id)
+    #expect(store.saveState(of: id) == .failed)
+    #expect(store.note(id).appointment == appointment)
+
+    try FileManager.default.removeItem(at: folder)
+    store.save()
+    #expect(store.saveState(of: id) == .saved)
+    #expect(NoteStore(folder: folder).note(id).appointment == appointment)
+  }
+
+  @Test func aNewNoteWithOnlyAnAppointmentIsKeptUntilItIsRemoved() throws {
+    let store = NoteStore(folder: folder)
+    let id = store.startNote()
+    store.setAppointment(appointment, of: id)
+    store.setAppointment(nil, of: id)
+    #expect(try storedFiles().isEmpty)
+    store.setAppointment(appointment, of: id)
+    store.discardBlankNewNotes()
+    #expect(store.notes.map(\.firstWords) == ["No text"])
+    #expect(NoteStore(folder: folder).notes.map(\.id) == [id])
+  }
+
+  @Test func aCopyStartsWithoutTheAppointment() throws {
+    let store = NoteStore(folder: folder)
+    let id = store.startNote()
+    store.setText("Knee pain", for: .concern, of: id)
+    store.setAppointment(appointment, of: id)
+    let copy = try store.copy(id)
+    let reopened = NoteStore(folder: folder)
+    #expect(reopened.note(copy)[.concern] == "Knee pain")
+    #expect(reopened.note(copy).appointment == nil)
+    #expect(reopened.note(id).appointment == appointment)
+  }
+
   // MARK: My details
 
   @Test func detailsAreReadBackExactlyAndAreNotListed() {

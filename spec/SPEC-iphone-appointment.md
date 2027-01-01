@@ -115,9 +115,14 @@ the screen that stays on, no network and no iCloud. AC-7.1 to AC-7.4 cover every
 new control.
 
 One exception, approved with the plan: iOS's own calendar, which opens to choose
-the date. Its month arrows are 43 by 38 points instead of 44 by 44 (AC-7.3), but
-swiping changes the month too. Its text grows only partly with the text size
-(AC-7.2).
+the date.
+
+- Its month arrows are 43 by 38 points instead of 44 by 44 (AC-7.3). Swiping changes
+  the month too.
+- Its text grows only partly with the text size (AC-7.2).
+- Found while building: its weekday names in light mode (3.4 to 1) and today's number
+  in dark mode (4 to 1) have less contrast than 4.5 to 1 (AC-7.3). VoiceOver says the
+  weekday with each day.
 
 ## Testing Strategy
 
