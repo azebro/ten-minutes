@@ -1,6 +1,8 @@
 # Spec Delta: Before, during and after the appointment - iPhone 2.0
 
-Status: approved
+Status: implemented. The criteria now live in
+[SPEC-iphone-app.md](SPEC-iphone-app.md). This file is only kept as the record of
+what the owner approved.
 
 ID: `SPEC-iphone-appointment V2.0`. Date: 2027-01-01. Based on the
 [capability map](capability-map.md), an interview with the owner on 2027-01-01

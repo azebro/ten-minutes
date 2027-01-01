@@ -1,7 +1,8 @@
 # Capability Map: Ten Minutes for iPhone - V2
 
-V2 extends the [V1 app](SPEC-iphone-app.md) in three versions; the owner
-approved this split and order on 2027-01-01.
+V2 extends the iPhone app in three versions; the owner approved this split and
+order on 2027-01-01. Version 2.0 is implemented and part of the
+[app's spec](SPEC-iphone-app.md). Versions 2.1 and 2.2 are open.
 
 | Module id | What it adds | Depends on | Spec | Issue |
 | --- | --- | --- | --- | --- |
