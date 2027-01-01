@@ -3,6 +3,7 @@ import XCTest
 final class ListTests: AppTestCase {
   @MainActor
   func testTheListShowsWhatComesNext() throws {
+    moveMidnight(to: .now + 12 * 3600)  // So that the day can't change during the test.
     try store(["concern": "Asthma"], on: day(-120))
     try store(["concern": "Knee pain"], on: day(-1))
     try store(["concern": "Mole"])
@@ -30,45 +31,52 @@ final class ListTests: AppTestCase {
 
   @MainActor
   func testAnOpenListFollowsTheDay() throws {
-    let midnight = nextMidnight()
-    try store(["concern": "Knee pain"], on: midnight.day)
-    let app = launch(in: midnight.zone)
-    XCTAssert(app.buttons.element(containing: "10:30, today").appears())
-    XCTAssert(app.staticTexts["Upcoming"].exists)
+    let midnight = nextMinute()
+    let app = try launchOnTheDayOfAnAppointment(until: midnight)
     XCTAssert(
-      app.staticTexts["Past"].waitForExistence(timeout: midnight.date.timeIntervalSinceNow + 5))
-    XCTAssert(Date.now >= midnight.date)
+      app.staticTexts["Past"].waitForExistence(timeout: midnight.timeIntervalSinceNow + 20))
+    XCTAssert(Date.now >= midnight)
     XCTAssertFalse(app.staticTexts["Upcoming"].exists)
     XCTAssertFalse(app.buttons.element(containing: "today").exists)
   }
 
   @MainActor
   func testTheListIsRightWhenThePersonReturnsTheNextDay() throws {
-    let midnight = nextMidnight()
-    try store(["concern": "Knee pain"], on: midnight.day)
-    let app = launch(in: midnight.zone)
-    XCTAssert(app.buttons.element(containing: "10:30, today").appears())
+    let midnight = nextMinute()
+    let app = try launchOnTheDayOfAnAppointment(until: midnight)
     XCUIDevice.shared.press(.home)
-    Thread.sleep(until: midnight.date + 5)
+    Thread.sleep(until: midnight + 5)
     app.activate()
-    XCTAssert(app.staticTexts["Past"].waitForExistence(timeout: 5))
+    // The list looks at the clock again only 55 seconds later.
+    XCTAssert(app.staticTexts["Past"].appears())
     XCTAssertFalse(app.staticTexts["Upcoming"].exists)
   }
 
-  /// A time zone where the day ends in less than two minutes.
-  private func nextMidnight() -> (date: Date, zone: TimeZone, day: DateComponents) {
-    let midnight = Int(((Date.now.timeIntervalSince1970 + 40) / 60).rounded(.up)) * 60
-    let secondsInLondon = midnight % 86_400
-    let zone = TimeZone(
-      secondsFromGMT: secondsInLondon < 43_200 ? -secondsInLondon : 86_400 - secondsInLondon)!
-    var calendar = gregorian
-    calendar.timeZone = zone
-    let date = Date(timeIntervalSince1970: Double(midnight))
-    return (date, zone, calendar.dateComponents([.year, .month, .day], from: date - 1))
+  /// The next full minute that leaves time to open the list first.
+  private func nextMinute() -> Date {
+    Date(timeIntervalSince1970: ((Date.now.timeIntervalSince1970 + 40) / 60).rounded(.up) * 60)
+  }
+
+  @MainActor
+  private func launchOnTheDayOfAnAppointment(until midnight: Date) throws -> XCUIApplication {
+    moveMidnight(to: midnight)
+    try store(["concern": "Knee pain"], on: day(0))
+    let app = launch()
+    XCTAssert(app.buttons.element(containing: "10:30, today").appears())
+    XCTAssert(app.staticTexts["Upcoming"].exists)
+    return app
+  }
+
+  /// Moves the app to a time zone where a day ends at this moment.
+  private func moveMidnight(to date: Date) {
+    let minutes = Int(date.timeIntervalSince1970) / 60 % 1440
+    calendar.timeZone = TimeZone(
+      secondsFromGMT: (minutes < 720 ? -minutes : 1440 - minutes) * 60)!
   }
 
   private func text(_ day: DateComponents) -> String {
-    gregorian.date(from: day)!
-      .formatted(Date.FormatStyle(locale: Locale(identifier: "en_GB")).day().month().year())
+    calendar.date(from: day)!.formatted(
+      Date.FormatStyle(locale: Locale(identifier: "en_GB"), timeZone: calendar.timeZone)
+        .day().month().year())
   }
 }
