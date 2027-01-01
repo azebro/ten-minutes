@@ -1,6 +1,6 @@
 # Spec: Ten Minutes for iPhone - V1
 
-Status: approved
+Status: implemented
 
 ID: `SPEC-iphone-app V1`. Date: 2026-12-30. Based on
 [issue #3](https://github.com/azebro/ten-minutes/issues/3) and an interview with

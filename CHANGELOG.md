@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Started an iPhone app, which is not in the App Store yet. It saves an
+- Added a separate iPhone app, which is not in the App Store. It saves an
   appointment note as you type and shows it in large print while the screen
   stays on. Medicines and allergies are written once and shown at the end of
   every note. A note can be shared as plain text, copied and deleted. The app
