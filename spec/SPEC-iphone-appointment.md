@@ -11,10 +11,11 @@ it on 2027-01-01. Items marked (P) were proposals, approved with the spec.
 
 ## Objective
 
-[V1](SPEC-iphone-app.md) can't show which appointment is next, what has been
-asked or what was agreed. 2.0 can, and it adds health conditions. The NHS says:
-"tick each point off during your appointment" and "Write down what you discussed
-and what happens next" ([source](https://www.nhs.uk/nhs-services/gps/what-to-ask-your-doctor/)).
+[V1](https://github.com/azebro/ten-minutes/blob/ios-v1.0/spec/SPEC-iphone-app.md)
+can't show which appointment is next, what has been asked or what was agreed.
+2.0 can, and it adds health conditions. The NHS says: "tick each point off
+during your appointment" and "Write down what you discussed and what happens
+next" ([source](https://www.nhs.uk/nhs-services/gps/what-to-ask-your-doctor/)).
 
 - **Who it is for:** the owner and one more tester, through internal TestFlight.
 - **How we will know it worked:** at a real appointment, the owner finds the note

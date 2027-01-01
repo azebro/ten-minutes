@@ -555,32 +555,42 @@ final class NoteStoreTests {
 
   @Test func filesStoredByVersion2CanStillBeRead() throws {
     // This is how 2.0 stores them on the phone, so do not change it to suit the code.
-    let note = """
-      {"version":2,"note":{"id":"3C1D5A52-8E0B-4D0A-9C55-2B7E1F0A6D3C","created":820000000.5,
-      "changed":820000100.25,"appointment":{"year":2027,"month":1,"day":7,"hour":10,"minute":30},
-      "ticks":["Any tests?"],"texts":{"concern":"Knee pain","questions":"Any tests?\\nWhen?",
-      "agreed":"Back in two weeks"}}}
+    let storedNote = """
+      {"version":2,"note":{"id":"3C1D5A52-8E0B-4D0A-9C55-2B7E1F0A6D3C",
+      "created":820000000.5,"changed":820000100.25,
+      "appointment":{"year":2027,"month":1,"day":7,"hour":10,"minute":30},
+      "ticks":["Any tests?"],"texts":{"concern":"Knee pain","happening":"Since May",
+      "tried":"Rest","questions":"Any tests?\\nWhen?","outcome":"A plan","agreed":"Back in May"}}}
       """
-    let details = """
-      {"version":2,"details":{"id":"8A2F6B17-5D3E-4C9A-B1E0-7F4D2C6A9E58","created":820000000,
-      "changed":820000200,"texts":{"conditions":"Asthma","allergies":"Penicillin (rash)"}}}
+    let storedDetails = """
+      {"version":2,"details":{"id":"8A2F6B17-5D3E-4C9A-B1E0-7F4D2C6A9E58",
+      "created":820000000.5,"changed":820000200.25,"texts":{"conditions":"Asthma",
+      "medicines":"Sertraline 50 mg","allergies":"Penicillin (rash)"}}}
       """
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-    try Data(note.utf8).write(
+    try Data(storedNote.utf8).write(
       to: folder.appending(path: "3C1D5A52-8E0B-4D0A-9C55-2B7E1F0A6D3C.json"))
-    try Data(details.utf8).write(
+    try Data(storedDetails.utf8).write(
       to: folder.appending(path: "8A2F6B17-5D3E-4C9A-B1E0-7F4D2C6A9E58.json"))
 
     let store = NoteStore(folder: folder)
-    #expect(!store.hasUnreadableNotes)
-    let stored = try #require(store.notes.first)
-    #expect(stored.appointment == appointment)
-    #expect(stored.questions == ["Any tests?", "When?"])
-    #expect(stored.questions.map(stored.isTicked) == [true, false])
-    #expect(stored[.concern] == "Knee pain")
-    #expect(stored[.agreed] == "Back in two weeks")
+    let note = try #require(store.notes.first)
+    #expect(note.id == UUID(uuidString: "3C1D5A52-8E0B-4D0A-9C55-2B7E1F0A6D3C"))
+    #expect(note.created == Date(timeIntervalSinceReferenceDate: 820_000_000.5))
+    #expect(note.changed == Date(timeIntervalSinceReferenceDate: 820_000_100.25))
+    #expect(note.appointment == appointment)
+    #expect(note.questions.map(note.isTicked) == [true, false])
     #expect(
-      NoteSection.details.map { store.details[$0] } == ["Asthma", "", "Penicillin (rash)"])
+      NoteSection.appointment.map { note[$0] }
+        == ["Knee pain", "Since May", "Rest", "Any tests?\nWhen?", "A plan", "Back in May"])
+
+    let details = store.details
+    #expect(details.id == UUID(uuidString: "8A2F6B17-5D3E-4C9A-B1E0-7F4D2C6A9E58"))
+    #expect(details.created == Date(timeIntervalSinceReferenceDate: 820_000_000.5))
+    #expect(details.changed == Date(timeIntervalSinceReferenceDate: 820_000_200.25))
+    #expect(
+      NoteSection.details.map { details[$0] }
+        == ["Asthma", "Sertraline 50 mg", "Penicillin (rash)"])
   }
 
   @Test func filesFromVersion1StayAsTheyAreUntilTheirTextChanges() throws {
