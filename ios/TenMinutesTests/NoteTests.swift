@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 
 @testable import TenMinutes
@@ -63,5 +64,49 @@ struct NoteTests {
 
         Patient's own notes. Not medical advice.
         """)
+  }
+
+  @Test func aNoteShowsItsAppointmentOrTheDayItWasStarted() throws {
+    let stored = """
+      {"id":"\(UUID())","created":\(try date("2026-12-26T12:00:00Z").timeIntervalSinceReferenceDate),
+      "changed":0,"texts":{"concern":"Knee pain"}}
+      """
+    var note = try JSONDecoder().decode(Note.self, from: Data(stored.utf8))
+    #expect(note.date == "Started 26 Dec 2026")
+    #expect(note.shareText(details: Note()).hasPrefix("Started 26 Dec 2026\n\nMy main concern"))
+
+    note.appointment = Appointment(year: 2027, month: 1, day: 7, hour: 9, minute: 5)
+    #expect(note.date == "7 Jan 2027, 09:05")
+    #expect(note.shareText(details: Note()).hasPrefix("7 Jan 2027, 09:05\n\nMy main concern"))
+  }
+
+  @Test(arguments: [
+    ("2027-01-07T14:00:00Z", Appointment(year: 2027, month: 1, day: 7, hour: 15, minute: 0)),
+    ("2027-01-07T14:01:00Z", Appointment(year: 2027, month: 1, day: 7, hour: 15, minute: 0)),
+    ("2027-01-31T23:15:00Z", Appointment(year: 2027, month: 2, day: 1, hour: 0, minute: 0)),
+  ])
+  func anAppointmentStartsAtTheNextFullHour(now: String, expected: Appointment) throws {
+    let now = try date(now)
+    #expect(Appointment.next(after: now, in: .withoutClockChanges(now: now, in: .gmt)) == expected)
+  }
+
+  @Test(arguments: ["Europe/London", "Europe/Rome", "America/New_York", "Asia/Tokyo"])
+  func anAppointmentStaysAsEnteredInEveryTimeZone(zone: String) throws {
+    // London has no 01:30 on this day, because the clocks go forward at 01:00.
+    let appointment = Appointment(year: 2027, month: 3, day: 28, hour: 1, minute: 30)
+    let zone = try #require(TimeZone(identifier: zone))
+    for now in try [date("2027-03-28T00:30:00Z"), date("2027-07-01T23:30:00Z")] {
+      let calendar = Calendar.withoutClockChanges(now: now, in: zone)
+      #expect(Appointment(appointment.date(in: calendar), in: calendar) == appointment)
+      var phone = Calendar(identifier: .gregorian)
+      phone.timeZone = zone
+      #expect(calendar.component(.day, from: now) == phone.component(.day, from: now))
+      #expect(calendar.firstWeekday == 2)
+    }
+    #expect(appointment.text == "28 Mar 2027, 01:30")
+  }
+
+  private func date(_ text: String) throws -> Date {
+    try Date(text, strategy: .iso8601)
   }
 }

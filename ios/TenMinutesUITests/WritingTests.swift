@@ -34,7 +34,7 @@ final class WritingTests: AppTestCase {
     XCTAssert(row.appears())
     let today = Date.now.formatted(
       .dateTime.day().month().year().locale(Locale(identifier: "en_GB")))
-    XCTAssert(row.label.contains(today))
+    XCTAssert(row.label.contains("Started \(today)"))
     row.tap()
     XCTAssertEqual(concern.value as? String, text)
     XCTAssert(app.staticTexts["Saved"].exists)

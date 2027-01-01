@@ -45,6 +45,9 @@ struct Note: Identifiable, Codable {
   let created: Date
   private(set) var changed: Date
   private var texts: [NoteSection: String] = [:]
+  var appointment: Appointment? {
+    didSet { markChanged() }
+  }
 
   init() {
     id = UUID()
@@ -52,7 +55,7 @@ struct Note: Identifiable, Codable {
     changed = created
   }
 
-  /// A new note with the same text.
+  /// A new note with the same text, for another appointment.
   init(copying note: Note) {
     self.init()
     texts = note.texts
@@ -62,12 +65,16 @@ struct Note: Identifiable, Codable {
     get { texts[section, default: ""] }
     set {
       texts[section] = newValue
-      changed = max(changed, .now)  // The clock may have been put back.
+      markChanged()
     }
   }
 
+  private mutating func markChanged() {
+    changed = max(changed, .now)  // The clock may have been put back.
+  }
+
   var isBlank: Bool {
-    texts.values.allSatisfy(\.isBlank)
+    appointment == nil && texts.values.allSatisfy(\.isBlank)
   }
 
   /// One line for the list, from the first section that has text.
@@ -77,10 +84,10 @@ struct Note: Identifiable, Codable {
     return String(words.joined(separator: " ").prefix(200))
   }
 
-  /// The creation date, as in "30 Dec 2026".
+  /// The date that stands for the note wherever it is shown: its appointment, or the day it was
+  /// started, as in "Started 30 Dec 2026".
   var date: String {
-    created.formatted(
-      .dateTime.day().month().year().locale(Locale(identifier: "en_GB")))
+    appointment?.text ?? "Started \(created.day(in: .current))"
   }
 
   /// What is read or shared: the sections that have text, followed by those of My details.

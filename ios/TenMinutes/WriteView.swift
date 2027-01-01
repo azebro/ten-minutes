@@ -5,6 +5,7 @@ struct WriteView: View {
   let store: NoteStore
   let id: Note.ID
   @FocusState private var editedSection: NoteSection?
+  @State private var isCalendarOpen = false
   @Environment(\.dynamicTypeSize) private var textSize
   @Environment(\.verticalSizeClass) private var verticalSizeClass
 
@@ -12,6 +13,11 @@ struct WriteView: View {
     let note = store.note(id)
     ScrollView {
       VStack(spacing: 12) {
+        if !isDetails {
+          AppointmentCard(appointment: note.appointment, isOpen: $isCalendarOpen) {
+            store.setAppointment($0, of: id)
+          }
+        }
         ForEach(isDetails ? NoteSection.details : NoteSection.appointment, id: \.self) { section in
           card(for: section, text: note[section])
         }
@@ -51,6 +57,9 @@ struct WriteView: View {
     }
     .onChange(of: saveState, initial: true) {
       announceIfNotSaved()
+    }
+    .onChange(of: isCalendarOpen) {
+      if isCalendarOpen { editedSection = nil }  // The keyboard would hide the calendar.
     }
   }
 
@@ -124,13 +133,7 @@ struct WriteView: View {
   }
 
   private func card(for section: NoteSection, text: String) -> some View {
-    let isEdited = editedSection == section
-    return VStack(alignment: .leading, spacing: 0) {
-      Text(section.title)
-        .font(.subheadline.weight(.semibold))
-        .foregroundStyle(.tint)
-        .accessibilityAddTraits(.isHeader)
-        .padding([.horizontal, .top])
+    Card(title: section.title, isEdited: editedSection == section) {
       ZStack(alignment: .topLeading) {
         if text.isEmpty {
           Text(section.hint)
@@ -149,11 +152,6 @@ struct WriteView: View {
         )
         .focused($editedSection, equals: section)
       }
-    }
-    .background {
-      RoundedRectangle(cornerRadius: 20)
-        .fill(.surface)
-        .strokeBorder(isEdited ? Color.accentColor : .line, lineWidth: isEdited ? 2 : 1)
     }
     .onTapGesture { editedSection = section }
   }

@@ -18,6 +18,11 @@ final class AccessibilityTests: AppTestCase {
       XCUIDevice.shared.appearance = .light
       XCUIDevice.shared.orientation = .portrait
     }
+    let emptyApp = launch()
+    XCTAssert(emptyApp.staticTexts["No appointments yet"].appears())
+    try audit(
+      emptyApp, "list-empty-\(appearance == .dark ? "dark" : "light")", bar: ["New appointment"])
+    emptyApp.terminate()
     for textSize in ["L", "AccessibilityXXXL"] {
       try store([
         "concern": "Headaches that wake me at night, four nights out of seven, since May"
@@ -68,6 +73,9 @@ final class AccessibilityTests: AppTestCase {
       row.tap()
       XCTAssert(app.staticTexts["Saved"].appears())
       try audit(app, "writing-\(variant)", bar: ["Saved", "Read"])
+      app.buttons["Add date and time"].tap()
+      XCTAssert(app.datePickers.firstMatch.appears())
+      try audit(app, "writing-calendar-\(variant)", bar: ["Saved", "Read"])
 
       app.buttons["Read"].tap()
       XCTAssert(app.staticTexts["Rest and ice"].appears())
@@ -125,15 +133,26 @@ final class AccessibilityTests: AppTestCase {
     let bottom =
       bar.first.map { app.descendants(matching: .any)[$0].firstMatch.frame.minY }
       ?? app.frame.maxY
+    let calendar = app.datePickers.firstMatch
+    let calendarFrame = calendar.exists ? calendar.frame : .null
     try app.performAccessibilityAudit(for: types) { issue in
-      guard let element = issue.element else { return false }
+      // The spec names what iOS's own calendar does not do: its text grows only partly, and the
+      // names of its weekdays are pale. The audit does not say which text some of this is about.
+      guard let element = issue.element else { return calendar.exists }
+      if calendarFrame.contains(element.frame),
+        [.dynamicType, .contrast].contains(issue.auditType)
+      {
+        return true
+      }
       if let only, !only.contains(element.label) { return true }
       let isInNavigationBar = app.navigationBars.firstMatch.frame.contains(element.frame)
       return switch issue.auditType {
       // Only the first words in the list may be cut off.
       case .textClipped: element.label.hasPrefix("Headaches")
-      // iOS limits how large text gets in the navigation bar.
-      case .dynamicType: isInNavigationBar
+      // iOS limits how large text gets in the navigation bar. The line below the list leaves the
+      // screen when the notes above it grow, so only the empty list can show that it grows too.
+      case .dynamicType:
+        isInNavigationBar || element.label.hasPrefix("Your notes stay") && !name.contains("empty")
       // The colours of half-covered text cannot be measured. On iOS 27, the audit also
       // misjudges the black text on iOS's own glass buttons.
       case .contrast:

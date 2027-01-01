@@ -4,9 +4,10 @@
 
 - Added a separate iPhone app, which is not in the App Store. It saves an
   appointment note as you type and shows it in large print while the screen
-  stays on. Health conditions, medicines and allergies are written once and
-  shown at the end of every note. A note can be shared as plain text, copied and
-  deleted. The app does not exchange notes with the web app.
+  stays on. A note can have the date and time of its appointment. Health
+  conditions, medicines and allergies are written once and shown at the end of
+  every note. A note can be shared as plain text, copied and deleted. The app
+  does not exchange notes with the web app.
 - Notes can be saved and exported when the app runs behind an HTTPS proxy. The
   README explains what the proxy has to pass on.
 - Symbols, units and fractions such as °, µ, ½ and £ can be printed. Notes that

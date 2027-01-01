@@ -12,13 +12,13 @@ final class ShareCopyDeleteTests: AppTestCase {
     let menu = app.otherElements["ActivityListView"]
     XCTAssert(menu.appears())
     let preview = menu.descendants(matching: .any)
-      .matching(NSPredicate(format: "label BEGINSWITH '26 Dec 2026'")).firstMatch
+      .matching(NSPredicate(format: "label BEGINSWITH 'Started 26 Dec 2026'")).firstMatch
     XCTAssert(preview.appears())
     // The preview shows line breaks as spaces.
     XCTAssertEqual(
       preview.label.split(whereSeparator: \.isWhitespace).joined(separator: " "),
       """
-      26 Dec 2026 My main concern today Headaches What I'd like to leave with A plan \
+      Started 26 Dec 2026 My main concern today Headaches What I'd like to leave with A plan \
       My allergies Penicillin (rash) Patient's own notes. Not medical advice.
       """)
   }
@@ -27,7 +27,7 @@ final class ShareCopyDeleteTests: AppTestCase {
   func testACopyOpensForWritingAndTheOriginalStaysAsItWas() throws {
     try store(["concern": "Knee pain", "outcome": "A plan"])
     let app = launch()
-    let original = app.buttons["Knee pain, 26 Dec 2026"]
+    let original = app.buttons["Knee pain, Started 26 Dec 2026"]
     XCTAssert(original.appears())
     original.swipeLeft()
     app.buttons["Copy"].tap()
@@ -42,7 +42,7 @@ final class ShareCopyDeleteTests: AppTestCase {
     app.navigationBars.buttons["Appointments"].tap()
     let today = Date.now.formatted(
       .dateTime.day().month().year().locale(Locale(identifier: "en_GB")))
-    XCTAssert(app.buttons["Knee pain on the stairs, \(today)"].appears())
+    XCTAssert(app.buttons["Knee pain on the stairs, Started \(today)"].appears())
     original.tap()
     XCTAssertEqual(concern.value as? String, "Knee pain")
   }
@@ -52,7 +52,7 @@ final class ShareCopyDeleteTests: AppTestCase {
     try store(["concern": "Knee pain"])
     try store(["concern": "Headaches"])
     let app = launch()
-    let note = app.buttons["Knee pain, 26 Dec 2026"]
+    let note = app.buttons["Knee pain, Started 26 Dec 2026"]
     XCTAssert(note.appears())
     note.swipeLeft()
     app.buttons["Delete"].tap()
@@ -60,7 +60,7 @@ final class ShareCopyDeleteTests: AppTestCase {
     XCTAssertEqual(
       app.scrollViews.firstMatch.staticTexts.allElementsBoundByIndex.map(\.label),
       [
-        "26 Dec 2026", "Knee pain",
+        "Started 26 Dec 2026", "Knee pain",
         """
         This appointment will be deleted permanently. Copies made from it are not affected. \
         Notes you have shared and older backups may still hold a copy.
@@ -75,7 +75,7 @@ final class ShareCopyDeleteTests: AppTestCase {
     app.buttons["Delete permanently"].tap()
     XCTAssert(app.buttons["Delete permanently"].waitForNonExistence(timeout: 20))
     waitUntilStill()
-    let otherNote = app.buttons["Headaches, 26 Dec 2026"]
+    let otherNote = app.buttons["Headaches, Started 26 Dec 2026"]
     XCTAssert(otherNote.isHittable)
     XCTAssertFalse(note.exists)
     app.terminate()
@@ -88,7 +88,7 @@ final class ShareCopyDeleteTests: AppTestCase {
   func testWhatCannotBeCopiedOrDeletedIsReportedAndStays() throws {
     try store(["concern": "Knee pain"])
     let app = launch()
-    let note = app.buttons["Knee pain, 26 Dec 2026"]
+    let note = app.buttons["Knee pain, Started 26 Dec 2026"]
     XCTAssert(note.appears())
     try FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: folder.path)
     note.swipeLeft()
