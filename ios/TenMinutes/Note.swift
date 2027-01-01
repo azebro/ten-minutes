@@ -48,6 +48,9 @@ struct Note: Identifiable, Codable {
   var appointment: Appointment? {
     didSet { markChanged() }
   }
+  /// The questions that are ticked off. Each tick belongs to the words of a question, so that it
+  /// can't move to another one when the text changes.
+  private var ticks: Set<String>?
 
   init() {
     id = UUID()
@@ -65,8 +68,30 @@ struct Note: Identifiable, Codable {
     get { texts[section, default: ""] }
     set {
       texts[section] = newValue
+      if section == .questions { ticks = ticks?.intersection(questions) }
       markChanged()
     }
+  }
+
+  /// The lines of the questions, also blank ones.
+  var questions: [String] {
+    self[.questions].split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
+      .map(String.init)
+  }
+
+  func isTicked(_ question: String) -> Bool {
+    ticks?.contains(question) ?? false
+  }
+
+  mutating func setTicked(_ isTicked: Bool, _ question: String) {
+    var ticks = ticks ?? []
+    if isTicked {
+      ticks.insert(question)
+    } else {
+      ticks.remove(question)
+    }
+    self.ticks = ticks
+    markChanged()
   }
 
   private mutating func markChanged() {

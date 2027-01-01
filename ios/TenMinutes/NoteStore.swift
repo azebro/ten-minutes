@@ -107,12 +107,19 @@ final class NoteStore {
     }
   }
 
-  /// Stores the date at once, so that it does not wait while the person keeps typing.
   func setAppointment(_ appointment: Appointment?, of id: Note.ID) {
-    guard let index = notes.firstIndex(where: { $0.id == id }),
-      notes[index].appointment != appointment
-    else { return }
-    notes[index].appointment = appointment
+    if note(id).appointment == appointment { return }
+    changeAtOnce(id) { $0.appointment = appointment }
+  }
+
+  func setTicked(_ isTicked: Bool, _ question: String, of id: Note.ID) {
+    changeAtOnce(id) { $0.setTicked(isTicked, question) }
+  }
+
+  /// Stores a change right away, so that it does not wait while the person keeps typing.
+  private func changeAtOnce(_ id: Note.ID, _ change: (inout Note) -> Void) {
+    guard let index = notes.firstIndex(where: { $0.id == id }) else { return }
+    change(&notes[index])
     saveStates[id] = .waiting
     save()
   }

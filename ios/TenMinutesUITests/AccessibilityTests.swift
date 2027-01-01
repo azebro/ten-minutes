@@ -34,7 +34,8 @@ final class AccessibilityTests: AppTestCase {
       ])
       try store(
         [
-          "concern": "Knee pain on the stairs", "tried": "Rest and ice", "outcome": "A plan",
+          "concern": "Knee pain on the stairs", "tried": "Rest and ice",
+          "questions": "Do I need a scan?\nWhat can I do at home?",
         ], on: day(0))
       let app = launch(
         "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategory\(textSize)")
@@ -89,8 +90,14 @@ final class AccessibilityTests: AppTestCase {
       try audit(app, "writing-calendar-\(variant)", bar: ["Saved", "Read"])
 
       app.buttons["Read"].tap()
-      XCTAssert(app.staticTexts["Rest and ice"].appears())
+      let question = app.switches["Do I need a scan?"]
+      XCTAssert(question.appears())
       try audit(app, "reading-\(variant)")
+      try setFolderPermissions(0o500)
+      question.tap()
+      XCTAssert(app.staticTexts["Not saved"].appears())
+      try audit(app, "reading-not-saved-\(variant)")
+      try setFolderPermissions(0o700)
       app.navigationBars.buttons.firstMatch.tap()
 
       try auditNotSaved(

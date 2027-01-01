@@ -8,6 +8,7 @@ struct ReadView: View {
   var body: some View {
     let note = store.note(id)
     let sections = note.readingSections(details: store.details)
+    let status = SaveStatus(store: store, id: id)
     ScrollView {
       VStack(alignment: .leading, spacing: 20) {
         ForEach(sections, id: \.section) { section, text in
@@ -16,9 +17,13 @@ struct ReadView: View {
               .font(.headline)
               .foregroundStyle(.tint)
               .accessibilityAddTraits(.isHeader)
-            Text(text)
-              .font(.title2)
-              .foregroundStyle(.ink)
+            if section == .questions {
+              questions(of: note)
+            } else {
+              Text(text)
+                .font(.title2)
+                .foregroundStyle(.ink)
+            }
           }
         }
         Text(Note.disclaimer)
@@ -33,9 +38,57 @@ struct ReadView: View {
     .navigationTitle(note.date)
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
-      ShareLink("Share", item: note.shareText(details: store.details))
+      // "Saved" would only distract here.
+      if status.state == .failed { status.toolbarItems }
+      ToolbarItem {
+        ShareLink("Share", item: note.shareText(details: store.details))
+      }
+    }
+    .onChange(of: status.state, initial: true) {
+      status.announceIfNotSaved()
     }
     .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
     .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+  }
+
+  private func questions(of note: Note) -> some View {
+    ForEach(Array(note.questions.enumerated()), id: \.offset) { _, question in
+      if question.isBlank {
+        Text(" ")
+          .font(.title2)
+          .accessibilityHidden(true)
+      } else {
+        Toggle(
+          question,
+          isOn: Binding {
+            note.isTicked(question)
+          } set: {
+            store.setTicked($0, question, of: id)
+          }
+        )
+        .toggleStyle(TickStyle())
+      }
+    }
+  }
+}
+
+/// A question with a circle to tick off. All of it can be tapped.
+private struct TickStyle: ToggleStyle {
+  func makeBody(configuration: Configuration) -> some View {
+    Button {
+      configuration.isOn.toggle()
+    } label: {
+      HStack(alignment: .firstTextBaseline, spacing: 12) {
+        Image(systemName: configuration.isOn ? "checkmark.circle.fill" : "circle")
+          .foregroundStyle(.tint)
+        configuration.label
+          .foregroundStyle(.ink)
+          .multilineTextAlignment(.leading)
+      }
+      .font(.title2)
+      .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+      .contentShape(.rect)
+    }
+    .buttonStyle(.plain)
   }
 }

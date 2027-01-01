@@ -37,6 +37,8 @@ struct NoteTests {
     note[.outcome] = "A plan"
     note[.concern] = "  Headaches 🌙\n"
     note[.happening] = " \n"
+    note[.questions] = "Do I need tests?"
+    note.setTicked(true, "Do I need tests?")
     var details = Note()
     details[.allergies] = "Penicillin\n(rash)"
     details[.medicines] = "Ramipril 5 mg"
@@ -48,6 +50,9 @@ struct NoteTests {
         My main concern today
           Headaches 🌙
 
+
+        Questions I want to ask
+        Do I need tests?
 
         What I'd like to leave with
         A plan
@@ -104,6 +109,60 @@ struct NoteTests {
       #expect(calendar.firstWeekday == 2)
     }
     #expect(appointment.text == "28 Mar 2027, 01:30")
+  }
+
+  // MARK: Questions
+
+  @Test func everyLineOfTheQuestionsIsAQuestionExactlyAsWritten() {
+    var note = Note()
+    note[.questions] = "  Is it the tablets? \n\n- Do I need tests?\r\nWhen?\u{2028}"
+    #expect(note.questions == ["  Is it the tablets? ", "", "- Do I need tests?", "When?", ""])
+  }
+
+  @Test(arguments: [
+    "Do I need tests?\nWhen should I come back?\nIs it the tablets?",
+    "Is it the new tablets?\n\nDo I need tests?\nWhen?\nIs it serious?",
+    "Do I need tests?",
+    "Do I need tests?\nDo I need tests?",
+  ])
+  func aTickStaysWithItsQuestionWhenOtherLinesChange(text: String) {
+    var note = Note()
+    note[.questions] = "Is it the tablets?\nDo I need tests?\nWhen should I come back?"
+    note.setTicked(true, "Do I need tests?")
+    note[.questions] = text
+    note[.concern] = "Headaches"
+    #expect(Set(note.questions.filter(note.isTicked)) == ["Do I need tests?"])
+  }
+
+  @Test(arguments: [
+    "Is it the tablets?\nDo I need blood tests?",
+    "Is it the tablets?\nDo I need\ntests?",
+    "Is it the tablets? Do I need tests?",
+    "Is it the tablets?",
+    "",
+  ])
+  func aTickIsGoneForGoodWhenItsQuestionIsChangedOrDeleted(text: String) {
+    let original = "Is it the tablets?\nDo I need tests?"
+    var note = Note()
+    note[.questions] = original
+    note.setTicked(true, "Do I need tests?")
+    for text in [text, original] {
+      note[.questions] = text
+      #expect(!note.questions.contains(where: note.isTicked))
+    }
+  }
+
+  @Test func theSameQuestionTwiceIsTickedTogether() {
+    var note = Note()
+    note[.questions] = "Is it the tablets?\nDo I need tests?\nIs it the tablets?"
+    note.setTicked(true, "Is it the tablets?")
+    #expect(note.questions.map(note.isTicked) == [true, false, true])
+    note[.questions] = "Do I need tests?\nIs it the tablets?"
+    #expect(note.questions.map(note.isTicked) == [false, true])
+    note[.questions] = "Is it the tablets?\nIs it the tablets?"
+    #expect(note.questions.map(note.isTicked) == [true, true])
+    note.setTicked(false, "Is it the tablets?")
+    #expect(note.questions.map(note.isTicked) == [false, false])
   }
 
   private func date(_ text: String) throws -> Date {
