@@ -10,13 +10,13 @@ struct AppointmentCard: View {
   @Environment(\.timeZone) private var timeZone
 
   var body: some View {
-    let calendar = Calendar.withoutClockChanges(in: timeZone)
     Card(title: "Appointment") {
       button(appointment?.text ?? "Add date and time") {
-        if appointment == nil { change(.next(after: .now, in: calendar)) }
+        if appointment == nil { change(.next(in: timeZone)) }
         isOpen.toggle()
       }
       if isOpen, let appointment {
+        let calendar = Calendar.withoutClockChanges(in: timeZone)
         DatePicker(
           "Date and time",
           selection: Binding {

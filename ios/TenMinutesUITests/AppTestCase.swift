@@ -4,6 +4,7 @@ import XCTest
 class AppTestCase: XCTestCase {
   let folder = URL.temporaryDirectory.appending(
     path: UUID().uuidString, directoryHint: .isDirectory)
+  private var stored = 0.0
 
   override func setUp() {
     continueAfterFailure = false
@@ -34,11 +35,13 @@ class AppTestCase: XCTestCase {
   }
 
   /// Stores a note from 26 December 2026, or My details, as the app would, with the names it
-  /// uses for the sections.
+  /// uses for the sections. Each is a second newer than the one before, so that their order is
+  /// known.
   func store(_ texts: [String: String], as kind: String = "note") throws {
     let id = UUID().uuidString
     let noon = DateComponents(calendar: .current, year: 2026, month: 12, day: 26, hour: 12)
-    let created = noon.date!.timeIntervalSinceReferenceDate
+    stored += 1
+    let created = noon.date!.timeIntervalSinceReferenceDate + stored
     let note: [String: Any] = [
       "version": 1,
       kind: ["id": id, "created": created, "changed": created, "texts": texts],

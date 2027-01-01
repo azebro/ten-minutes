@@ -20,6 +20,11 @@ final class AccessibilityTests: AppTestCase {
     }
     let emptyApp = launch()
     XCTAssert(emptyApp.staticTexts["No appointments yet"].appears())
+    if XCUIScreen.main.isDark != (appearance == .dark) {
+      // The Simulator can miss a change, and then it ignores the same one.
+      XCUIDevice.shared.appearance = appearance == .dark ? .light : .dark
+      XCUIDevice.shared.appearance = appearance
+    }
     try audit(
       emptyApp, "list-empty-\(appearance == .dark ? "dark" : "light")", bar: ["New appointment"])
     emptyApp.terminate()
@@ -136,11 +141,15 @@ final class AccessibilityTests: AppTestCase {
     let calendar = app.datePickers.firstMatch
     let calendarFrame = calendar.exists ? calendar.frame : .null
     try app.performAccessibilityAudit(for: types) { issue in
-      // The spec names what iOS's own calendar does not do: its text grows only partly, and the
-      // names of its weekdays are pale. The audit does not say which text some of this is about.
-      guard let element = issue.element else { return calendar.exists }
+      // The text of iOS's own calendar grows only partly. The letters above its days are not for
+      // VoiceOver, which reads the weekday with every day. The audit reports both, partly without
+      // saying where, and it misjudges the colours of the time.
+      guard let element = issue.element else {
+        return calendar.exists && [.dynamicType, .elementDetection].contains(issue.auditType)
+      }
       if calendarFrame.contains(element.frame),
-        [.dynamicType, .contrast].contains(issue.auditType)
+        issue.auditType == .dynamicType
+          || issue.auditType == .contrast && element.label.contains(":")
       {
         return true
       }

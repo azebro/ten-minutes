@@ -33,7 +33,8 @@ final class AppointmentTests: AppTestCase {
     XCTAssert(app.buttons["Add date and time"].appears())
     XCTAssertFalse(calendar.exists)
     XCTAssert(app.navigationBars.staticTexts["Started 26 Dec 2026"].exists)
-    app.navigationBars.buttons["Appointments"].tap()
+    app.terminate()
+    app.launch()
     XCTAssert(app.buttons["Knee pain, Started 26 Dec 2026"].appears())
   }
 
@@ -55,10 +56,12 @@ final class AppointmentTests: AppTestCase {
   /// the clocks have changed.
   @MainActor
   private func choose15th(ofMonth distance: Int, in app: XCUIApplication) -> String {
-    var day = Calendar.current.dateComponents([.year, .month], from: .now)
+    let nextHour = Date.now.addingTimeInterval(3600)  // This is where the calendar starts.
+    let gregorian = Calendar(identifier: .gregorian)
+    var day = gregorian.dateComponents([.year, .month], from: nextHour)
     day.month! += distance
     day.day = 15
-    let date = Calendar.current.date(from: day)!
+    let date = gregorian.date(from: day)!
     let british = Date.FormatStyle(locale: Locale(identifier: "en_GB"))
     let arrow = app.buttons[distance > 0 ? "Next Month" : "Previous Month"]
     XCTAssert(arrow.appears())
