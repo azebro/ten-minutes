@@ -50,7 +50,7 @@ struct Note: Identifiable, Codable {
   }
   /// The questions that are ticked off. Each tick belongs to the words of a question, so that it
   /// can't move to another one when the text changes.
-  private var ticks: Set<String>?
+  private(set) var ticks: Set<String>?
 
   init() {
     id = UUID()

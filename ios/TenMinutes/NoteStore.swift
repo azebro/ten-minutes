@@ -91,6 +91,7 @@ final class NoteStore {
   func setText(_ text: String, for section: NoteSection, of id: Note.ID) {
     // Strings can be equal and still differ in their characters, such as é and e + ´.
     if note(id)[section].unicodeScalars.elementsEqual(text.unicodeScalars) { return }
+    let ticks = note(id).ticks
     if id == details.id {
       details[section] = text
     } else if let index = notes.firstIndex(where: { $0.id == id }) {
@@ -101,6 +102,7 @@ final class NoteStore {
     if saveStates[id] != .failed { saveStates[id] = .waiting }
 
     delayedSave?.cancel()
+    if note(id).ticks != ticks { return save() }
     delayedSave = Task {
       try? await Task.sleep(for: .milliseconds(500))
       if !Task.isCancelled { save() }
@@ -113,6 +115,7 @@ final class NoteStore {
   }
 
   func setTicked(_ isTicked: Bool, _ question: String, of id: Note.ID) {
+    if note(id).isTicked(question) == isTicked { return }
     changeAtOnce(id) { $0.setTicked(isTicked, question) }
   }
 

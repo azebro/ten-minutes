@@ -61,7 +61,7 @@ struct ReadView: View {
         Toggle(
           question,
           isOn: Binding {
-            note.isTicked(question)
+            store.note(id).isTicked(question)
           } set: {
             store.setTicked($0, question, of: id)
           }
@@ -81,6 +81,7 @@ private struct TickStyle: ToggleStyle {
       HStack(alignment: .firstTextBaseline, spacing: 12) {
         Image(systemName: configuration.isOn ? "checkmark.circle.fill" : "circle")
           .foregroundStyle(.tint)
+          .accessibilityHidden(true)
         configuration.label
           .foregroundStyle(.ink)
           .multilineTextAlignment(.leading)
