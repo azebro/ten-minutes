@@ -59,19 +59,28 @@ final class ReadingTests: AppTestCase {
     XCTAssertGreaterThanOrEqual(agreed.frame.minY, app.navigationBars.firstMatch.frame.maxY)
     XCTAssertLessThanOrEqual(agreed.frame.maxY, app.keyboards.firstMatch.frame.minY)
 
+    // The cursor goes to the end again, wherever it was before.
+    agreed.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 18, dy: 16)).tap()
+    app.typeText("1. ")
+    XCTAssertEqual(agreed.value as? String, "1. Blood test on Monday, back in 2 weeks")
     app.buttons["Read"].tap()
-    XCTAssert(app.staticTexts["Blood test on Monday, back in 2 weeks"].appears())
-    app.navigationBars.buttons.firstMatch.tap()
+    button.tap()
+    app.typeText(".")
+    let text = "1. Blood test on Monday, back in 2 weeks."
+    XCTAssertEqual(agreed.value as? String, text)
+    XCTAssert(app.staticTexts["Saved"].appears())
+
+    app.buttons["Read"].tap()
+    XCTAssert(app.staticTexts[text].appears())
+    button.tap()
     XCTAssert(agreed.appears())
-    waitUntilStill()
-    XCTAssertEqual(app.keyboards.count, 0)
     app.navigationBars.buttons.firstMatch.tap()
     XCTAssert(app.buttons["New appointment"].appears())
     app.terminate()
     app.launch()
     app.buttons.element(containing: "Headaches").tap()
     XCTAssert(agreed.appears())
-    XCTAssertEqual(agreed.value as? String, "Blood test on Monday, back in 2 weeks")
+    XCTAssertEqual(agreed.value as? String, text)
   }
 
   @MainActor

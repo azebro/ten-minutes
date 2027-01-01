@@ -100,8 +100,9 @@ final class AccessibilityTests: AppTestCase {
       try audit(app, "reading-not-saved-\(variant)")
       try setFolderPermissions(0o700)
       let agreed = app.buttons["Write what was agreed"]
-      for _ in 1...10 where !agreed.isHittable { app.swipeUp() }
-      try audit(app, "reading-end-\(variant)")
+      for _ in 1...10 where agreed.frame.maxY > app.frame.maxY { app.swipeUp() }
+      XCTAssert(agreed.isHittable)
+      try audit(app, "reading-end-\(variant)", only: [agreed.label])
       app.navigationBars.buttons.firstMatch.tap()
 
       try auditNotSaved(
@@ -141,7 +142,7 @@ final class AccessibilityTests: AppTestCase {
   }
 
   /// `bar` names what the bar at the bottom shows, starting at its top. `only` limits the audit
-  /// to some elements, because iOS moves the text of a swiped row partly off the screen.
+  /// to some elements, because swiping and scrolling move other text partly off the screen.
   @MainActor
   private func audit(
     _ app: XCUIApplication, _ name: String, bar: [String] = [], only: [String]? = nil,
