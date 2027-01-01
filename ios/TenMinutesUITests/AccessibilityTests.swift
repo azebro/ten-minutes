@@ -32,9 +32,10 @@ final class AccessibilityTests: AppTestCase {
       try store([
         "concern": "Headaches that wake me at night, four nights out of seven, since May"
       ])
-      try store([
-        "concern": "Knee pain on the stairs", "tried": "Rest and ice", "outcome": "A plan",
-      ])
+      try store(
+        [
+          "concern": "Knee pain on the stairs", "tried": "Rest and ice", "outcome": "A plan",
+        ], on: day(0))
       let app = launch(
         "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategory\(textSize)")
       let variant = "\(appearance == .dark ? "dark" : "light")-\(textSize)"
@@ -78,7 +79,7 @@ final class AccessibilityTests: AppTestCase {
       row.tap()
       XCTAssert(app.staticTexts["Saved"].appears())
       try audit(app, "writing-\(variant)", bar: ["Saved", "Read"])
-      app.buttons["Add date and time"].tap()
+      app.buttons.element(containing: "10:30").tap()
       XCTAssert(app.datePickers.firstMatch.appears())
       try audit(app, "writing-calendar-\(variant)", bar: ["Saved", "Read"])
 

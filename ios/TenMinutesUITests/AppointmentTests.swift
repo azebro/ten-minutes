@@ -15,7 +15,7 @@ final class AppointmentTests: AppTestCase {
 
     app.terminate()
     app.launch()
-    app.buttons["Knee pain, \(appointment)"].tap()
+    app.buttons.element(containing: "Knee pain, \(appointment), in ").tap()
     app.buttons["Read"].tap()
     let title = app.navigationBars.staticTexts[appointment]
     XCTAssert(title.appears())
