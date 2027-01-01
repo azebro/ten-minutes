@@ -950,5 +950,17 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - IOS-10 (ticks, #30) is built and approved by both reviewers. IOS-11 (what was agreed, #28) is built and in review. Both are in separate working copies on top of this branch and still need their complete test runs. The combined spec for 2.0 and the version number for IOS-12 (#25) are drafted.
 - Next (planned): merge IOS-9 when the checks on GitHub are green and show the owner pictures of the list. Then IOS-10, IOS-11 and IOS-12 in this order.
 
+## Update U-085
+- Timestamp: 2027-01-01T23:07:00Z
+- Branch: feature/iphone-ticks
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-085
+- Pull request #34 (see what comes next) was merged at 22:11Z. Main is at 6c8dafe and #29 is done. The owner got pictures of the list. He was also told about the third exception for iOS's own calendar; his agreement is asked for at the end, together with the checks on the iPhone.
+- IOS-10 (tick off questions, #30) was built test first by the coordinator: 5e85a54 and 95083cc. A tick is stored as the words of its question, so that it can't move to another one.
+- GPT-6.3 Astra (xhigh) asked for one change, which is in: when a ticked question is edited, its tick is gone from the stored note at once, not only after the pause that text waits for. Gemini 4 Neon (high) approved the first version. Both approve the final one.
+- All 61 unit tests and 26 screen tests pass on iOS 27.0 and iOS 26.5, in one complete run at 95083cc.
+- IOS-11 (what was agreed, #28) and IOS-12 (release 2.0, #25) are built and approved by both reviewers, each in its own working copy on top of this branch. They still need their complete test runs, and the real 1.0 app has to be updated to 2.0 on both iOS versions.
+- Next (planned): merge IOS-10 when the checks on GitHub are green, then IOS-11 and IOS-12 in this order, then the TestFlight build.
+
 ## Final persisted update
-- Final update ID: U-084
+- Final update ID: U-085
