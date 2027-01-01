@@ -5,8 +5,8 @@ V2.0, approved on 2027-01-01. It is the first of the three parts in the
 [capability map](../spec/capability-map.md). The plan for V1 was completed and is
 in the Git history.
 
-Status: approved on 2027-01-01. Tasks are tracked as issues under #22 on the
-"Ten Minutes" GitHub project; this file is only the ordered index.
+Status: approved on 2027-01-01 and completed. Tasks were tracked as issues under #22
+on the "Ten Minutes" GitHub project; this file is only the ordered index.
 
 ## Overview
 
