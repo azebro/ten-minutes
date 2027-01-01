@@ -99,16 +99,15 @@ and line breaks. Criteria keep their numbers; groups 9 to 13 came with 2.0.
 - **AC-3.3** Reading text is larger than writing text: at least 22 points at the
   standard text size.
 - **AC-3.4** The reading screen has only these controls: Back, Share, the circles
-  (AC-10.1), "Write what was agreed" (AC-12.3) and, if something is not saved, "Try
-  again" (AC-13.1). The keyboard never opens there.
+  (AC-10.1), "Write what was agreed" (AC-12.3) and, if saving fails, "Try again"
+  (AC-13.1). The keyboard never opens there.
 - **AC-3.5** The phone stays awake while the reading screen is open, then sleeps as
   usual.
 
 ### 4. My details
 
 - **AC-4.1** My details opens from the list. It has three fields for free text: "My
-  health conditions" (AC-11.1), "My current medicines" (hint: "Name, dose and how
-  often") and "My allergies" (hint: "What you react to, and what happens").
+  health conditions" (AC-11.1), "My current medicines" and "My allergies".
 - **AC-4.2** Every note is read and shared with the latest My details (AC-11.2).
 - **AC-4.3** Automatic correction is off in My details, because it can change the
   name of a medicine. Elsewhere the iPhone's keyboard settings apply.
@@ -254,9 +253,11 @@ and line breaks. Criteria keep their numbers; groups 9 to 13 came with 2.0.
 - **No way back.** Going back to 1.0 after using 2.0 is not supported (AC-13.3).
 - **Name.** App Store Connect needs a unique name, so the record may have a suffix.
   A public release may need a new one, as another developer has a similar name.
-- **Always:** synthetic notes in tests, previews and screenshots, never real ones.
+- **Always:** text exactly as it stands in the field; synthetic notes in tests,
+  previews and screenshots.
 - **Ask first:** new dependencies, network use, new fields, changes to the web app.
-- **Never:** iCloud, analytics, health advice, AI content, or secrets in Git.
+- **Never:** iCloud or CloudKit, analytics, health advice, AI content, real notes or
+  secrets in the repository.
 
 ## Out of Scope (Deferred)
 
