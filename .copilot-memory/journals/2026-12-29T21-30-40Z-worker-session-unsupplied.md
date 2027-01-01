@@ -910,5 +910,17 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - As in V1, the coordinator merges each step when all tests pass, the checks on GitHub are green and both reviewers approve.
 - Next (planned): merge the spec and the plan, then IOS-7 (#27), health conditions.
 
+## Update U-082
+- Timestamp: 2027-01-01T18:07:27Z
+- Branch: feature/iphone-health-conditions
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-082
+- Pull request #31 with the spec and the plan of 2.0 was merged.
+- IOS-7 (health conditions, #27) was built test first by the coordinator: 1662a82 and cf87ffa. What 2.0 changes is stored in file version 2. Files from 1.0 stay as they are until their text changes.
+- GPT-6.3 Astra (xhigh) and Gemini 4 Neon (high) approve it. GPT first asked for two more test cases, which are in. Its third point, that the newest file with My details counts if there are several, is a rule from V1 and stays.
+- All 41 unit tests and 19 screen tests pass on iOS 27.0 and iOS 26.5, in one complete run.
+- IOS-8 (appointment date, #26) is being built in a separate working copy by the delegated worker with MAI Code 2.1.
+- Next (planned): open the pull request for IOS-7 and merge it when the checks on GitHub are green.
+
 ## Final persisted update
-- Final update ID: U-081
+- Final update ID: U-082
