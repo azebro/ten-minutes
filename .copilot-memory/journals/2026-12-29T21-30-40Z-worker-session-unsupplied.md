@@ -937,5 +937,18 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - IOS-9 (#29), IOS-10 (#30) and IOS-11 (#28) are being prepared in separate working copies, tests first.
 - Next (planned): open the pull request for IOS-8 and merge it when the checks on GitHub are green. Then finish IOS-9.
 
+## Update U-084
+- Timestamp: 2027-01-01T22:08:00Z
+- Branch: feature/iphone-list-groups
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-084
+- Pull request #33 (appointment date) was merged at 20:44Z. Main is at cf79764 and #26 is done.
+- IOS-9 (see what comes next, #29) was built test first by the coordinator: 70ff473 and 6f10d37. The list has the groups Upcoming, No date yet and Past, and an upcoming appointment says how many calendar days away it is. The list follows the phone's day by itself.
+- Two tests start the app in a time zone where midnight is about a minute away, and watch the real change of day, once with the list open and once with the app in the background. Checked in throwaway copies on iOS 26.5: an open list follows a change of the time zone at once, the look at the clock every minute does not close a row that is swiped open, and the list is right when the person comes back from a note after midnight.
+- GPT-6.3 Astra (xhigh) and Gemini 4 Neon (high) approve it. Their ideas for the tests are in 6f10d37.
+- All 53 unit tests and 24 screen tests pass on iOS 27.0 and iOS 26.5, in one complete run at 6f10d37.
+- IOS-10 (ticks, #30) is built and approved by both reviewers. IOS-11 (what was agreed, #28) is built and in review. Both are in separate working copies on top of this branch and still need their complete test runs. The combined spec for 2.0 and the version number for IOS-12 (#25) are drafted.
+- Next (planned): merge IOS-9 when the checks on GitHub are green and show the owner pictures of the list. Then IOS-10, IOS-11 and IOS-12 in this order.
+
 ## Final persisted update
-- Final update ID: U-083
+- Final update ID: U-084
