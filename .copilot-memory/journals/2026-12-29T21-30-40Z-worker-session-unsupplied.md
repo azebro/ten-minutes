@@ -962,5 +962,19 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - IOS-11 (what was agreed, #28) and IOS-12 (release 2.0, #25) are built and approved by both reviewers, each in its own working copy on top of this branch. They still need their complete test runs, and the real 1.0 app has to be updated to 2.0 on both iOS versions.
 - Next (planned): merge IOS-10 when the checks on GitHub are green, then IOS-11 and IOS-12 in this order, then the TestFlight build.
 
+## Update U-086
+- Timestamp: 2027-01-01T23:46:00Z
+- Branch: feature/iphone-what-was-agreed
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-086
+- Pull request #35 (tick off questions) was merged at 23:09Z. Main is at a68fe81 and #30 is done.
+- IOS-11 (what was agreed, #28) was built test first by the coordinator: 387e8d0, 09d5684 and 36fb68c. The button "Write what was agreed" opens a new writing screen each time, with the cursor at the end of that section.
+- Three problems were found by tests and reviews before the merge: SwiftUI reused the writing screen below the reading screen, so that no cursor appeared; a cursor that had been moved before stayed in the middle of the text (found by both reviewers); and on iOS 27.0 the section stayed behind the keyboard while the screen was sliding in, so it appears at once now.
+- After "Read" and Back while typing, the keyboard and the cursor come back as in 1.0. This was compared with the old app on iOS 26.5.
+- GPT-6.3 Astra (xhigh) and Gemini 4 Neon (high) asked for changes first and approve the final version. The simulators have no VoiceOver, so its focus is checked on the iPhone (RC-4).
+- All 61 unit tests and 27 screen tests pass on iOS 27.0 and iOS 26.5, in one complete run of the same app code.
+- IOS-12 (release 2.0, #25) is built and approved by both reviewers: one spec for the whole app, version 2.0 (3) and a test that pins down the file format.
+- Next (planned): merge IOS-11 when the checks on GitHub are green. Then update the real 1.0 app to 2.0 on both iOS versions, run the complete tests for IOS-12, merge it and upload the TestFlight build.
+
 ## Final persisted update
-- Final update ID: U-085
+- Final update ID: U-086
