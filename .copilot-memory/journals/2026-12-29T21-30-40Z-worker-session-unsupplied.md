@@ -988,5 +988,18 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - All 62 unit tests and 27 screen tests pass on iOS 27.0 and iOS 26.5, in one complete run of the same app code.
 - Next (planned): merge IOS-12 when the checks on GitHub are green and upload build 2.0 (3) to TestFlight from main. Then ask the owner for the checks RC-1 to RC-4, for his agreement to the third exception for iOS's own calendar, and for the tag ios-v2.0.
 
+## Update U-088
+- Timestamp: 2027-01-02T14:27:00Z
+- Branch: docs/iphone-2.0-released
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-088
+- Pull request #37 (release 2.0) was merged on 2027-01-02 at 01:02Z. Main is at 8a49bcd.
+- Build 2.0 (3) was made from 8a49bcd and uploaded to TestFlight on 2027-01-02 at 09:11Z, for internal testers only. The first try failed, because Xcode can't read its Apple account while the Mac's screen is locked.
+- The owner checked the build on the iPhone. RC-1 to RC-4 all passed: all notes and My details are there after the update, the reading screen stays on and the list does not, a shared note arrives complete, and with VoiceOver a date can be set, a question ticked and "What was agreed" written.
+- Decisions of the owner: the third exception for iOS's own calendar (pale weekday names in light mode and today's number in dark mode) is accepted, and the code of the build has the Git tag ios-v2.0.
+- The next TestFlight build is needed before 2 April 2027 (#19).
+- Version 2.0 is complete. Issues #25 and #22 are closed with the pull request of this branch.
+- Open for later: photos (2.1, #23), a symptom diary (2.2, #24) and more languages, Italian first (#21). Nothing of this is specified or approved yet.
+
 ## Final persisted update
-- Final update ID: U-087
+- Final update ID: U-088

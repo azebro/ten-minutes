@@ -145,9 +145,9 @@ and line breaks. Criteria keep their numbers; groups 9 to 13 came with 2.0.
   size. Nothing overlaps or is cut off, except the first words in the list.
 - **AC-7.3** Touch targets are at least 44 by 44 points. Text contrast, hints
   included, is at least 4.5 to 1 in light and dark.
-- **One exception:** iOS's own calendar for choosing the date. Its text grows only
-  partly. Its month arrows are 43 by 38 points; swiping changes the month too. Found
-  while building: its weekday names in light mode (3.4 to 1) and today's number in
+- **One exception, accepted by the owner:** iOS's own calendar for choosing the date.
+  Its text grows only partly. Its month arrows are 43 by 38 points; swiping changes
+  the month too. Its weekday names in light mode (3.4 to 1) and today's number in
   dark mode (4 to 1) have less contrast; VoiceOver says the weekday with each day.
 - **AC-7.4** Every screen follows the iPhone's light or dark setting. Light uses the
   colours in `src/client/tokens.css`; dark has its own, as the web app has none.
