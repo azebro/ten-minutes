@@ -1,12 +1,13 @@
 # Spec Delta: Italian, and titles for the doctor - iPhone 2.1
 
-Status: proposed
+Status: approved
 
 ID: `SPEC-iphone-languages V2.1`. Date: 2027-01-02. Based on the
 [capability map](capability-map.md), what was settled with the owner on 2027-01-02
-and [issue #21](https://github.com/azebro/ten-minutes/issues/21). Items marked (P)
-are proposals, which the owner approves with the spec. After a number, (P) covers
-the whole criterion; at the end of a sentence, only that sentence.
+and [issue #21](https://github.com/azebro/ten-minutes/issues/21). The owner approved
+it on 2027-01-02, with the Italian texts. Items marked (P) were proposals, approved
+with the spec. After a number, (P) covers the whole criterion; at the end of a
+sentence, only that sentence.
 
 ## Objective
 
@@ -140,8 +141,9 @@ VoiceOver hears the section titles in the right voice, in both languages (P).
   the app collects nothing.
 - **TestFlight.** Build 2.0 (3) stops opening on about 2 April 2027. Uploading 2.1 in
   time also settles [#19](https://github.com/azebro/ten-minutes/issues/19).
-- **Checking the Italian.** The owner does this as part of the approval, and once on
-  the iPhone. Before an App Store release, it is checked again with the store texts.
+- **Checking the Italian.** The owner did this with the approval, and does it once
+  more on the iPhone. Before an App Store release, it is checked again with the
+  store texts.
 
 ## Boundaries
 
@@ -164,9 +166,9 @@ None.
 
 ## Italian Texts
 
-The owner checks this table as part of the approval. The app must use exactly these
-texts. Later changes to the Italian need only the owner's agreement (P). Notes in
-brackets are not part of a text. Dates and numbers are examples.
+The owner approved this table with the spec. The app must use exactly these texts.
+Later changes to the Italian need only the owner's agreement (P). Notes in brackets
+are not part of a text. Dates and numbers are examples.
 
 | English | Italian |
 | --- | --- |
