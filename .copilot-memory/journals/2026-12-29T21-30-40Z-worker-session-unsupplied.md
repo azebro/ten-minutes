@@ -1014,5 +1014,16 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - GPT-6.3 Astra (xhigh) and Gemini 4 Neon (high) first asked for changes, and both approve the revised version. Main points: what ends the remembered choice, a picture that looked as if the app translated notes, and six better Italian texts.
 - Next (planned): the owner approves the spec together with the Italian texts. No plan and no code before that.
 
+## Update U-090
+- Timestamp: 2027-01-02T21:32:00Z
+- Branch: iphone-languages-spec
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-090
+- The owner approved `spec/SPEC-iphone-languages.md` (V2.1), with the Italian texts, and asked to go on test-first. So the plan is recorded, but not put to him separately.
+- Plan for 2.1 in `tasks/plan.md`, as three parts of #21: IOS-13, use the app in Italian (#39), IOS-14, show the doctor the titles in the other language (#40), and IOS-15, release 2.1 (#41).
+- GPT-6.3 Astra (xhigh) and Gemini 4 Neon (high) asked for stricter checks first: messages that only appear when something fails, iOS's calendar on an American iPhone, no stored note touched by a change of the language, and tests that don't depend on each other. Gemini 4 Neon approves the revised plan. GPT-6.3 Astra asked for two more exact sentences, which are in.
+- MAI Code 2.1 (dev-ui) is available again and builds IOS-13 in a working copy of its own, on the branch feature/iphone-italian.
+- Next (planned): merge the spec and the plan, then review and test IOS-13.
+
 ## Final persisted update
-- Final update ID: U-089
+- Final update ID: U-090
