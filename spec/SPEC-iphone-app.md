@@ -261,7 +261,7 @@ and line breaks. Criteria keep their numbers; groups 9 to 13 came with 2.0.
 
 ## Out of Scope (Deferred)
 
-- [Later](capability-map.md): photos (2.1), a diary (2.2) and more languages (#21).
+- [Later](capability-map.md): languages (2.1), a diary (2.2) and photos (2.3).
 - Sync: Apple's rules. AC-6.5 only prepares for it.
 - iPad and Mac: later. The app avoids choices that would block them.
 - Face ID lock with stricter file protection, which blocks saving while the phone is

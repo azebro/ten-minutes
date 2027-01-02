@@ -1001,5 +1001,18 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - Version 2.0 is complete. Issues #25 and #22 are closed with the pull request of this branch.
 - Open for later: photos (2.1, #23), a symptom diary (2.2, #24) and more languages, Italian first (#21). Nothing of this is specified or approved yet.
 
+## Update U-089
+- Timestamp: 2027-01-02T16:12:00Z
+- Branch: iphone-languages-spec
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-089
+- Pull request #38 is merged. Main is at 4ffd9e9.
+- The owner chose the order of the next versions: 2.1 with Italian (#21), 2.2 with the symptom diary (#24), 2.3 with photos (#23). The issues and the capability map now say so. #21 is in progress.
+- Decisions of the owner for 2.1, from an interview on 2027-01-02: only Italian, only the iPhone app, and the name stays Ten Minutes. iOS's settings choose the language; the app has no switch. A button at the end of the reading screen switches the titles, the date and the last line for the doctor. Only people with Italian on their iPhone see it, the app remembers the choice for all notes, and a shared note uses it too. The owner checks the Italian himself.
+- Tried in a throwaway copy on iOS 26.5: iOS's settings offer both languages for the app, also on an iPhone with only one language, if the app asks for it. An app set to English still sees that the iPhone has Italian. Titles can change while the app runs, and VoiceOver is told their language. All Italian texts fit at the largest text size. On an American iPhone with 12-hour time, the calendar still shows 24 hours and starts the week on Monday.
+- Spec: `spec/SPEC-iphone-languages.md` (V2.1, proposed), with a table of all 53 texts and a picture. Written and revised by two fresh spec-writer sessions (Claude Opus 5.6, max).
+- GPT-6.3 Astra (xhigh) and Gemini 4 Neon (high) first asked for changes, and both approve the revised version. Main points: what ends the remembered choice, a picture that looked as if the app translated notes, and six better Italian texts.
+- Next (planned): the owner approves the spec together with the Italian texts. No plan and no code before that.
+
 ## Final persisted update
-- Final update ID: U-088
+- Final update ID: U-089
