@@ -976,5 +976,17 @@ Batch 6 (appended later in this same journal file; launch host clock UTC 2026-12
 - IOS-12 (release 2.0, #25) is built and approved by both reviewers: one spec for the whole app, version 2.0 (3) and a test that pins down the file format.
 - Next (planned): merge IOS-11 when the checks on GitHub are green. Then update the real 1.0 app to 2.0 on both iOS versions, run the complete tests for IOS-12, merge it and upload the TestFlight build.
 
+## Update U-087
+- Timestamp: 2027-01-02T00:44:00Z
+- Branch: feature/iphone-2.0
+- Session ID: 84cc2964-0156-4cfd-9a2c-b2c5267ca5d5 (coordinator)
+- Update ID: U-087
+- Pull request #36 (what was agreed) was merged at 23:48Z. Main is at c423007 and #28 is done. The owner got pictures of ticking off questions, writing what was agreed and reading it again.
+- IOS-12 (release 2.0, #25): be53538, f37dd0f and 9544b98. A fresh spec-writer session (Claude Opus 5.6, max) folded 2.0 into `spec/SPEC-iphone-app.md`, so that one spec describes the whole app. The app has version 2.0 and build 3. A test pins down how 2.0 stores notes and My details.
+- GPT-6.3 Astra (xhigh) and Gemini 4 Neon (high) first asked for changes, and all were adopted: the fold had added two hints to the criteria and was not exact in three other places, and the test of the file format did not check IDs and dates. Both approve the final version.
+- The real update was tried on iOS 27.0 and iOS 26.5 with release builds. Version 1.0 from the tag ios-v1.0 wrote four notes and My details, then 2.0 was installed over it. 2.0 shows every text, and all files stayed byte for byte the same. After that, 2.0 gave one note a date and another one a tick, and changed only these two files, without touching their text. Version 1.0 then says that it can't read them, and leaves all files as they are.
+- All 62 unit tests and 27 screen tests pass on iOS 27.0 and iOS 26.5, in one complete run of the same app code.
+- Next (planned): merge IOS-12 when the checks on GitHub are green and upload build 2.0 (3) to TestFlight from main. Then ask the owner for the checks RC-1 to RC-4, for his agreement to the third exception for iOS's own calendar, and for the tag ios-v2.0.
+
 ## Final persisted update
-- Final update ID: U-086
+- Final update ID: U-087
